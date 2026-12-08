@@ -1,5 +1,7 @@
 # mergetx
 
+English | [简体中文](README.zh-CN.md)
+
 `mergetx` is a Rust-only, local merge kernel for concurrent coding tasks. It aligns Rust declarations with Tree-sitter byte spans, merges independent declarations without reprinting source, checks the candidate with Cargo, and advances an integration ref with Git compare-and-swap. Its current supported content profile is UTF-8 source, repository-relative UTF-8 Git paths, and Rust syntax covered by the analyzer. Non-UTF-8 source blobs and non-UTF-8 file paths must be routed through native Git outside the automatic merge API.
 
 The implementation includes the Gate 1 Rust workflow, a seven-tool stdio MCP server, and a [single-task OrchRuntime finalize adapter](docs/orch-runtime-integration.md). The ten-group Gate 2 online comparison is complete but failed its wall-time and protocol-integrity gates; Gate 3 TypeScript/TSX support has not started.
