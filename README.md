@@ -2,7 +2,7 @@
 
 `mergetx` is a Rust-only, local merge kernel for concurrent coding tasks. It aligns Rust declarations with Tree-sitter byte spans, merges independent declarations without reprinting source, checks the candidate with Cargo, and advances an integration ref with Git compare-and-swap. Its current supported content profile is UTF-8 source, repository-relative UTF-8 Git paths, and Rust syntax covered by the analyzer. Non-UTF-8 source blobs and non-UTF-8 file paths must be routed through native Git outside the automatic merge API.
 
-The first release implements the Gate 1 offline workflow: `analyze`, `diff-symbols`, `merge`, and `tx begin|lease|prepare|commit|abort|slice|status|reconcile`. It does not include the Gate 2 MCP server or the Gate 3 TypeScript adapter.
+The implementation includes the Gate 1 Rust workflow, a seven-tool stdio MCP server, and a [single-task OrchRuntime finalize adapter](docs/orch-runtime-integration.md). The ten-group Gate 2 online comparison is complete but failed its wall-time and protocol-integrity gates; Gate 3 TypeScript/TSX support has not started.
 
 ## Build
 
@@ -98,7 +98,7 @@ python scripts/gate1.py run
 
 `freeze` writes commit IDs and blob hashes only; `run` refuses source drift and stores raw source snapshots, Cargo output, and transaction fixtures under ignored `target/gate1-runs/`. Historical symbol replays isolate one actual function or method edit from its original commit to measure whitelist fallback rate; separate rows retain observed multi-branch history. Conflict slices are compared against the complete Git conflict-marked file plus rendered compiler diagnostics. Raw Cargo JSON transport sizes are reported separately. Fixed local repair checks verify the slice repair contract; they do not measure Agent success or token cost.
 
-The online serial, naive Git-parallel, and `mergetx` Agent cost comparison remains a Gate 2 experiment. The evaluator does not mark Gate 2 or Gate 3 complete when Gate 1 thresholds fail; do not replace missing model/token telemetry with synthetic estimates.
+Gate 1 acceptance and its offline evidence are in `benchmarks/gate1-results.json`. The completed Gate 2 serial, naive Git-parallel, and Mergetx Agent comparison is in `benchmarks/gate2-results.json`; it reports observed model usage and task outcomes, and marks Gate 2 false because wall time and the unchanged-protocol audit failed. Gate 3 remains blocked.
 
 Run `cargo run -p mergetx-merge --example benchmark -- benchmarks/run.json` for the source-free synthetic suite. Run `python scripts/check_licenses.py` for the dependency expression audit. Review [LICENSE](LICENSE) before publishing.
 

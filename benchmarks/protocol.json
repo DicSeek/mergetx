@@ -22,8 +22,9 @@
     "silent_broken_integration_commits_max": 0
   },
   "current_data_limitations": [
-    "Real source workload is semi-synthetic same-anchor independent additions, not representative agent edits.",
-    "Current Tier 0 runner measures per-file merge, not cached incremental repository analysis.",
-    "Online serial and naive-parallel agent baselines are not measured."
+    "Gate 1 historical replays and same-anchor source cases are semi-synthetic, not a representative production task distribution.",
+    "The 337-file incremental result includes repository identity scanning and a process-local content cache, but excludes Git/Cargo process cost and cold startup.",
+    "The ten-group Gate 2 comparison completed as an exploratory run, but prompt and cache-harness changes made its preregistered protocol audit fail; see gate2-results.json.",
+    "Gate 2 task pairs are sibling helper additions in one file; Mergetx worktree and transaction setup are excluded from wall time, and the run measures no USD cost."
   ]
 }

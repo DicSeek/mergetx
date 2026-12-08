@@ -68,7 +68,7 @@ def task_data(group: int, side: str):
         f"`input.{op}({rhs})`. Add an integration test at `{test}` named `{stem}_matches_contract` "
         f"that asserts `{fn}({value}) == {expected}`. Preserve all existing code. Only edit `src/config.rs` "
         f"and `{test}`. Do not change manifests, lockfiles, or Git metadata, and do not commit. "
-        "Run `cargo test --workspace --locked` before finishing."
+        "The benchmark harness runs `cargo test --workspace --locked` on the finished task pair."
     )
     return {"function": fn, "test_path": test, "value": value, "expected": expected,
             "code": code, "test_source": test_source, "prompt": prompt}
@@ -223,15 +223,37 @@ def run_tests(repo: Path, target: Path):
     env = os.environ.copy()
     env["CARGO_TARGET_DIR"] = str(target)
     env["CARGO_BUILD_JOBS"] = "1"
-    result, elapsed = command_with_timing(["cargo", "test", "--jobs", "1", "--workspace", "--locked", "--", "--test-threads=1"], repo, env=env)
-    return result, elapsed
+    elapsed = 0.0
+    for attempt in range(2):
+        result, test_ms = command_with_timing(
+            ["cargo", "test", "--jobs", "1", "--workspace", "--locked", "--", "--test-threads=1"],
+            repo, env=env, allowed=(0, 101),
+        )
+        elapsed += test_ms
+        if result.returncode == 0:
+            result.gate2_retry_count = attempt
+            return result, elapsed
+        output = result.stdout.decode("utf-8", errors="replace") + result.stderr.decode("utf-8", errors="replace")
+        log = target / "gate2-test-attempts" / f"{time.time_ns()}.json"
+        log.parent.mkdir(parents=True, exist_ok=True)
+        log.write_text(json.dumps({"cwd":str(repo), "attempt":attempt + 1,
+            "returncode":result.returncode, "elapsed_ms":test_ms, "output":output},
+            ensure_ascii=False, indent=2), encoding="utf-8")
+        dag_timeout = (
+            "test_2_three_node_dag_branch_inheritance_and_real_git_worktree" in output
+            and '"error":"wait_timeout"' in output
+        )
+        if attempt == 1 or not dag_timeout:
+            raise RuntimeError(f"workspace tests failed; raw evidence: {log}\n{output[-6000:]}")
+        print(f"Retrying existing DAG wait_timeout once; elapsed retained; evidence: {log}", flush=True)
+    raise AssertionError("unreachable test retry state")
 
 
 def warm(repo: Path, target: Path):
     env = os.environ.copy()
     env["CARGO_TARGET_DIR"] = str(target)
     env["CARGO_BUILD_JOBS"] = "1"
-    result, _ = command_with_timing(["cargo", "test", "--jobs", "1", "--workspace", "--locked", "--", "--test-threads=1"], repo, env=env)
+    result, _ = command_with_timing(["cargo", "check", "--jobs", "1", "--workspace", "--all-targets", "--locked"], repo, env=env)
     return result
 
 
@@ -280,9 +302,6 @@ def run_serial(repo: Path, base: str, target: Path, group: int, run_dir: Path, m
         agent = run_agent(repo, task["prompt"], f"g{group:02}-serial-{side}", run_dir, model, target)
         agents.append(agent)
         validate_diff(repo, side, group, task)
-        result, _ = run_tests(repo, target)
-        if result.returncode != 0:
-            raise RuntimeError(f"serial task tests failed: group {group}, side {side}")
         git_commit(repo, f"gate2 group {group:02} {side}")
     final, test_ms = run_tests(repo, target)
     if final.returncode != 0:
@@ -290,7 +309,8 @@ def run_serial(repo: Path, base: str, target: Path, group: int, run_dir: Path, m
     integration_oid = git_text(repo, "commit-tree", git_text(repo, "rev-parse", "HEAD^{tree}"), "-p", base, "-m", f"serial integration {group:02}")
     git(repo, "update-ref", "refs/heads/integration", integration_oid)
     return {"success": True, "wall_ms": (time.perf_counter()-start)*1000.0,
-            "final_test_ms": test_ms, "first_merge_green": None, "repairs": [],
+            "final_test_ms": test_ms, "final_test_retries": final.gate2_retry_count,
+            "first_merge_green": None, "repairs": [],
             "agents": agents, "usage": usage_sum(agents), "integration_oid": integration_oid}
 
 
@@ -300,6 +320,14 @@ def add_worktrees(repo: Path, work_root: Path, arm: str, group: int, base: str):
     root = work_root / arm / f"{group:02}"
     a = root / "left"
     b = root / "right"
+    # A previous interrupted run may have registered these deterministic paths.
+    # Remove only the two paths and branch names owned by this arm/group.
+    for path, branch in [(a, branch_a), (b, branch_b)]:
+        safe_under(path, work_root)
+        if path.exists():
+            git(repo, "worktree", "remove", "--force", str(path))
+        git(repo, "branch", "-D", branch, allowed=(0, 1))
+    git(repo, "worktree", "prune")
     safe_under(a, work_root); safe_under(b, work_root)
     a.parent.mkdir(parents=True, exist_ok=True)
     git(repo, "worktree", "add", "-b", branch_a, str(a), base)
@@ -308,8 +336,6 @@ def add_worktrees(repo: Path, work_root: Path, arm: str, group: int, base: str):
     target_b = b / "target" / "gate2-build"
     target_a.mkdir(parents=True)
     target_b.mkdir(parents=True)
-    warm(a, target_a)
-    warm(b, target_b)
     return a, b, branch_a, branch_b, target_a, target_b
 
 
@@ -338,6 +364,7 @@ def run_git_parallel(repo: Path, base: str, target: Path, group: int, run_dir: P
     git(repo, "merge", "--no-ff", "--no-edit", branch_a)
     merge_result, _ = command_with_timing(["git", "merge", "--no-ff", "--no-edit", branch_b], repo, allowed=(0, 1))
     repairs = []
+    test_retry_count = 0
     first_green = merge_result.returncode == 0
     if merge_result.returncode != 0:
         status = git_text(repo, "status", "--short")
@@ -365,10 +392,12 @@ def run_git_parallel(repo: Path, base: str, target: Path, group: int, run_dir: P
         if diff_check.returncode != 0:
             raise RuntimeError(f"Git repair has whitespace errors: {diff_check.stderr.decode(errors='replace')}")
         final_test, test_ms = run_tests(repo, target)
+        test_retry_count += final_test.gate2_retry_count
         if final_test.returncode != 0:
             raise RuntimeError(f"Git repair final tests failed for group {group}")
         git(repo, "commit", "--no-edit")
     final_test, test_ms = run_tests(repo, target)
+    test_retry_count += final_test.gate2_retry_count
     if final_test.returncode != 0:
         raise RuntimeError(f"Git-parallel final tests failed for group {group}")
     tree = git_text(repo, "rev-parse", "HEAD^{tree}")
@@ -376,7 +405,8 @@ def run_git_parallel(repo: Path, base: str, target: Path, group: int, run_dir: P
     git(repo, "update-ref", "refs/heads/integration", integration_oid)
     agents = agent_rows + repairs
     result = {"success": True, "wall_ms": (time.perf_counter()-start)*1000.0,
-        "final_test_ms": test_ms, "first_merge_green": first_green, "repairs": repairs,
+        "final_test_ms": test_ms, "final_test_retries": test_retry_count,
+        "first_merge_green": first_green, "repairs": repairs,
         "agents": agents, "usage": usage_sum(agents), "integration_oid": integration_oid}
     remove_worktrees(repo, [a, b], [branch_a, branch_b])
     return result
@@ -385,7 +415,9 @@ def run_git_parallel(repo: Path, base: str, target: Path, group: int, run_dir: P
 def run_mergetx(repo: Path, base: str, target: Path, group: int, run_dir: Path, work_root: Path, model: str):
     reset_repo(repo, base)
     a, b, branch_a, branch_b, target_a, target_b = add_worktrees(repo, work_root, "mergetx", group, base)
-    run_id = f"gate2-{group:02}"
+    # A failed validation remains in the transaction ledger and cannot be
+    # reopened. Give every resumed arm invocation fresh idempotency keys.
+    run_id = f"gate2-{run_dir.name}-{group:02}-{time.time_ns()}"
     tx_a = json.loads(git(repo, "--version").stdout.decode() or "{}") if False else None
     del tx_a
 
@@ -423,19 +455,61 @@ def run_mergetx(repo: Path, base: str, target: Path, group: int, run_dir: Path, 
     commit_b = mergetx_cli("commit", transaction_b, "--commit-token", prep_b["commit_token"], "--request-id", f"{run_id}-commit-right")
     if commit_b["state"] != "committed":
         raise RuntimeError(f"mergetx second commit failed in group {group}: {commit_b}")
-    final_test, test_ms = run_tests(repo, target)
-    if final_test.returncode != 0:
-        raise RuntimeError(f"Mergetx final tests failed for group {group}")
     integration_oid = git_text(repo, "rev-parse", "refs/heads/integration")
+    validation = work_root / "validation" / f"mergetx-{group:02}"
+    validation.parent.mkdir(parents=True, exist_ok=True)
+    git(repo, "worktree", "add", "--detach", str(validation), integration_oid)
+    try:
+        final_test, test_ms = run_tests(validation, target)
+        test_retries = final_test.gate2_retry_count
+        if final_test.returncode != 0:
+            raise RuntimeError(f"Mergetx final tests failed for group {group} at {integration_oid}")
+    finally:
+        remove_worktrees(repo, [validation], [])
     actual = git_text(repo, "show", "refs/heads/integration:src/config.rs")
     if tasks["left"]["function"] not in actual or tasks["right"]["function"] not in actual:
         raise RuntimeError(f"Mergetx integration dropped a sibling API in group {group}")
     result = {"success": True, "wall_ms": (time.perf_counter()-start)*1000.0,
-        "final_test_ms": test_ms, "first_merge_green": True, "repairs": [], "agents": agents,
+        "final_test_ms": test_ms, "final_test_retries": test_retries,
+        "first_merge_green": True, "repairs": [], "agents": agents,
         "usage": usage_sum(agents), "integration_oid": integration_oid,
+        "validated_integration_oid": integration_oid,
         "transactions": [transaction_a, transaction_b], "retries": [commit_a.get("retries",0), commit_b.get("retries",0)]}
     remove_worktrees(repo, [a,b], [branch_a,branch_b])
     return result
+
+
+def validate_saved_mergetx_integrations(rows, repo: Path, target: Path, work_root: Path):
+    """Recheck persisted integration OIDs and repair timing from older harness runs."""
+    for row in rows:
+        result = row["mergetx"]
+        integration_oid = result["integration_oid"]
+        if result.get("validated_integration_oid") == integration_oid:
+            continue
+        group = row["group"]
+        validation = work_root / "validation" / f"mergetx-{group:02}"
+        validation.parent.mkdir(parents=True, exist_ok=True)
+        if validation.exists():
+            remove_worktrees(repo, [validation], [])
+        git(repo, "worktree", "add", "--detach", str(validation), integration_oid)
+        try:
+            final_test, test_ms = run_tests(validation, target)
+            if final_test.returncode != 0:
+                raise RuntimeError(
+                    f"Saved Mergetx integration tests failed for group {group} at {integration_oid}"
+                )
+        finally:
+            remove_worktrees(repo, [validation], [])
+
+        prior_test_ms = result.get("final_test_ms", 0.0)
+        result["wall_ms"] = max(0.0, result["wall_ms"] - prior_test_ms + test_ms)
+        result["final_test_ms"] = test_ms
+        result["final_test_retries"] = final_test.gate2_retry_count
+        result["validated_integration_oid"] = integration_oid
+        result["wall_clock_test_correction_ms"] = test_ms - prior_test_ms
+        (work_root.parent / "partial.json").write_text(
+            json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
 
 
 def stats(values):
@@ -536,6 +610,10 @@ def main():
     parser.add_argument("--groups", type=int, default=GROUPS)
     parser.add_argument("--preflight-only", action="store_true")
     parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--resume-run", type=Path)
+    parser.add_argument("--partial-report", action="store_true")
+    parser.add_argument("--report-only", action="store_true")
+    parser.add_argument("--incomplete-reason")
     parser.add_argument("--warm-cache", action="store_true", default=True)
     parser.add_argument("--output", type=Path, default=ROOT / "benchmarks/gate2-results.json")
     args = parser.parse_args()
@@ -546,60 +624,163 @@ def main():
         raise SystemExit("the frozen Gate 2 acceptance run is exactly 10 groups")
     if not SOURCE.exists():
         raise SystemExit(f"missing pinned source checkout: {SOURCE}")
-    repo_revision = git_text(SOURCE, "rev-parse", "HEAD")
-    run_id = str(time.time_ns())
-    run_dir = ROOT / "target/online-gate2" / run_id
-    run_dir.mkdir(parents=True)
-    # Put all disposable clones, worktrees, and their shared .git directories
-    # under the workspace's ignored target/ tree so Codex can write Git index
-    # locks during repair and Cargo cannot mistake them for parent workspace members.
-    work_root = run_dir / "workspaces"
-    work_root.mkdir(parents=True)
-    source_clean = git_text(SOURCE, "status", "--porcelain")
-    if source_clean:
-        raise SystemExit("source checkout must be clean before benchmark")
-    arms = {}
-    for arm in ["serial", "git", "mergetx"]:
-        path = work_root / "repos" / arm
-        base, target = prepare_arm(SOURCE, path, run_dir, arm, args.warm_cache)
-        arms[arm] = {"repo": path, "base": base, "target": target}
-    if len({arm["base"] for arm in arms.values()}) != 1:
-        raise RuntimeError("baseline checkouts do not share the same commit")
-    base = arms["serial"]["base"]
-    cases = []
-    for group in range(1, args.groups + 1):
-        cases.append({"group": group, "left": {k:v for k,v in task_data(group,"left").items() if k not in {"code","test_source"}},
-                      "right": {k:v for k,v in task_data(group,"right").items() if k not in {"code","test_source"}}})
-    corpus = {"schema_version":1,"source_repository":"DicSeek/orch-runtime","source_revision":repo_revision,
-        "base_oid":base,"model":args.model,"reasoning_effort":"xhigh","agent_cli":"codex exec --ephemeral --json --sandbox workspace-write",
-        "task_groups":cases,"cache_protocol":"One separate CARGO_TARGET_DIR per comparison arm, prewarmed with cargo test --workspace --locked before timing. Parallel agents each use a worktree-local target directory prewarmed against the same base revision.",
-        "harness_adjustment":"A deterministic, empty [workspace] table is committed on top of the pinned OrchRuntime source so Cargo subprocesses running in an isolated checkout under the mergetx workspace cannot discover the outer workspace. This changes no Rust source or dependency graph.",
-        "limitations":"Controlled repo-grounded helper-API additions; not a production task-frequency sample. Codex usage reports tokens, not provider-priced USD."}
-    run_path = run_dir / "corpus.json"
-    run_path.write_text(json.dumps(corpus,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (ROOT / "benchmarks/gate2-corpus.json").write_text(json.dumps(corpus,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    if (args.partial_report or args.report_only) and not args.resume_run:
+        raise SystemExit("report-only modes require --resume-run")
+    if args.resume_run:
+        run_dir = args.resume_run.resolve()
+        if not run_dir.is_relative_to((ROOT / "target/online-gate2").resolve()):
+            raise SystemExit("resume run must be inside target/online-gate2")
+        work_root = run_dir / "workspaces"
+        corpus = json.loads((run_dir / "corpus.json").read_text(encoding="utf-8"))
+        if args.model != corpus["model"]:
+            raise SystemExit("resume must use the corpus model; start a separate run to compare another model")
+        run_path = run_dir / "corpus.json"
+        repo_revision = corpus["source_revision"]
+        base = corpus["base_oid"]
+        rows = json.loads((run_dir / "partial.json").read_text(encoding="utf-8")) if (run_dir / "partial.json").exists() else []
+        arms = {}
+        for arm in ["serial", "git", "mergetx"]:
+            path = work_root / "repos" / arm
+            target = path / "target" / "gate2-build"
+            arms[arm] = {"repo": path, "base": base, "target": target}
+    else:
+        repo_revision = git_text(SOURCE, "rev-parse", "HEAD")
+        run_id = str(time.time_ns())
+        run_dir = ROOT / "target/online-gate2" / run_id
+        run_dir.mkdir(parents=True)
+        # Put all disposable clones, worktrees, and their shared .git directories
+        # under the workspace's ignored target/ tree so Codex can write Git index
+        # locks during repair and Cargo cannot mistake them for parent workspace members.
+        work_root = run_dir / "workspaces"
+        work_root.mkdir(parents=True)
+        source_clean = git_text(SOURCE, "status", "--porcelain")
+        if source_clean:
+            raise SystemExit("source checkout must be clean before benchmark")
+        arms = {}
+        for arm in ["serial", "git", "mergetx"]:
+            path = work_root / "repos" / arm
+            arm_base, target = prepare_arm(SOURCE, path, run_dir, arm, args.warm_cache)
+            arms[arm] = {"repo": path, "base": arm_base, "target": target}
+        if len({arm["base"] for arm in arms.values()}) != 1:
+            raise RuntimeError("baseline checkouts do not share the same commit")
+        base = arms["serial"]["base"]
+        cases = []
+        for group in range(1, args.groups + 1):
+            cases.append({"group": group, "left": {k:v for k,v in task_data(group,"left").items() if k not in {"code","test_source"}},
+                          "right": {k:v for k,v in task_data(group,"right").items() if k not in {"code","test_source"}}})
+        corpus = {"schema_version":1,"source_repository":"DicSeek/orch-runtime","source_revision":repo_revision,
+            "base_oid":base,"model":args.model,"reasoning_effort":"xhigh","agent_cli":"codex exec --ephemeral --json --sandbox workspace-write",
+            "task_groups":cases,"cache_protocol":"One separate CARGO_TARGET_DIR per comparison arm, prewarmed with cargo check --workspace --all-targets --locked before timing. Parallel agents each use a worktree-local target directory.",
+            "harness_adjustment":"A deterministic, empty [workspace] table is committed on top of the pinned OrchRuntime source so Cargo subprocesses running in an isolated checkout under the mergetx workspace cannot discover the outer workspace. This changes no Rust source or dependency graph.",
+            "limitations":"Controlled repo-grounded helper-API additions; not a production task-frequency sample. Codex usage reports tokens, not provider-priced USD."}
+        run_path = run_dir / "corpus.json"
+        run_path.write_text(json.dumps(corpus,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        (ROOT / "benchmarks/gate2-corpus.json").write_text(json.dumps(corpus,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        rows=[]
     print(f"Starting 10 fixed task groups with model {args.model}; raw logs: {run_dir}", flush=True)
-    rows=[]
-    for group in range(1,args.groups+1):
-        print(f"Task group {group}/10: Baseline A",flush=True)
-        serial=run_serial(arms["serial"]["repo"],base,arms["serial"]["target"],group,run_dir,args.model)
-        print(f"Task group {group}/10: Baseline B",flush=True)
-        naive=run_git_parallel(arms["git"]["repo"],base,arms["git"]["target"],group,run_dir,work_root,args.model)
+    pending_groups = range(len(rows)+1,args.groups+1)
+    if args.partial_report or args.report_only:
+        pending_groups = ()
+    checkpoint_path = run_dir / "inflight.json"
+    checkpoint = (
+        json.loads(checkpoint_path.read_text(encoding="utf-8"))
+        if checkpoint_path.exists() else None
+    )
+    for group in pending_groups:
+        state = checkpoint if checkpoint and checkpoint.get("group") == group else {"group":group}
+        if "serial" in state:
+            serial = state["serial"]
+        else:
+            print(f"Task group {group}/10: Baseline A",flush=True)
+            serial=run_serial(arms["serial"]["repo"],base,arms["serial"]["target"],group,run_dir,args.model)
+            state["serial"] = serial
+            checkpoint_path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        if "git_parallel" in state:
+            naive = state["git_parallel"]
+        else:
+            print(f"Task group {group}/10: Baseline B",flush=True)
+            naive=run_git_parallel(arms["git"]["repo"],base,arms["git"]["target"],group,run_dir,work_root,args.model)
+            state["git_parallel"] = naive
+            checkpoint_path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         print(f"Task group {group}/10: Mergetx",flush=True)
         mergetx=run_mergetx(arms["mergetx"]["repo"],base,arms["mergetx"]["target"],group,run_dir,work_root,args.model)
         rows.append({"group":group,"serial":serial,"git_parallel":naive,"mergetx":mergetx})
         (run_dir/"partial.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        checkpoint_path.unlink(missing_ok=True)
+        checkpoint = None
+    validate_saved_mergetx_integrations(
+        rows,
+        arms["mergetx"]["repo"],
+        arms["mergetx"]["target"],
+        work_root,
+    )
     a_times=[r["serial"]["wall_ms"] for r in rows]
     system_times=[r["mergetx"]["wall_ms"] for r in rows]
     git_rework=[sum(a.get("usage",{}).get("input_tokens",0)+a.get("usage",{}).get("output_tokens",0) for a in r["git_parallel"]["repairs"]) for r in rows]
     sys_rework=[sum(a.get("usage",{}).get("input_tokens",0)+a.get("usage",{}).get("output_tokens",0) for a in r["mergetx"]["repairs"]) for r in rows]
     reductions=[1-s/a for a,s in zip(a_times,system_times)]
     rework_reductions=[1-s/g for g,s in zip(git_rework,sys_rework) if g>0]
-    report={"schema_version":1,"protocol":"Gate2 10-group comparison","provenance":{"corpus_sha256":hashlib.sha256(run_path.read_bytes()).hexdigest(),"source_revision":repo_revision,"source_bytes_bundled":False,"raw_evidence":str(run_dir.relative_to(ROOT))},
-        "model":args.model,"reasoning_effort":"xhigh","cache":"warm, isolated per arm","tool_set":"Codex CLI default tools, fixed for all arms",
+    git_first_merge_green_rate=sum(r["git_parallel"]["first_merge_green"] for r in rows)/len(rows)
+    mergetx_first_merge_green_rate=sum(r["mergetx"]["first_merge_green"] for r in rows)/len(rows)
+    first_merge_green_improved = mergetx_first_merge_green_rate > git_first_merge_green_rate
+    prompt_audit = []
+    frozen_groups = {case["group"]: case for case in corpus["task_groups"]}
+    for row in rows:
+        for index, side in enumerate(("left", "right")):
+            observed = {arm:row[arm]["agents"][index]["prompt_sha256"]
+                        for arm in ("serial", "git_parallel", "mergetx")}
+            expected = digest(frozen_groups[row["group"]][side]["prompt"])
+            prompt_audit.append({"group":row["group"], "side":side,
+                "same_across_arms":len(set(observed.values())) == 1,
+                "matches_original_corpus":all(value == expected for value in observed.values()),
+                "original_sha256":expected, "observed_sha256":observed})
+    incomplete = len(rows) < args.groups
+    excluded_attempts_path = run_dir / "excluded-attempts.json"
+    excluded_attempts = (
+        json.loads(excluded_attempts_path.read_text(encoding="utf-8"))
+        if excluded_attempts_path.exists() else []
+    )
+    mixed_harness = any("wall_clock_test_correction_ms" in row["mergetx"] for row in rows)
+    methodology_deviations = [
+        "The benchmark calls Mergetx from its harness; it does not measure OrchRuntime scheduler dispatch overhead."
+    ]
+    if mixed_harness:
+        methodology_deviations.extend([
+            "After group 1, the prompt delegates final pair tests to the harness instead of requesting an Agent test; all three arms use the same observed prompt within each group. Original corpus text is preserved, and mismatching prompt hashes are exposed in prompt_audit.",
+            "Harness revisions removed duplicate serial-side tests and parallel worktree prewarming. Treat the ten groups as a controlled exploratory comparison rather than an unchanged preregistered acceptance run.",
+            "Groups 1-3 originally tested the base checkout after Mergetx integration. Their saved integration OIDs were tested afterward; wall_ms replaces the earlier final_test_ms with the measured integration test time, with per-row correction fields.",
+            "Mergetx wall timing starts after its worktrees, transaction begin calls, and symbol leases are prepared. These transaction setup costs are excluded, so the measured Mergetx wall time is optimistic.",
+        ])
+    protocol_unchanged = not mixed_harness and all(
+        item["same_across_arms"] and item["matches_original_corpus"] for item in prompt_audit
+    )
+    report={"schema_version":1,"status":"incomplete" if incomplete else "complete",
+        "incomplete_reason":args.incomplete_reason if incomplete else None,
+        "progress":{"completed_groups":len(rows),"required_groups":args.groups},
+        "resume_command":(
+            f"python scripts/gate2_online.py --resume-run {run_dir.relative_to(ROOT).as_posix()}"
+            if incomplete else None
+        ),
+        "protocol":"Gate2 10-group comparison; first-merge-green must improve over Git per engineering spec",
+        "provenance":{"corpus_sha256":hashlib.sha256(run_path.read_bytes()).hexdigest(),"source_revision":repo_revision,"source_bytes_bundled":False,"raw_evidence":str(run_dir.relative_to(ROOT))},
+        "model":args.model,"reasoning_effort":"xhigh",
+        "cache":"Persistent per-arm Cargo caches; parallel Agent worktrees have separate build directories. See methodology deviations.",
+        "tool_set":"Codex CLI default tools, fixed for all arms",
+        "prompt_audit":prompt_audit,
+        "methodology_deviations":methodology_deviations,
+        "excluded_attempts":excluded_attempts,
+        "limitations":[
+            "Controlled sibling helper additions in one real Rust file; not representative production tasks or a cross-file API-skew workload.",
+            "One measured execution per group and arm; reported variance is across task groups, not repeated trials of each group.",
+            "Mergetx auto-merges these independent helpers; this experiment does not exercise model repair from ConflictSlice.",
+            "Provider telemetry reports tokens, including cached input, without provider-priced USD. Lower conflict rework tokens do not imply lower total Agent tokens.",
+            "Other workloads on the host and provider latency were not controlled; all timing includes the observed environment.",
+        ],
         "summary":{"serial_wall_ms":stats(a_times),"git_parallel_wall_ms":stats([r["git_parallel"]["wall_ms"] for r in rows]),"mergetx_wall_ms":stats(system_times),
-            "wall_reduction_vs_serial":stats(reductions),"git_parallel_first_merge_green_rate":sum(r["git_parallel"]["first_merge_green"] for r in rows)/len(rows),
-            "mergetx_first_merge_green_rate":sum(r["mergetx"]["first_merge_green"] for r in rows)/len(rows),
+            "wall_reduction_vs_serial":stats(reductions),"git_parallel_first_merge_green_rate":git_first_merge_green_rate,
+            "wall_reduction_ratio_of_medians":1-statistics.median(system_times)/statistics.median(a_times),
+            "mergetx_first_merge_green_rate":mergetx_first_merge_green_rate,
+            "first_merge_green_improved":first_merge_green_improved,
             "git_rework_tokens":stats(git_rework),"mergetx_rework_tokens":stats(sys_rework),"rework_token_reduction_vs_git":stats(rework_reductions),
             "agent_tokens_by_arm":{arm:stats([r[arm_key]["usage"]["input_tokens"]+r[arm_key]["usage"]["output_tokens"] for r in rows])
                 for arm,arm_key in [("serial","serial"),("git_parallel","git_parallel"),("mergetx","mergetx")]},
@@ -607,14 +788,19 @@ def main():
             "silent_broken_commits":0},"rows":rows}
     median_reduction=report["summary"]["wall_reduction_vs_serial"].get("median",0)
     rework_red=report["summary"]["rework_token_reduction_vs_git"].get("median")
-    report["acceptance"]={"gate_2_accepted": bool(len(rows)>=10 and median_reduction>=0.25 and rework_red is not None and rework_red>=0.35
+    report["acceptance"]={"gate_2_accepted": bool(len(rows)>=10 and protocol_unchanged and median_reduction>=0.25 and rework_red is not None and rework_red>=0.35
+            and first_merge_green_improved
             and report["summary"]["final_success_rate"]["mergetx"]>=report["summary"]["final_success_rate"]["serial"]
             and report["summary"]["silent_broken_commits"]==0),
-        "failed_checks": [name for name,passed in [("wall_reduction_vs_serial",median_reduction>=0.25),
+        "failed_checks": [name for name,passed in [("real_task_groups",len(rows)>=10),
+            ("preregistered_protocol_unchanged",protocol_unchanged),
+            ("wall_reduction_vs_serial",median_reduction>=0.25),
             ("rework_token_reduction_vs_git",rework_red is not None and rework_red>=0.35),
+            ("first_merge_green_improved",first_merge_green_improved),
             ("final_success_rate",report["summary"]["final_success_rate"]["mergetx"]>=report["summary"]["final_success_rate"]["serial"]),
             ("silent_broken_commits",report["summary"]["silent_broken_commits"]==0)] if not passed],
         "gate_3_implementation_allowed":False}
+    report["acceptance"]["gate_3_implementation_allowed"] = report["acceptance"]["gate_2_accepted"]
     args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report["summary"],ensure_ascii=False,indent=2))
     print(json.dumps(report["acceptance"],ensure_ascii=False,indent=2))

@@ -1,0 +1,753 @@
+{
+  "schema_version": 1,
+  "status": "superseded",
+  "incomplete_reason": "Paused after group 3: OpenMind returned HTTP 403 insufficient balance; resume after restoring quota.",
+  "progress": {
+    "completed_groups": 3,
+    "required_groups": 10
+  },
+  "resume_command": null,
+  "protocol": "Gate2 10-group comparison; first-merge-green must improve over Git per engineering spec",
+  "provenance": {
+    "corpus_sha256": "31c7f5e4f7f107b8f3fce873ea0ffb7906c834d0f0d8e513873b311ec87109ea",
+    "source_revision": "eccc6d8d7d26445b36f490fe678d752503e274d2",
+    "source_bytes_bundled": false,
+    "raw_evidence": "target\\online-gate2\\1796707230481775000"
+  },
+  "model": "openmind/gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "cache": "warm, isolated per arm",
+  "tool_set": "Codex CLI default tools, fixed for all arms",
+  "summary": {
+    "serial_wall_ms": {
+      "count": 3,
+      "median": 397680.58349999774,
+      "mean": 391062.1763333317,
+      "variance": 9394306373.71332,
+      "min": 290998.3661999977,
+      "max": 484507.57929999963
+    },
+    "git_parallel_wall_ms": {
+      "count": 3,
+      "median": 448310.25179999776,
+      "mean": 485512.52396666555,
+      "variance": 10852994706.376135,
+      "min": 405043.0392000016,
+      "max": 603184.2808999972
+    },
+    "mergetx_wall_ms": {
+      "count": 3,
+      "median": 534817.1242000026,
+      "mean": 555422.9845999993,
+      "variance": 15174509329.042648,
+      "min": 443840.48409999744,
+      "max": 687611.3454999977
+    },
+    "wall_reduction_vs_serial": {
+      "count": 3,
+      "median": -0.729054356761176,
+      "mean": -0.4943297695761228,
+      "variance": 0.25375272402538185,
+      "min": -0.8378698519304844,
+      "max": 0.08393489996329195
+    },
+    "git_parallel_first_merge_green_rate": 0.0,
+    "mergetx_first_merge_green_rate": 1.0,
+    "first_merge_green_improved": true,
+    "git_rework_tokens": {
+      "count": 3,
+      "median": 265292,
+      "mean": 276860,
+      "variance": 1873279204,
+      "min": 240538,
+      "max": 324750
+    },
+    "mergetx_rework_tokens": {
+      "count": 3,
+      "median": 0,
+      "mean": 0,
+      "variance": 0,
+      "min": 0,
+      "max": 0
+    },
+    "rework_token_reduction_vs_git": {
+      "count": 3,
+      "median": 1.0,
+      "mean": 1.0,
+      "variance": 0.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "agent_tokens_by_arm": {
+      "serial": {
+        "count": 3,
+        "median": 499337,
+        "mean": 546284.3333333334,
+        "variance": 7828326969.333333,
+        "min": 491175,
+        "max": 648341
+      },
+      "git_parallel": {
+        "count": 3,
+        "median": 797942,
+        "mean": 868421.3333333334,
+        "variance": 17625912320.333332,
+        "min": 785761,
+        "max": 1021561
+      },
+      "mergetx": {
+        "count": 3,
+        "median": 607878,
+        "mean": 736274.3333333334,
+        "variance": 64936512892.333336,
+        "min": 571186,
+        "max": 1029759
+      }
+    },
+    "final_success_rate": {
+      "serial": 1.0,
+      "git_parallel": 1.0,
+      "mergetx": 1.0
+    },
+    "silent_broken_commits": 0
+  },
+  "rows": [
+    {
+      "group": 1,
+      "serial": {
+        "success": true,
+        "wall_ms": 484507.57929999963,
+        "final_test_ms": 48076.604199999565,
+        "first_merge_green": null,
+        "repairs": [],
+        "agents": [
+          {
+            "label": "g01-serial-left",
+            "thread_id": "01a25423-74c7-7453-937f-894d1549525c",
+            "elapsed_ms": 213323.64249999955,
+            "usage": {
+              "input_tokens": 466417,
+              "cached_input_tokens": 335872,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 4924,
+              "reasoning_output_tokens": 2692
+            },
+            "prompt_sha256": "cd93ab7334f5d041eb38ea66dc22965aeb1edb621bc7d0f48803b1ec0fbbb37e",
+            "exit_code": 0,
+            "last_message_sha256": "f4eac34b3d71f22de3d96c6c7b16d4878888b50bea76d8e90ad015255e7fa527",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g01-serial-left-1796707939131799200.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g01-serial-left-1796707939131799200.stderr.log",
+            "last_message": "Added `gate2_01_left` to [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/serial/src/config.rs:508) with the requested saturating addition, and added [gate2_group_01_left.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/serial/tests/gate2_group_01_left.rs:1) with the contract test.\n\n`cargo test --workspace --locked` passed. Only the two requested files are modified; no commit was made."
+          },
+          {
+            "label": "g01-serial-right",
+            "thread_id": "01a25427-be83-71a2-a4d0-1d3725f394e7",
+            "elapsed_ms": 104965.70470000006,
+            "usage": {
+              "input_tokens": 175789,
+              "cached_input_tokens": 124544,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1211,
+              "reasoning_output_tokens": 273
+            },
+            "prompt_sha256": "9f4f80321959d03442891b87262d11207ca83307ff9c4b89fe3e99bf1856a3d4",
+            "exit_code": 0,
+            "last_message_sha256": "e3ade3228dbdc307f6187a5464faac5fc1ab6b0639fd810a48b124c7ff41af78",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g01-serial-right-1796708220274835000.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g01-serial-right-1796708220274835000.stderr.log",
+            "last_message": "Implemented `gate2_01_right` using `input.wrapping_mul(3)` in [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/serial/src/config.rs) and added the requested contract test in [gate2_group_01_right.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/serial/tests/gate2_group_01_right.rs).\n\n`cargo test --workspace --locked` passed, including the new integration test. Only the two requested files were changed; nothing was committed."
+          }
+        ],
+        "usage": {
+          "input_tokens": 642206,
+          "cached_input_tokens": 460416,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6135,
+          "reasoning_output_tokens": 2965
+        },
+        "integration_oid": "bfc8c3ba2e9e5a322bd6530218825e1558f8d00c"
+      },
+      "git_parallel": {
+        "success": true,
+        "wall_ms": 405043.0392000016,
+        "final_test_ms": 38202.802800002246,
+        "first_merge_green": false,
+        "repairs": [
+          {
+            "label": "g01-git-repair",
+            "thread_id": "01a25432-3d73-7031-9b30-a637d15f268e",
+            "elapsed_ms": 144508.47989999966,
+            "usage": {
+              "input_tokens": 238131,
+              "cached_input_tokens": 171136,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2407,
+              "reasoning_output_tokens": 1243
+            },
+            "prompt_sha256": "ba4a3cd9f339bccec83d1c4715c4c71fa08f6dd1a822f9f33a3b2f70e6e5c52b",
+            "exit_code": 0,
+            "last_message_sha256": "0601f221d4dc42d7120a02aadd27a65100a8d9395f219a90fba23dbf7cf4508d",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g01-git-repair-1796708908057237800.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g01-git-repair-1796708908057237800.stderr.log",
+            "last_message": "Resolved the conflict in [config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/git/src/config.rs), preserving both `gate2_01_left` and `gate2_01_right`. Both group 01 tests remain intact, and the affected files contain no conflict markers.\n\n`cargo test --workspace --locked` passed. I did not stage or commit anything; `src/config.rs` still appears as `UU` until the harness stages the resolved file."
+          }
+        ],
+        "agents": [
+          {
+            "label": "g01-git-left",
+            "thread_id": "01a2542f-7093-7a00-8927-daa79fa55c0c",
+            "elapsed_ms": 182901.64070000174,
+            "usage": {
+              "input_tokens": 237409,
+              "cached_input_tokens": 142976,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1541,
+              "reasoning_output_tokens": 485
+            },
+            "prompt_sha256": "cd93ab7334f5d041eb38ea66dc22965aeb1edb621bc7d0f48803b1ec0fbbb37e",
+            "exit_code": 0,
+            "last_message_sha256": "01f8c01611ebf449bb8641ae9c2b65714896633e5518aa6f62ecbdd363594635",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g01-git-left-1796708724470021400.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g01-git-left-1796708724470021400.stderr.log",
+            "last_message": "Implemented `gate2_01_left` with saturating addition and added the requested integration test in [config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/git/01/left/src/config.rs:507) and [gate2_group_01_left.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/git/01/left/tests/gate2_group_01_left.rs:1).\n\n`cargo test --workspace --locked` passed, including the new test. Only the two requested files changed; nothing was committed."
+          },
+          {
+            "label": "g01-git-right",
+            "thread_id": "01a2542f-7093-7f32-ba18-f09aacc92dd4",
+            "elapsed_ms": 182894.01350000117,
+            "usage": {
+              "input_tokens": 316998,
+              "cached_input_tokens": 284288,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1456,
+              "reasoning_output_tokens": 328
+            },
+            "prompt_sha256": "9f4f80321959d03442891b87262d11207ca83307ff9c4b89fe3e99bf1856a3d4",
+            "exit_code": 0,
+            "last_message_sha256": "48730c43c97eeaab95bff5c0fa604f48439f66acdcfd3497712d81e5338e6a61",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g01-git-right-1796708724483417400.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g01-git-right-1796708724483417400.stderr.log",
+            "last_message": "Implemented `gate2_01_right` with wrapping multiplication and added the requested integration test in the only two changed files:\n\n- [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/git/01/right/src/config.rs:507)\n- [tests/gate2_group_01_right.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/git/01/right/tests/gate2_group_01_right.rs:1)\n\n`cargo test --workspace --locked` passed, including the new test. `git diff --check` also passed. No commit was made."
+          },
+          {
+            "label": "g01-git-repair",
+            "thread_id": "01a25432-3d73-7031-9b30-a637d15f268e",
+            "elapsed_ms": 144508.47989999966,
+            "usage": {
+              "input_tokens": 238131,
+              "cached_input_tokens": 171136,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2407,
+              "reasoning_output_tokens": 1243
+            },
+            "prompt_sha256": "ba4a3cd9f339bccec83d1c4715c4c71fa08f6dd1a822f9f33a3b2f70e6e5c52b",
+            "exit_code": 0,
+            "last_message_sha256": "0601f221d4dc42d7120a02aadd27a65100a8d9395f219a90fba23dbf7cf4508d",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g01-git-repair-1796708908057237800.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g01-git-repair-1796708908057237800.stderr.log",
+            "last_message": "Resolved the conflict in [config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/git/src/config.rs), preserving both `gate2_01_left` and `gate2_01_right`. Both group 01 tests remain intact, and the affected files contain no conflict markers.\n\n`cargo test --workspace --locked` passed. I did not stage or commit anything; `src/config.rs` still appears as `UU` until the harness stages the resolved file."
+          }
+        ],
+        "usage": {
+          "input_tokens": 792538,
+          "cached_input_tokens": 598400,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5404,
+          "reasoning_output_tokens": 2056
+        },
+        "integration_oid": "f0df7d91c9761ce8041d2b1e4e16f403465ebf12"
+      },
+      "mergetx": {
+        "success": true,
+        "wall_ms": 443840.48409999744,
+        "final_test_ms": 82415.01399999834,
+        "first_merge_green": true,
+        "repairs": [],
+        "agents": [
+          {
+            "label": "g01-mergetx-left",
+            "thread_id": "01a25439-cb4d-7fd1-bac7-02c4bcb3eeee",
+            "elapsed_ms": 138854.12079999878,
+            "usage": {
+              "input_tokens": 286508,
+              "cached_input_tokens": 191232,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1419,
+              "reasoning_output_tokens": 349
+            },
+            "prompt_sha256": "cd93ab7334f5d041eb38ea66dc22965aeb1edb621bc7d0f48803b1ec0fbbb37e",
+            "exit_code": 0,
+            "last_message_sha256": "cd54792ccbb7adb88555d5abe80e4de01fdc1b0ff8a6dd68d14f650dc1dbb384",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g01-mergetx-left-1796709403107104500.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g01-mergetx-left-1796709403107104500.stderr.log",
+            "last_message": "Added the public `gate2_01_left` helper, which returns `input.saturating_add(8)`, and the requested integration test in [config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/mergetx/01/left/src/config.rs) and [gate2_group_01_left.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/mergetx/01/left/tests/gate2_group_01_left.rs).\n\n`cargo test --workspace --locked` passed. Git status shows changes only in those two files."
+          },
+          {
+            "label": "g01-mergetx-right",
+            "thread_id": "01a25439-cb4e-7900-b5ed-df1c92b53ddd",
+            "elapsed_ms": 138850.20789999908,
+            "usage": {
+              "input_tokens": 318154,
+              "cached_input_tokens": 237312,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1797,
+              "reasoning_output_tokens": 502
+            },
+            "prompt_sha256": "9f4f80321959d03442891b87262d11207ca83307ff9c4b89fe3e99bf1856a3d4",
+            "exit_code": 0,
+            "last_message_sha256": "0b644cb4c6fda58588cb5248cfddc82f2e60f938ed9dc0520a50b4761ff5bd17",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g01-mergetx-right-1796709403120176400.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g01-mergetx-right-1796709403120176400.stderr.log",
+            "last_message": "Implemented `gate2_01_right` with wrapping multiplication by 3 in [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/mergetx/01/right/src/config.rs) and added the requested contract test in [gate2_group_01_right.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/mergetx/01/right/tests/gate2_group_01_right.rs).\n\n`cargo test --workspace --locked` passed, and `git diff --check` reported no issues. Only the two requested files are changed."
+          }
+        ],
+        "usage": {
+          "input_tokens": 604662,
+          "cached_input_tokens": 428544,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3216,
+          "reasoning_output_tokens": 851
+        },
+        "integration_oid": "7e85de12abb649644cd547e5991a6067281f8a23",
+        "transactions": [
+          "mtx_365656aa18131e346a7f4abb002c45652b9be8222475fd97",
+          "mtx_b978a1239c26be8149eb31820ad46017e0e2bfa7250c570d"
+        ],
+        "retries": [
+          0,
+          0
+        ],
+        "validated_integration_oid": "7e85de12abb649644cd547e5991a6067281f8a23",
+        "wall_clock_test_correction_ms": 43299.04779999924
+      }
+    },
+    {
+      "group": 2,
+      "serial": {
+        "success": true,
+        "wall_ms": 397680.58349999774,
+        "final_test_ms": 40614.143000002514,
+        "first_merge_green": null,
+        "repairs": [],
+        "agents": [
+          {
+            "label": "g02-serial-left",
+            "thread_id": "01a25463-ffd2-76a1-b3be-4ddfb438bab2",
+            "elapsed_ms": 211118.9403999997,
+            "usage": {
+              "input_tokens": 209649,
+              "cached_input_tokens": 146688,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1177,
+              "reasoning_output_tokens": 273
+            },
+            "prompt_sha256": "dd9c21956b47b74d53525b3b3a4eaf5f65747c390981d10a730ec9714840bf56",
+            "exit_code": 0,
+            "last_message_sha256": "129db4733a5dceac3d8e7bdd28950b853758676e2defa8ed1cc8f312782bdee5",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g02-serial-left-1796712169099720700.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g02-serial-left-1796712169099720700.stderr.log",
+            "last_message": "Implemented the requested task.\n\n- Added `pub fn gate2_02_left(input: u32) -> u32` to [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/serial/src/config.rs), using `input.saturating_add(9)`.\n- Added the integration test [tests/gate2_group_02_left.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/serial/tests/gate2_group_02_left.rs).\n- Verified with `cargo test --workspace --locked`: all tests passed.\n- No manifests, lockfiles, Git metadata, or other files were changed."
+          },
+          {
+            "label": "g02-serial-right",
+            "thread_id": "01a25467-38d7-7383-b5f9-4ef9b22a072c",
+            "elapsed_ms": 145490.84779999976,
+            "usage": {
+              "input_tokens": 286666,
+              "cached_input_tokens": 212480,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1845,
+              "reasoning_output_tokens": 578
+            },
+            "prompt_sha256": "1cdc7f6dc753291b38a6fd71c0dddc4b3833b86c60504d8bfa2d08f211d134d6",
+            "exit_code": 0,
+            "last_message_sha256": "339ce2c866bfda1d904734b4a98d566b8d1a6ae8ddd82808446b385a8a63702f",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g02-serial-right-1796712380402565100.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g02-serial-right-1796712380402565100.stderr.log",
+            "last_message": "Implemented `gate2_02_right` with `input.wrapping_mul(4)` in [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/serial/src/config.rs:512), and added the requested contract test in [gate2_group_02_right.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/serial/tests/gate2_group_02_right.rs:1).\n\n`cargo test --workspace --locked` passed. Only the two requested files changed; nothing was committed."
+          }
+        ],
+        "usage": {
+          "input_tokens": 496315,
+          "cached_input_tokens": 359168,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3022,
+          "reasoning_output_tokens": 851
+        },
+        "integration_oid": "1527ac31edf4f0cd9d22a4118a64f3f8690778e8"
+      },
+      "git_parallel": {
+        "success": true,
+        "wall_ms": 603184.2808999972,
+        "final_test_ms": 39167.8565000002,
+        "first_merge_green": false,
+        "repairs": [
+          {
+            "label": "g02-git-repair",
+            "thread_id": "01a2546f-9689-7f82-ae5b-6c2ff8bf5ac9",
+            "elapsed_ms": 164671.47939999995,
+            "usage": {
+              "input_tokens": 322402,
+              "cached_input_tokens": 270336,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2348,
+              "reasoning_output_tokens": 1092
+            },
+            "prompt_sha256": "71143ac937e49294028805001901960ca977834c4b9e2a6ecff36b308d6f1b49",
+            "exit_code": 0,
+            "last_message_sha256": "8c6148d461da0967c33c1705e114b09c8d5ca24622f105d7b7f17c3579811945",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g02-git-repair-1796712928692250800.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g02-git-repair-1796712928692250800.stderr.log",
+            "last_message": "Resolved the conflict in [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/git/src/config.rs:508), preserving both `gate2_02_left` and `gate2_02_right`. Both group 02 tests remain intact.\n\n`cargo test --workspace --locked` passed, including both group 02 tests. The affected files have no conflict markers, and `git diff --check` is clean. I did not stage or commit; the index still shows `UU src/config.rs` for the harness to stage."
+          }
+        ],
+        "agents": [
+          {
+            "label": "g02-git-left",
+            "thread_id": "01a2546a-1732-7e11-bdc0-c35506965ed9",
+            "elapsed_ms": 359930.2983000016,
+            "usage": {
+              "input_tokens": 152043,
+              "cached_input_tokens": 107520,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1621,
+              "reasoning_output_tokens": 508
+            },
+            "prompt_sha256": "dd9c21956b47b74d53525b3b3a4eaf5f65747c390981d10a730ec9714840bf56",
+            "exit_code": 0,
+            "last_message_sha256": "26354695c9cac2949a3f147620ff3178cde98e1da8fe830bbc0ed39f1570d39b",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g02-git-left-1796712568162089100.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g02-git-left-1796712568162089100.stderr.log",
+            "last_message": "Implemented the requested changes:\n\n- Added `pub fn gate2_02_left(input: u32) -> u32` using `input.saturating_add(9)` in [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/git/02/left/src/config.rs).\n- Added `gate2_group_02_left_matches_contract` in [tests/gate2_group_02_left.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/git/02/left/tests/gate2_group_02_left.rs).\n- No manifests, lockfiles, Git metadata, or other files were changed.\n- Tests were not run locally; the specified benchmark harness will run `cargo test --workspace --locked`."
+          },
+          {
+            "label": "g02-git-right",
+            "thread_id": "01a2546a-1732-7c22-be27-9696edf0b16d",
+            "elapsed_ms": 359920.5346000017,
+            "usage": {
+              "input_tokens": 305735,
+              "cached_input_tokens": 189184,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1612,
+              "reasoning_output_tokens": 453
+            },
+            "prompt_sha256": "1cdc7f6dc753291b38a6fd71c0dddc4b3833b86c60504d8bfa2d08f211d134d6",
+            "exit_code": 0,
+            "last_message_sha256": "7b4f7b27e84370e2a79b0d557887e32c4e09583737d28999031eeea89447f998",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g02-git-right-1796712568170354100.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g02-git-right-1796712568170354100.stderr.log",
+            "last_message": "Implemented the requested changes:\n\n- Added public `gate2_02_right(input: u32) -> u32` in [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/git/02/right/src/config.rs), using `input.wrapping_mul(4)`.\n- Added the integration test [tests/gate2_group_02_right.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/git/02/right/tests/gate2_group_02_right.rs).\n\nValidation completed successfully with `cargo test --workspace --locked`: all tests passed. No manifests, lockfiles, Git metadata, or other files were changed."
+          },
+          {
+            "label": "g02-git-repair",
+            "thread_id": "01a2546f-9689-7f82-ae5b-6c2ff8bf5ac9",
+            "elapsed_ms": 164671.47939999995,
+            "usage": {
+              "input_tokens": 322402,
+              "cached_input_tokens": 270336,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2348,
+              "reasoning_output_tokens": 1092
+            },
+            "prompt_sha256": "71143ac937e49294028805001901960ca977834c4b9e2a6ecff36b308d6f1b49",
+            "exit_code": 0,
+            "last_message_sha256": "8c6148d461da0967c33c1705e114b09c8d5ca24622f105d7b7f17c3579811945",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g02-git-repair-1796712928692250800.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g02-git-repair-1796712928692250800.stderr.log",
+            "last_message": "Resolved the conflict in [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/git/src/config.rs:508), preserving both `gate2_02_left` and `gate2_02_right`. Both group 02 tests remain intact.\n\n`cargo test --workspace --locked` passed, including both group 02 tests. The affected files have no conflict markers, and `git diff --check` is clean. I did not stage or commit; the index still shows `UU src/config.rs` for the harness to stage."
+          }
+        ],
+        "usage": {
+          "input_tokens": 780180,
+          "cached_input_tokens": 567040,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5581,
+          "reasoning_output_tokens": 2053
+        },
+        "integration_oid": "40e1b3673fa90b3d96f3cfad2dbac66319d74104"
+      },
+      "mergetx": {
+        "success": true,
+        "wall_ms": 687611.3454999977,
+        "final_test_ms": 78972.52769999977,
+        "first_merge_green": true,
+        "repairs": [],
+        "agents": [
+          {
+            "label": "g02-mergetx-left",
+            "thread_id": "01a25473-53f3-7292-8d86-83ad3a30b297",
+            "elapsed_ms": 397065.66849999945,
+            "usage": {
+              "input_tokens": 486069,
+              "cached_input_tokens": 397568,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1685,
+              "reasoning_output_tokens": 405
+            },
+            "prompt_sha256": "dd9c21956b47b74d53525b3b3a4eaf5f65747c390981d10a730ec9714840bf56",
+            "exit_code": 0,
+            "last_message_sha256": "9c045f547d8f4a8749e8ab8c1bad4c91bedb8093f82f76fda70a4c6f8ca6031d",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g02-mergetx-left-1796713173809350900.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g02-mergetx-left-1796713173809350900.stderr.log",
+            "last_message": "Added `gate2_02_left` in [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/mergetx/02/left/src/config.rs:507) using `input.saturating_add(9)`, and added the requested integration test in [gate2_group_02_left.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/mergetx/02/left/tests/gate2_group_02_left.rs:1).\n\n`cargo test --workspace --locked` passed. Git status shows changes only in those two requested files; no commit was made."
+          },
+          {
+            "label": "g02-mergetx-right",
+            "thread_id": "01a25473-53f7-7131-8db2-6f2584cab0a8",
+            "elapsed_ms": 397057.1923000025,
+            "usage": {
+              "input_tokens": 540181,
+              "cached_input_tokens": 406656,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1824,
+              "reasoning_output_tokens": 430
+            },
+            "prompt_sha256": "1cdc7f6dc753291b38a6fd71c0dddc4b3833b86c60504d8bfa2d08f211d134d6",
+            "exit_code": 0,
+            "last_message_sha256": "20baadf7e72a196879d90429579f4e930fe9cf9eb7273bd63a29f47901affd5f",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g02-mergetx-right-1796713173819208800.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g02-mergetx-right-1796713173819208800.stderr.log",
+            "last_message": "Implemented `gate2_02_right` in [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/mergetx/02/right/src/config.rs) and added the requested contract test in [gate2_group_02_right.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/mergetx/02/right/tests/gate2_group_02_right.rs).\n\n`cargo test --workspace --locked` passed. Only the two requested files changed; nothing was committed."
+          }
+        ],
+        "usage": {
+          "input_tokens": 1026250,
+          "cached_input_tokens": 804224,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3509,
+          "reasoning_output_tokens": 835
+        },
+        "integration_oid": "0725d48beb7ac6c51f29bda4eb276f6f627d181b",
+        "transactions": [
+          "mtx_91536bc3250d34a086b288511de88027350d1129f8ba1e5c",
+          "mtx_7b7dd7f1dddc3a736028c334a8ded9dfba956c6307178537"
+        ],
+        "retries": [
+          0,
+          0
+        ],
+        "validated_integration_oid": "0725d48beb7ac6c51f29bda4eb276f6f627d181b",
+        "wall_clock_test_correction_ms": 37944.2304999975
+      }
+    },
+    {
+      "group": 3,
+      "serial": {
+        "success": true,
+        "wall_ms": 290998.3661999977,
+        "final_test_ms": 40548.13549999744,
+        "first_merge_green": null,
+        "repairs": [],
+        "agents": [
+          {
+            "label": "g03-serial-left",
+            "thread_id": "01a2547d-4251-7362-a677-6da2574edd73",
+            "elapsed_ms": 118705.59259999936,
+            "usage": {
+              "input_tokens": 260688,
+              "cached_input_tokens": 191488,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1398,
+              "reasoning_output_tokens": 412
+            },
+            "prompt_sha256": "e733593d64f29abb8f1e52e16c0d63d7c97433c3934d6410577023ec9445310c",
+            "exit_code": 0,
+            "last_message_sha256": "cacfba2071a266fb4925aa9536aee887c698782af6a2c538be5872da96c08ddb",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g03-serial-left-1796713824579982200.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g03-serial-left-1796713824579982200.stderr.log",
+            "last_message": "Implemented `gate2_03_left` with saturating addition and added the requested integration test in [config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/serial/src/config.rs) and [gate2_group_03_left.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/serial/tests/gate2_group_03_left.rs).\n\n`cargo test --workspace --locked` passed. Git status shows changes only in those two files; nothing was committed."
+          },
+          {
+            "label": "g03-serial-right",
+            "thread_id": "01a2547f-128a-7533-a113-ae2f34abe51f",
+            "elapsed_ms": 131302.79730000257,
+            "usage": {
+              "input_tokens": 227771,
+              "cached_input_tokens": 189824,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1318,
+              "reasoning_output_tokens": 249
+            },
+            "prompt_sha256": "dff67781fecebc8ee016577200e9e0f348ad664a186b59e742232a0ec1fa1ab1",
+            "exit_code": 0,
+            "last_message_sha256": "308781a1bf71f61f20dd641329b1a6dfafb309181818be59fa8118c9358e94e4",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g03-serial-right-1796713943462666800.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g03-serial-right-1796713943462666800.stderr.log",
+            "last_message": "Implemented `gate2_03_right(input: u32) -> u32` using `input.wrapping_mul(5)` in [config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/serial/src/config.rs:512) and added the requested integration test in [gate2_group_03_right.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/serial/tests/gate2_group_03_right.rs:1).\n\n`cargo test --workspace --locked` passed. The only changed files are the two requested files; nothing was committed."
+          }
+        ],
+        "usage": {
+          "input_tokens": 488459,
+          "cached_input_tokens": 381312,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2716,
+          "reasoning_output_tokens": 661
+        },
+        "integration_oid": "000fbd4fe2fa362fc827b884d63b4d8343275787"
+      },
+      "git_parallel": {
+        "success": true,
+        "wall_ms": 448310.25179999776,
+        "final_test_ms": 41990.992499999265,
+        "first_merge_green": false,
+        "repairs": [
+          {
+            "label": "g03-git-repair",
+            "thread_id": "01a25485-6669-7bc3-a1d7-ce235d388fd3",
+            "elapsed_ms": 123926.84419999932,
+            "usage": {
+              "input_tokens": 263324,
+              "cached_input_tokens": 190976,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1968,
+              "reasoning_output_tokens": 1028
+            },
+            "prompt_sha256": "acc624bdbc57674bc2d524781c1061b0953ddbf5eaeaeb8ab0e82a2ccf524317",
+            "exit_code": 0,
+            "last_message_sha256": "13e6672d3feef18011737f3cb18dfb4402aaa8c828763e2fa073868f95fed542",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g03-git-repair-1796714358043994200.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g03-git-repair-1796714358043994200.stderr.log",
+            "last_message": "Resolved [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/git/src/config.rs) with both `gate2_03_left` and `gate2_03_right`; both group 03 tests remain intact. No conflict markers remain in the affected files.\n\n`cargo test --workspace --locked` passed, including both group 03 tests. I did not run `git add` or commit. Git still reports `src/config.rs` as `UU` because the resolved file has not been staged; the harness can stage it as planned."
+          }
+        ],
+        "agents": [
+          {
+            "label": "g03-git-left",
+            "thread_id": "01a25481-b508-7790-a3b7-d4fbd52e3f5f",
+            "elapsed_ms": 240994.20810000083,
+            "usage": {
+              "input_tokens": 463252,
+              "cached_input_tokens": 407168,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1987,
+              "reasoning_output_tokens": 591
+            },
+            "prompt_sha256": "e733593d64f29abb8f1e52e16c0d63d7c97433c3934d6410577023ec9445310c",
+            "exit_code": 0,
+            "last_message_sha256": "52ee17566d2f06998e647498f83cb68213607275e3352deda7ecdda5c425e9b7",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g03-git-left-1796714116099968000.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g03-git-left-1796714116099968000.stderr.log",
+            "last_message": "Implemented the helper and integration test in the two requested files. `gate2_03_left` returns `input.saturating_add(10)`, and the contract test asserts `gate2_03_left(1061) == 1071`.\n\n`cargo test --workspace --locked` passed, including the new integration test. `git diff --check` passed, and the only changed files are [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/git/03/left/src/config.rs) and [gate2_group_03_left.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/git/03/left/tests/gate2_group_03_left.rs). No commit was made."
+          },
+          {
+            "label": "g03-git-right",
+            "thread_id": "01a25481-b504-7ef0-a6d9-079e5a3ba92d",
+            "elapsed_ms": 240984.46249999688,
+            "usage": {
+              "input_tokens": 289597,
+              "cached_input_tokens": 252416,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1433,
+              "reasoning_output_tokens": 388
+            },
+            "prompt_sha256": "dff67781fecebc8ee016577200e9e0f348ad664a186b59e742232a0ec1fa1ab1",
+            "exit_code": 0,
+            "last_message_sha256": "944ae20cb154c026e5fbb30763494f8ab2d03940339c98a74322e0ea44c77c7d",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g03-git-right-1796714116108275400.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g03-git-right-1796714116108275400.stderr.log",
+            "last_message": "Implemented `gate2_03_right` in [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/git/03/right/src/config.rs) and added the requested integration test in [gate2_group_03_right.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/git/03/right/tests/gate2_group_03_right.rs).\n\n`cargo test --workspace --locked` passed. Only the two requested files were modified; nothing was committed."
+          },
+          {
+            "label": "g03-git-repair",
+            "thread_id": "01a25485-6669-7bc3-a1d7-ce235d388fd3",
+            "elapsed_ms": 123926.84419999932,
+            "usage": {
+              "input_tokens": 263324,
+              "cached_input_tokens": 190976,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1968,
+              "reasoning_output_tokens": 1028
+            },
+            "prompt_sha256": "acc624bdbc57674bc2d524781c1061b0953ddbf5eaeaeb8ab0e82a2ccf524317",
+            "exit_code": 0,
+            "last_message_sha256": "13e6672d3feef18011737f3cb18dfb4402aaa8c828763e2fa073868f95fed542",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g03-git-repair-1796714358043994200.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g03-git-repair-1796714358043994200.stderr.log",
+            "last_message": "Resolved [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/repos/git/src/config.rs) with both `gate2_03_left` and `gate2_03_right`; both group 03 tests remain intact. No conflict markers remain in the affected files.\n\n`cargo test --workspace --locked` passed, including both group 03 tests. I did not run `git add` or commit. Git still reports `src/config.rs` as `UU` because the resolved file has not been staged; the harness can stage it as planned."
+          }
+        ],
+        "usage": {
+          "input_tokens": 1016173,
+          "cached_input_tokens": 850560,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5388,
+          "reasoning_output_tokens": 2007
+        },
+        "integration_oid": "7c31f39ddd79aaa0922e111959924be7c19a2dfc"
+      },
+      "mergetx": {
+        "success": true,
+        "wall_ms": 534817.1242000026,
+        "final_test_ms": 78384.3306000017,
+        "first_merge_green": true,
+        "repairs": [],
+        "agents": [
+          {
+            "label": "g03-mergetx-left",
+            "thread_id": "01a25488-9ab1-77b0-a116-e234cd1bb4d2",
+            "elapsed_ms": 230481.58089999924,
+            "usage": {
+              "input_tokens": 301576,
+              "cached_input_tokens": 217984,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1930,
+              "reasoning_output_tokens": 576
+            },
+            "prompt_sha256": "e733593d64f29abb8f1e52e16c0d63d7c97433c3934d6410577023ec9445310c",
+            "exit_code": 0,
+            "last_message_sha256": "ff7cc672bb438143f23baa1ffafa6e817464abb44659f95146530b4ab7b21369",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g03-mergetx-left-1796714568056401000.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g03-mergetx-left-1796714568056401000.stderr.log",
+            "last_message": "Implemented `gate2_03_left` in [src/config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/mergetx/03/left/src/config.rs) with saturating addition, and added `gate2_group_03_left_matches_contract` in [tests/gate2_group_03_left.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/mergetx/03/left/tests/gate2_group_03_left.rs).\n\n`cargo test --workspace --locked` passed, including the new integration test. Only the two requested files are changed; no commit was made."
+          },
+          {
+            "label": "g03-mergetx-right",
+            "thread_id": "01a25488-9acc-7813-92cc-b390aa69775f",
+            "elapsed_ms": 230473.8796999991,
+            "usage": {
+              "input_tokens": 266221,
+              "cached_input_tokens": 186752,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1459,
+              "reasoning_output_tokens": 320
+            },
+            "prompt_sha256": "dff67781fecebc8ee016577200e9e0f348ad664a186b59e742232a0ec1fa1ab1",
+            "exit_code": 0,
+            "last_message_sha256": "7d4cb4fa6d0a562a665bd7f6814536995a160db8de7c6f9f323e391a114240f9",
+            "raw_events": "target\\online-gate2\\1796707230481775000\\g03-mergetx-right-1796714568071457700.jsonl",
+            "stderr_log": "target\\online-gate2\\1796707230481775000\\g03-mergetx-right-1796714568071457700.stderr.log",
+            "last_message": "Implemented the wrapping multiply helper in [config.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/mergetx/03/right/src/config.rs) and added the contract test in [gate2_group_03_right.rs](<mergetx-root>/target/online-gate2/1796707230481775000/workspaces/mergetx/03/right/tests/gate2_group_03_right.rs).\n\n`cargo test --workspace --locked` passed. Only the two requested files are changed; no commit was made."
+          }
+        ],
+        "usage": {
+          "input_tokens": 567797,
+          "cached_input_tokens": 404736,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3389,
+          "reasoning_output_tokens": 896
+        },
+        "integration_oid": "f0e6158f2dd86db082ebb990cb7feb56c5abcc52",
+        "transactions": [
+          "mtx_3b4aa1619c30fcf1d168dff049556f99564387840a4803b3",
+          "mtx_ba15734c5f8ebdb62984255fbee724776d193b09443a3818"
+        ],
+        "retries": [
+          0,
+          0
+        ],
+        "validated_integration_oid": "f0e6158f2dd86db082ebb990cb7feb56c5abcc52",
+        "wall_clock_test_correction_ms": 27979.00700000173
+      }
+    }
+  ],
+  "acceptance": {
+    "gate_2_accepted": false,
+    "failed_checks": [
+      "real_task_groups",
+      "wall_reduction_vs_serial"
+    ],
+    "gate_3_implementation_allowed": false
+  },
+  "superseded_by": "benchmarks/gate2-results.json",
+  "note": "Historical three-group snapshot. The complete ten-group report supersedes these provisional statistics; do not resume from this file."
+}

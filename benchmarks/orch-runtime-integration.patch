@@ -1,0 +1,1013 @@
+diff --git a/README.md b/README.md
+index 3e9f16f..11cb5b5 100644
+--- a/README.md
++++ b/README.md
+@@ -29,7 +29,7 @@
+ - **MCP 8 工具 + CLI 零轮询唤醒**：`orch serve --stdio` 提供 8 个标准 MCP 工具；`orch wait` / `orch status` 只读查询本地 SQLite WAL，支持稳定退出码。
+ - **DAG 拓扑调度与分支继承**：支持 `dispatch_graph` 依赖编排、`base_from` 代码分支继承、`review_of` 显式异构审阅节点，以及异常分支自动 `skipped` 传播。
+ - **产物 SHA-256 校验与读租约**：上游产出通过 `{{node_id.report_path}}` / `{{node_id.diff_path}}` 占位符注入下游只读路径，发布前校验 SHA-256 与字节长度，并维护读租约引用计数，防止过早清理 worktree。
+-- **Sol 最多 5 并发 + Glob 路径互斥**：按仓库将 `allowed_globs` 投影为路径前缀做静态互斥检查，支持 `serialize`（排队串行）与 `reject`（冲突拒单）策略。
++- **Sol 最多 5 并发 + Glob 路径互斥**：按仓库将 `allowed_globs` 投影为路径前缀做静态互斥检查，支持 `serialize`（排队串行）、`reject`（冲突拒单）与可选 `mergetx`（重叠写任务并发执行、在单任务 finalization 时结构化合并）策略。
+ - **自动质量打回与异构二审**：机验失败自动附带失败证据沿用原 `session_id` 修复（上限 2 次）；通过机验后依据 `key_only | always | off` 策略触发异构二审（Sol 写 → Hydrogen 审，Hydrogen 写 → Sol 审）。
+ - **SQLite 持久化熔断器与单半开探测**：按 `(channel, provider, model)` 持久化 `closed -> open -> half_open -> closed` 状态（402 断供冷却、429 `Retry-After` 限流冷却、连续 3 次瞬态故障冷却），半开期仅放行单次探测。
+ - **Win32 Job Object 进程树强回收**：每次子进程尝试绑定独立 Job Object（`JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`），确保取消、超时或服务退出时子孙进程树与文件句柄完整回收，安全释放 worktree。
+@@ -92,6 +92,7 @@ Copy-Item orch.example.toml orch.toml
+ - `[workers.sol]`：配置 `provider`、`model`、`allowed_providers`、`allowed_models` 与 `credential_env`（环境变量名）。省略 `codex_bin` 时，Windows 会自动探测 `%APPDATA%\npm\codex.cmd` 与 `PATH`。
+ - `[workers.hydrogen]`：配置 `gateway_endpoint_env`（环境变量名）与可选 `gemlatch_bin`。仅启用 Sol 时仍需保留该配置节和环境变量名，可省略 `gemlatch_bin`，无需设置实际网关环境变量；将 `[runtime].second_review` 设为 `"off"` 可关闭自动异构二审，派单时选择 Sol。
+ - `[repos.<repo_id>]`：设置目标仓库 `root`、未检出集成分支 `target_ref`（如 `refs/heads/orch/integration`）、`forbidden_paths` 与验收命令 `[repos.<repo_id>.checks]`。
++- `path_conflict_policy = "mergetx"` 时，每个 `[repos.<repo_id>]` 必须设置 `mergetx_bin`；Mergetx 在任务 finalization 阶段执行有界事务合并、Cargo 验证和 CAS。该适配器只支持单任务 finalization；`dispatch_graph` 会明确拒绝，避免多候选图任务被逐个部分提交。
+ 
+ ### 3. 准备未检出目标集成分支
+ 
+@@ -124,6 +125,22 @@ git -C C:\path\to\your-repo branch orch/integration HEAD
+ }
+ ```
+ 
++要启用符号级并发，把 `[runtime].path_conflict_policy` 改为 `"mergetx"`，并为每个目标仓库配置 Mergetx 可执行文件：
++
++```toml
++[runtime]
++path_conflict_policy = "mergetx"
++
++[repos.orch-pilot]
++root = 'D:\repos\orch-pilot'
++target_ref = "refs/heads/orch/integration"
++mergetx_bin = 'D:\tools\mergetx.exe'
++```
++
++在 MCP 客户端同时登记 `orch-runtime` 与 `mergetx serve --repo <same-repo-root>`。OrchRuntime 仍负责派单、隔离 worktree、测试、审阅和最终决定；单任务 `task_finalize` 调用 Mergetx 的事务状态机。若 Mergetx 返回 `mergetx_conflict:<tx_id>`，工作流可调用 `tx_conflict_slice` 获取有界修复包，再创建基于最新集成提交的候选并重试 finalization。`mergetx_fallback:<tx_id>` 表示此任务碰到白名单外边界，集成引用保持原位。
++
++`mergetx` 策略允许重叠的单任务 writer 同时运行；合并仍按最终化顺序通过 CAS 收口。多结果 `dispatch_graph` 暂不使用 Mergetx 策略，以保证一次任务图不会被部分写入集成分支。
++
+ ---
+ 
+ ## MCP 8 工具与 CLI 速查表
+diff --git a/orch.example.toml b/orch.example.toml
+index 09185f3..e13eb39 100644
+--- a/orch.example.toml
++++ b/orch.example.toml
+@@ -14,6 +14,9 @@ quality_repair_limit = 2
+ second_review = "key_only"
+ interaction_policy = "no_prompt"
+ sol_max_parallel = 5
++# Optional: set "mergetx" to admit overlapping single-task writers optimistically.
++# This requires mergetx_bin in every [repos.*] section. dispatch_graph is rejected
++# in this policy because the current adapter cannot atomically merge several heads.
+ path_conflict_policy = "serialize"
+ 
+ [workers.hydrogen]
+@@ -48,6 +51,8 @@ transient_cooldown_s = 120
+ root = 'D:\repos\orch-pilot'
+ target_ref = "refs/heads/orch/integration"
+ forbidden_paths = [".git/**", "local-config/**"]
++# Optional single-task finalize integration; path_conflict_policy="mergetx" requires it.
++# mergetx_bin = 'D:\tools\mergetx.exe'
+ # 设置后仅注入获准使用此缓存的 Rust 构建和验收子进程。
+ # cargo_target_dir = 'D:\orch-cache\orch-pilot\rust-1.100'
+ 
+diff --git a/src/config.rs b/src/config.rs
+index 5976f11..78078ca 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -72,6 +72,7 @@ pub struct RuntimeConfig {
+ pub enum PathConflictPolicy {
+     Serialize,
+     Reject,
++    Mergetx,
+ }
+ 
+ impl Default for RuntimeConfig {
+@@ -230,6 +231,8 @@ pub struct RepoConfig {
+     pub forbidden_paths: Vec<String>,
+     pub cargo_target_dir: Option<PathBuf>,
+     #[serde(default)]
++    pub mergetx_bin: Option<PathBuf>,
++    #[serde(default)]
+     pub checks: BTreeMap<String, Vec<String>>,
+ }
+ 
+@@ -268,6 +271,11 @@ impl Config {
+                 if let Some(path) = &mut repo.cargo_target_dir {
+                     *path = base.join(&*path);
+                 }
++                if let Some(path) = &mut repo.mergetx_bin {
++                    if path.components().count() > 1 {
++                        *path = base.join(&*path);
++                    }
++                }
+             }
+         }
+         config.validate()?;
+@@ -280,6 +288,14 @@ impl Config {
+         }
+         self.validate_runtime()?;
+         self.validate_workers()?;
++        if self.runtime.path_conflict_policy == PathConflictPolicy::Mergetx
++            && self.repos.values().any(|repo| repo.mergetx_bin.is_none())
++        {
++            return Err(ValidationError::new(
++                "repos.mergetx_bin",
++                "is required for every repo when path_conflict_policy is mergetx",
++            ));
++        }
+ 
+         let mut roots = BTreeSet::new();
+         for (id, repo) in &self.repos {
+diff --git a/src/config/tests.rs b/src/config/tests.rs
+index dc89dd7..1c28cc1 100644
+--- a/src/config/tests.rs
++++ b/src/config/tests.rs
+@@ -29,6 +29,28 @@ fn parses_valid_config_with_defaults() {
+     assert!(cfg.workers.hydrogen.gemlatch_bin.is_none());
+ }
+ 
++#[test]
++fn mergetx_optimistic_policy_requires_every_repo_binary() {
++    let missing = base_valid_toml().replace(
++        "schema_version = 1",
++        "schema_version = 1\n\n[runtime]\npath_conflict_policy = \"mergetx\"",
++    );
++    assert!(matches!(
++        Config::parse(&missing),
++        Err(ConfigError::Validation(ValidationError {
++            field: "repos.mergetx_bin",
++            ..
++        }))
++    ));
++
++    let configured = format!("{}\nmergetx_bin = 'D:\\tools\\mergetx.exe'\n", missing);
++    let parsed = Config::parse(&configured).unwrap();
++    assert_eq!(
++        parsed.repos["orch-pilot"].mergetx_bin.as_deref(),
++        Some(Path::new("D:\\tools\\mergetx.exe"))
++    );
++}
++
+ #[test]
+ fn rejects_unknown_fields() {
+     let bad = format!("{}\nunknown_top_key = 1\n", base_valid_toml());
+diff --git a/src/git/mod.rs b/src/git/mod.rs
+index 647a9f6..d72a223 100644
+--- a/src/git/mod.rs
++++ b/src/git/mod.rs
+@@ -6,12 +6,13 @@ use std::{
+     time::Duration,
+ };
+ 
++use serde_json::Value;
+ use thiserror::Error;
+ use tokio_util::sync::CancellationToken;
+ use uuid::Uuid;
+ 
+ use crate::{
+-    config::Config,
++    config::{Config, PathConflictPolicy, RepoConfig},
+     domain::{Access, CleanupAction, CleanupState, DiffSummary, FinalizeAction, FinalizeState},
+     platform::{run_command_in_job, CommandSpec, PlatformError},
+     scheduler::{AcceptanceRunner, BoxFuture, FinalizeHandler, FinalizeOutcome},
+@@ -636,6 +637,212 @@ impl GitFinalizeHandler {
+         )
+         .await;
+     }
++
++    async fn run_mergetx_json(
++        binary: &Path,
++        repo_root: &Path,
++        args: Vec<String>,
++        allow_nonzero: bool,
++    ) -> Result<Value, String> {
++        let output = run_command_in_job(
++            CommandSpec::new(binary, args, repo_root),
++            Duration::from_secs(1_800),
++            CancellationToken::new(),
++        )
++        .await
++        .map_err(|err| err.to_string())?;
++        if output.stdout_truncated || output.stderr_truncated || output.timed_out || output.canceled
++        {
++            return Err("mergetx command exceeded process limits".to_owned());
++        }
++        let value: Value = serde_json::from_slice(&output.stdout)
++            .map_err(|_| String::from_utf8_lossy(&output.stderr).trim().to_owned())?;
++        if !output.success() && !allow_nonzero {
++            return Err(String::from_utf8_lossy(&output.stderr).trim().to_owned());
++        }
++        Ok(value)
++    }
++
++    async fn merge_with_mergetx(
++        &self,
++        repo_cfg: &RepoConfig,
++        task: &TaskRecord,
++        target_ref: &str,
++        candidate_oid: &str,
++        fin_id: &str,
++    ) -> Result<String, String> {
++        let binary = repo_cfg
++            .mergetx_bin
++            .as_deref()
++            .ok_or_else(|| "mergetx_binary_not_configured".to_owned())?;
++        let repo = repo_cfg.root.to_string_lossy().into_owned();
++        let begin = Self::run_mergetx_json(
++            binary,
++            &repo_cfg.root,
++            vec![
++                "tx".into(),
++                "--repo".into(),
++                repo.clone(),
++                "begin".into(),
++                "--target-ref".into(),
++                target_ref.into(),
++                "--base".into(),
++                task.base_oid.clone(),
++                "--request-id".into(),
++                format!("orch-{}-begin", task.id),
++            ],
++            false,
++        )
++        .await?;
++        let tx_id = begin["tx_id"]
++            .as_str()
++            .ok_or_else(|| "mergetx_begin_missing_tx_id".to_owned())?
++            .to_owned();
++        {
++            let mut store = self.store.lock().map_err(|_| "orch_store_lock_failed")?;
++            store
++                .set_runtime_kv(&format!("mergetx_finalization:{fin_id}"), Some(&tx_id))
++                .map_err(|err| err.to_string())?;
++        }
++        let prepared = Self::run_mergetx_json(
++            binary,
++            &repo_cfg.root,
++            vec![
++                "tx".into(),
++                "--repo".into(),
++                repo.clone(),
++                "prepare".into(),
++                tx_id.clone(),
++                "--head".into(),
++                candidate_oid.into(),
++            ],
++            true,
++        )
++        .await?;
++        match prepared["state"].as_str() {
++            Some("validated") => {}
++            Some("conflict_detected" | "recomputing") => {
++                return Err(format!("mergetx_conflict:{tx_id}"))
++            }
++            Some("fallback_needed") => return Err(format!("mergetx_fallback:{tx_id}")),
++            Some(state) => return Err(format!("mergetx_prepare_{state}:{tx_id}")),
++            None => return Err(format!("mergetx_prepare_missing_state:{tx_id}")),
++        }
++        let token = prepared["commit_token"]
++            .as_str()
++            .ok_or_else(|| format!("mergetx_validated_missing_token:{tx_id}"))?;
++        let committed = Self::run_mergetx_json(
++            binary,
++            &repo_cfg.root,
++            vec![
++                "tx".into(),
++                "--repo".into(),
++                repo,
++                "commit".into(),
++                tx_id.clone(),
++                "--commit-token".into(),
++                token.into(),
++                "--request-id".into(),
++                format!("orch-{}-commit", task.id),
++            ],
++            false,
++        )
++        .await?;
++        if committed["state"] != "committed" {
++            return Err(format!("mergetx_commit_not_committed:{tx_id}"));
++        }
++        committed["merged_oid"]
++            .as_str()
++            .map(str::to_owned)
++            .ok_or_else(|| format!("mergetx_committed_missing_oid:{tx_id}"))
++    }
++
++    async fn finalize_with_mergetx(
++        &self,
++        repo_cfg: &RepoConfig,
++        task: &TaskRecord,
++        cleanup: CleanupAction,
++        target: (&str, &str),
++        candidate_oid: &str,
++        fin_id: &str,
++    ) -> FinalizeOutcome {
++        let (target_ref, target_oid) = target;
++        let repo_root = &repo_cfg.root;
++        let worktree_root = &self.config.runtime.worktree_root;
++        let task_worktree_path = self.resolve_task_worktree_path(&task.id);
++        match self
++            .merge_with_mergetx(repo_cfg, task, target_ref, candidate_oid, fin_id)
++            .await
++        {
++            Ok(new_oid) => {
++                let cleanup_state = match cleanup {
++                    CleanupAction::Retain => CleanupState::Retained,
++                    CleanupAction::Remove => {
++                        let leased = self
++                            .store
++                            .lock()
++                            .ok()
++                            .and_then(|store| store.has_active_read_leases(&task.id).ok())
++                            .unwrap_or(true);
++                        if leased {
++                            CleanupState::CleanupPending
++                        } else {
++                            remove_task_worktree(
++                                repo_root,
++                                worktree_root,
++                                &task_worktree_path,
++                                &task.id,
++                            )
++                            .await
++                        }
++                    }
++                };
++                if let Ok(mut store) = self.store.lock() {
++                    let _ =
++                        store.update_worktree_cleanup(&task.id, cleanup_state, Some(candidate_oid));
++                    let _ = store.complete_finalization(
++                        fin_id,
++                        &task.id,
++                        FinalizeState::Merged,
++                        cleanup_state,
++                        Some(&new_oid),
++                        "mergetx_merged",
++                    );
++                    let _ = store.set_runtime_kv(&format!("mergetx_finalization:{fin_id}"), None);
++                }
++                FinalizeOutcome {
++                    success: true,
++                    new_oid: Some(new_oid),
++                    cleanup_state,
++                    reason_code: "mergetx_merged".into(),
++                }
++            }
++            Err(reason_code) => {
++                // An unknown child outcome must remain reconcilable after a
++                // crash. A clear failure with an unchanged ref returns to Pending.
++                if resolve_oid(repo_root, target_ref).await.ok().as_deref() == Some(target_oid) {
++                    if let Ok(mut store) = self.store.lock() {
++                        let _ = store.complete_finalization(
++                            fin_id,
++                            &task.id,
++                            FinalizeState::Pending,
++                            task.cleanup_state,
++                            None,
++                            &reason_code,
++                        );
++                        let _ =
++                            store.set_runtime_kv(&format!("mergetx_finalization:{fin_id}"), None);
++                    }
++                }
++                FinalizeOutcome {
++                    success: false,
++                    new_oid: None,
++                    cleanup_state: task.cleanup_state,
++                    reason_code,
++                }
++            }
++        }
++    }
+ }
+ 
+ impl FinalizeHandler for GitFinalizeHandler {
+@@ -659,6 +866,7 @@ impl FinalizeHandler for GitFinalizeHandler {
+             let repo_root = &repo_cfg.root;
+             let worktree_root = &self.config.runtime.worktree_root;
+             let task_worktree_path = self.resolve_task_worktree_path(&task.id);
++            let mut target_oid = target_oid.to_owned();
+ 
+             if action == FinalizeAction::Discard {
+                 let cleanup_state = match cleanup {
+@@ -728,6 +936,14 @@ impl FinalizeHandler for GitFinalizeHandler {
+ 
+             match resolve_oid(repo_root, target_ref).await {
+                 Ok(current_oid) if current_oid == target_oid => {}
++                Ok(current_oid)
++                    if self.config.runtime.path_conflict_policy == PathConflictPolicy::Mergetx =>
++                {
++                    // A stale approval token is still bound to the candidate,
++                    // but Mergetx rechecks the candidate against this latest OID
++                    // before it can atomically advance the ref.
++                    target_oid = current_oid;
++                }
+                 Ok(_) => {
+                     return FinalizeOutcome {
+                         success: false,
+@@ -776,6 +992,19 @@ impl FinalizeHandler for GitFinalizeHandler {
+                 }
+             };
+ 
++            if self.config.runtime.path_conflict_policy == PathConflictPolicy::Mergetx {
++                return self
++                    .finalize_with_mergetx(
++                        repo_cfg,
++                        task,
++                        cleanup,
++                        (target_ref, &target_oid),
++                        &candidate_oid,
++                        &fin_id,
++                    )
++                    .await;
++            }
++
+             let integ_path =
+                 worktree_root.join(format!("_integ_{}_{}", task.id, Uuid::new_v4().simple()));
+             if let Err(err) = fs::create_dir_all(worktree_root) {
+@@ -1072,6 +1301,16 @@ impl FinalizeHandler for GitFinalizeHandler {
+                     reason_code: "unknown_repo".to_owned(),
+                 };
+             };
++            if action == FinalizeAction::Merge
++                && self.config.runtime.path_conflict_policy == PathConflictPolicy::Mergetx
++            {
++                return FinalizeOutcome {
++                    success: false,
++                    new_oid: None,
++                    cleanup_state: CleanupState::None,
++                    reason_code: "mergetx_graph_finalize_not_supported_atomically".to_owned(),
++                };
++            }
+             let repo_root = &repo_cfg.root;
+             let worktree_root = &self.config.runtime.worktree_root;
+ 
+@@ -1582,6 +1821,52 @@ pub async fn reconcile_finalizations(
+         }
+ 
+         let actual_oid = resolve_oid(&repo_cfg.root, &fin.target_ref).await.ok();
++        let tx_key = format!("mergetx_finalization:{}", fin.id);
++        if let Some(tx_id) = store.get_runtime_kv(&tx_key)? {
++            if let (Some(binary), Some(actual)) =
++                (repo_cfg.mergetx_bin.as_deref(), actual_oid.as_deref())
++            {
++                let repo = repo_cfg.root.to_string_lossy().into_owned();
++                let status = GitFinalizeHandler::run_mergetx_json(
++                    binary,
++                    &repo_cfg.root,
++                    vec!["tx".into(), "--repo".into(), repo, "status".into(), tx_id],
++                    false,
++                )
++                .await
++                .ok();
++                if let Some(status) = status {
++                    let state = status["state"].as_str();
++                    let merged_oid = status["merged_oid"].as_str();
++                    if state == Some("committed") && merged_oid == Some(actual) {
++                        store.complete_finalization(
++                            &fin.id,
++                            &fin.task_id,
++                            FinalizeState::Merged,
++                            fin.cleanup_state,
++                            Some(actual),
++                            "mergetx_reconciled_merged",
++                        )?;
++                        store.set_runtime_kv(&tx_key, None)?;
++                        report.reconciled_merged += 1;
++                        continue;
++                    }
++                }
++            }
++            if actual_oid.as_deref() == Some(fin.old_oid.as_str()) {
++                store.complete_finalization(
++                    &fin.id,
++                    &fin.task_id,
++                    FinalizeState::Pending,
++                    fin.cleanup_state,
++                    None,
++                    "mergetx_reconciled_pending",
++                )?;
++                store.set_runtime_kv(&tx_key, None)?;
++                report.reconciled_reverted += 1;
++                continue;
++            }
++        }
+         if let (Some(actual), Some(planned)) = (actual_oid.as_deref(), fin.new_oid.as_deref()) {
+             if actual == planned {
+                 store.complete_finalization(
+@@ -1592,6 +1877,7 @@ pub async fn reconcile_finalizations(
+                     Some(planned),
+                     "reconciled_merged",
+                 )?;
++                store.set_runtime_kv(&tx_key, None)?;
+                 report.reconciled_merged += 1;
+                 continue;
+             }
+@@ -1605,6 +1891,7 @@ pub async fn reconcile_finalizations(
+                 None,
+                 "reconciled_reverted_to_pending",
+             )?;
++            store.set_runtime_kv(&tx_key, None)?;
+             report.reconciled_reverted += 1;
+             continue;
+         }
+@@ -1617,6 +1904,7 @@ pub async fn reconcile_finalizations(
+             None,
+             "needs_manual_reconciliation",
+         )?;
++        store.set_runtime_kv(&tx_key, None)?;
+         report.needs_manual_review += 1;
+     }
+ 
+diff --git a/src/mcp/mod.rs b/src/mcp/mod.rs
+index e76defe..9a01348 100644
+--- a/src/mcp/mod.rs
++++ b/src/mcp/mod.rs
+@@ -222,6 +222,12 @@ impl McpServer {
+ 
+         let base_oid = "0000000000000000000000000000000000000000";
+         let policy = self.scheduler.config().runtime.path_conflict_policy;
++        if policy == crate::config::PathConflictPolicy::Mergetx {
++            return tool_err(
++                "mergetx_graph_unsupported",
++                "atomic multi-candidate graph finalization is not supported by the single-candidate mergetx transaction adapter",
++            );
++        }
+         let outcome = {
+             let mut store = self.scheduler.store().lock().expect("store lock");
+             store.enqueue_graph_idempotent_with_policy(
+diff --git a/src/scheduler/mod.rs b/src/scheduler/mod.rs
+index feb11f1..0240c26 100644
+--- a/src/scheduler/mod.rs
++++ b/src/scheduler/mod.rs
+@@ -715,7 +715,13 @@ impl Scheduler {
+                 let _ = store.set_heartbeat("running", now);
+                 let expired = store.timeout_expired_graphs(now)?;
+                 let claimed = if sol_free > 0 || hyd_free > 0 {
+-                    store.claim_runnable_tasks(now, defaults, sol_free, hyd_free)?
++                    store.claim_runnable_tasks(
++                        now,
++                        defaults,
++                        sol_free,
++                        hyd_free,
++                        self.config.runtime.path_conflict_policy,
++                    )?
+                 } else {
+                     Vec::new()
+                 };
+@@ -778,7 +784,13 @@ impl Scheduler {
+             let mut store = self.store.lock().expect("store lock");
+             let now = self.now_utc();
+             let expired = store.timeout_expired_graphs(now)?;
+-            let claimed = store.claim_runnable_tasks(now, defaults, sol_limit, hyd_limit)?;
++            let claimed = store.claim_runnable_tasks(
++                now,
++                defaults,
++                sol_limit,
++                hyd_limit,
++                self.config.runtime.path_conflict_policy,
++            )?;
+             (expired, claimed)
+         };
+         self.cancel_running_tokens(&expired_running);
+diff --git a/src/store/mod.rs b/src/store/mod.rs
+index 4369797..75716ae 100644
+--- a/src/store/mod.rs
++++ b/src/store/mod.rs
+@@ -2949,11 +2949,13 @@ impl Store {
+     ) -> Result<GraphEnqueueOutcome, StoreError> {
+         self.ensure_writable()?;
+         graph_spec.validate_with_defaults(defaults)?;
+-        if let Err(conflict) = validate_graph_write_conflicts(graph_spec) {
+-            return Err(StoreError::PathConflict {
+-                conflicting_id: format!("{}, {}", conflict.node_a, conflict.node_b),
+-                overlap_rule: conflict.overlap_rule,
+-            });
++        if policy != PathConflictPolicy::Mergetx {
++            if let Err(conflict) = validate_graph_write_conflicts(graph_spec) {
++                return Err(StoreError::PathConflict {
++                    conflicting_id: format!("{}, {}", conflict.node_a, conflict.node_b),
++                    overlap_rule: conflict.overlap_rule,
++                });
++            }
+         }
+ 
+         let canonical = serde_json::to_vec(graph_spec)?;
+@@ -3350,6 +3352,7 @@ impl Store {
+         defaults: TaskDefaults,
+         mut sol_slots: usize,
+         mut hyd_slots: usize,
++        policy: PathConflictPolicy,
+     ) -> Result<Vec<TaskRecord>, StoreError> {
+         self.ensure_writable()?;
+         if sol_slots == 0 && hyd_slots == 0 {
+@@ -3423,43 +3426,45 @@ impl Store {
+                     if sol_slots == 0 {
+                         continue;
+                     }
+-                    let projections = project_allowed_globs(&brief.allowed_globs);
+-                    let mut existing_res = Vec::new();
+-                    {
+-                        let mut stmt = tx.prepare(
+-                            "SELECT normalized_path, task_id FROM path_reservations WHERE repo_id = ?1",
+-                        )?;
+-                        let rows = stmt.query_map(params![repo_id], |r| {
+-                            Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?))
+-                        })?;
+-                        for row in rows {
+-                            existing_res.push(row?);
++                    if policy != PathConflictPolicy::Mergetx {
++                        let projections = project_allowed_globs(&brief.allowed_globs);
++                        let mut existing_res = Vec::new();
++                        {
++                            let mut stmt = tx.prepare(
++                                "SELECT normalized_path, task_id FROM path_reservations WHERE repo_id = ?1",
++                            )?;
++                            let rows = stmt.query_map(params![repo_id], |r| {
++                                Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?))
++                            })?;
++                            for row in rows {
++                                existing_res.push(row?);
++                            }
+                         }
+-                    }
+ 
+-                    let mut blocked = false;
+-                    for (reserved_path, holder_task_id) in existing_res {
+-                        let holder_proj = [projection_from_reserved(&reserved_path)];
+-                        if find_overlapping_projection(&projections, &holder_proj).is_some() {
+-                            if graph_id_opt.is_some()
+-                                && is_base_from_ancestor_tx(&tx, &holder_task_id, &task_id)?
+-                            {
+-                                continue;
++                        let mut blocked = false;
++                        for (reserved_path, holder_task_id) in existing_res {
++                            let holder_proj = [projection_from_reserved(&reserved_path)];
++                            if find_overlapping_projection(&projections, &holder_proj).is_some() {
++                                if graph_id_opt.is_some()
++                                    && is_base_from_ancestor_tx(&tx, &holder_task_id, &task_id)?
++                                {
++                                    continue;
++                                }
++                                blocked = true;
++                                break;
+                             }
+-                            blocked = true;
+-                            break;
+                         }
+-                    }
+-                    if blocked {
+-                        continue;
+-                    }
++                        if blocked {
++                            continue;
++                        }
+ 
+-                    for proj in &projections {
+-                        tx.execute(
+-                            "INSERT OR IGNORE INTO path_reservations (repo_id, normalized_path, task_id, created_at)
++                        for proj in &projections {
++                            tx.execute(
++                                "INSERT OR IGNORE INTO path_reservations (repo_id, normalized_path, task_id, created_at)
+                              VALUES (?1, ?2, ?3, ?4)",
+-                            params![repo_id, proj.prefix, task_id, now_str],
+-                        )?;
++                                params![repo_id, proj.prefix, task_id, now_str],
++                            )?;
++                        }
+                     }
+                     sol_slots -= 1;
+                 }
+diff --git a/src/store/tests.rs b/src/store/tests.rs
+index 9bc014d..09d8089 100644
+--- a/src/store/tests.rs
++++ b/src/store/tests.rs
+@@ -193,6 +193,75 @@ fn readonly_open_does_not_write_or_create_file() {
+     assert_eq!(before_bytes, after_bytes);
+ }
+ 
++#[test]
++fn mergetx_policy_claims_overlapping_writers_concurrently() {
++    let dir = tempdir().unwrap();
++    let db_path = dir.path().join("orch.sqlite3");
++    let mut store = Store::open(&db_path).unwrap();
++    let cfg = test_config(dir.path());
++    store.sync_repos(&cfg).unwrap();
++
++    for request_id in ["req_overlap_a", "req_overlap_b"] {
++        store
++            .enqueue_task_idempotent_with_policy(
++                "dispatch",
++                request_id,
++                &sample_brief("orch-pilot", "overlapping writer"),
++                "deadbeef",
++                TaskDefaults::default(),
++                PathConflictPolicy::Mergetx,
++            )
++            .unwrap();
++    }
++
++    let claimed = store
++        .claim_runnable_tasks(
++            Utc::now(),
++            TaskDefaults::default(),
++            2,
++            0,
++            PathConflictPolicy::Mergetx,
++        )
++        .unwrap();
++    assert_eq!(claimed.len(), 2);
++    assert!(claimed
++        .iter()
++        .all(|task| task.execution_state == ExecutionState::Running));
++}
++
++#[test]
++fn serialize_policy_keeps_overlapping_writers_behind_path_reservations() {
++    let dir = tempdir().unwrap();
++    let db_path = dir.path().join("orch.sqlite3");
++    let mut store = Store::open(&db_path).unwrap();
++    let cfg = test_config(dir.path());
++    store.sync_repos(&cfg).unwrap();
++
++    for request_id in ["req_serial_a", "req_serial_b"] {
++        store
++            .enqueue_task_idempotent_with_policy(
++                "dispatch",
++                request_id,
++                &sample_brief("orch-pilot", "overlapping writer"),
++                "deadbeef",
++                TaskDefaults::default(),
++                PathConflictPolicy::Serialize,
++            )
++            .unwrap();
++    }
++
++    let claimed = store
++        .claim_runnable_tasks(
++            Utc::now(),
++            TaskDefaults::default(),
++            2,
++            0,
++            PathConflictPolicy::Serialize,
++        )
++        .unwrap();
++    assert_eq!(claimed.len(), 1);
++}
++
+ #[test]
+ fn decision_token_rejects_any_tampered_binding_field() {
+     let binding = DecisionBinding {
+diff --git a/tests/m2_parallel_mutex.rs b/tests/m2_parallel_mutex.rs
+index 7d83c92..6578d95 100644
+--- a/tests/m2_parallel_mutex.rs
++++ b/tests/m2_parallel_mutex.rs
+@@ -86,6 +86,7 @@ credential_env = "ORCH_SOL_CREDENTIAL"
+ [repos.orch-pilot]
+ root = "{}"
+ target_ref = "refs/heads/orch/integration"
++{}
+ "#,
+         dir.join("state/orch.sqlite3")
+             .to_string_lossy()
+@@ -99,6 +100,11 @@ target_ref = "refs/heads/orch/integration"
+         sol_max,
+         policy,
+         repo_root.to_string_lossy().replace('\\', "\\\\"),
++        if policy == "mergetx" {
++            "mergetx_bin = 'mergetx.exe'"
++        } else {
++            ""
++        },
+     );
+     fs::write(&cfg_path, toml_str).unwrap();
+     Config::load(&cfg_path).unwrap()
+@@ -647,6 +653,46 @@ async fn test_3_reject_policy_and_dag_unsafe_write_conflict() {
+     assert!(!err_gg, "safe graph failed: {val_gg}");
+ }
+ 
++#[tokio::test]
++async fn test_mergetx_policy_admits_overlapping_writers_and_rejects_unsupported_graphs() {
++    let dir = tempdir().unwrap();
++    let repo_root = dir.path().join("repo");
++    fs::create_dir_all(&repo_root).unwrap();
++    let cfg = write_test_config(dir.path(), &repo_root, "mergetx", 5);
++    let mut store = Store::open(&cfg.runtime.db_path).unwrap();
++    store.sync_repos(&cfg).unwrap();
++    let scheduler = Arc::new(Scheduler::with_mocks(Arc::new(Mutex::new(store)), cfg));
++    let mcp = McpServer::new(Arc::clone(&scheduler));
++
++    for (id, request_id) in [(1, "req_mergetx_a"), (2, "req_mergetx_b")] {
++        let response = mcp
++            .handle_request(&json!({
++                "jsonrpc":"2.0", "id":id, "method":"tools/call",
++                "params":{"name":"dispatch","arguments":{
++                    "request_id":request_id,
++                    "brief":write_brief_globs("orch-pilot", request_id, vec!["src/shared/**"])
++                }}
++            }))
++            .await
++            .unwrap();
++        let (is_error, value) = parse_tool_text(&response);
++        assert!(!is_error, "mergetx admission failed: {value}");
++    }
++
++    let graph = mcp.handle_request(&json!({
++        "jsonrpc":"2.0", "id":3, "method":"tools/call",
++        "params":{"name":"dispatch_graph","arguments":{
++            "schema_version":1,"repo_id":"orch-pilot","request_id":"req_mergetx_graph",
++            "nodes":[{"node_id":"N1","brief":write_brief_globs("orch-pilot","n1",vec!["src/shared/**"]),"depends_on":[]},
++                {"node_id":"N2","brief":write_brief_globs("orch-pilot","n2",vec!["src/shared/**"]),"depends_on":[]}],
++            "result_node_ids":["N1","N2"]
++        }}
++    })).await.unwrap();
++    let (is_error, value) = parse_tool_text(&graph);
++    assert!(is_error);
++    assert_eq!(value["error"], "mergetx_graph_unsupported");
++}
++
+ #[tokio::test]
+ async fn test_4_multi_result_graph_merge_and_conflict_ref_safety() {
+     // Part A: 2 disjoint parallel Sol write nodes in result_node_ids -> atomic graph merge
+diff --git a/tests/platform_git_acceptance.rs b/tests/platform_git_acceptance.rs
+index 758f5f7..2e164ef 100644
+--- a/tests/platform_git_acceptance.rs
++++ b/tests/platform_git_acceptance.rs
+@@ -13,6 +13,7 @@ use tokio_util::sync::CancellationToken;
+ use orch_runtime::{
+     acceptance::{evaluate_second_review_trigger, validate_changed_scope, RealAcceptanceRunner},
+     config::Config,
++    config::PathConflictPolicy,
+     domain::{
+         Access, CleanupAction, CleanupState, DiffSummary, ExecutionState, FinalizeAction,
+         FinalizeState, SecondReview, TaskBrief, TaskDefaults,
+@@ -50,6 +51,12 @@ fn run_git_sync(cwd: &Path, args: &[&str]) -> String {
+ fn init_temp_repo(dir: &Path) -> (PathBuf, String) {
+     let repo_root = dir.join("repo");
+     fs::create_dir_all(repo_root.join("src")).unwrap();
++    fs::write(repo_root.join("Cargo.toml"), "[package]\nname = \"orch-finalize-fixture\"\nversion = \"0.0.0\"\nedition = \"2024\"\n[workspace]\n").unwrap();
++    fs::write(
++        repo_root.join("Cargo.lock"),
++        "version = 4\n[[package]]\nname = \"orch-finalize-fixture\"\nversion = \"0.0.0\"\n",
++    )
++    .unwrap();
+     run_git_sync(&repo_root, &["init", "-b", "main"]);
+     fs::write(
+         repo_root.join("src").join("lib.rs"),
+@@ -67,6 +74,160 @@ fn init_temp_repo(dir: &Path) -> (PathBuf, String) {
+     (repo_root, base_oid)
+ }
+ 
++#[tokio::test]
++async fn test_mergetx_finalize_adapter_advances_only_validated_single_task() {
++    let Ok(binary) = std::env::var("MERGETX_BIN") else {
++        eprintln!("skipping mergetx adapter e2e: MERGETX_BIN is not configured");
++        return;
++    };
++    let dir = tempdir().unwrap();
++    let (repo_root, base_oid) = init_temp_repo(dir.path());
++    let mut cfg = write_test_config(dir.path(), &repo_root);
++    cfg.runtime.path_conflict_policy = PathConflictPolicy::Mergetx;
++    cfg.repos.get_mut("orch-pilot").unwrap().mergetx_bin = Some(PathBuf::from(binary));
++    let store = Arc::new(Mutex::new(Store::open(&cfg.runtime.db_path).unwrap()));
++    store.lock().unwrap().sync_repos(&cfg).unwrap();
++    let runner = Arc::new(RealAcceptanceRunner::new(Arc::clone(&store), cfg.clone()));
++    let handler = GitFinalizeHandler::new(Arc::clone(&store), cfg.clone(), runner);
++    let brief = make_brief(vec!["pass_check"], vec!["src/**"], "mergetx_adapter_task");
++    let (mut task, worktree) =
++        enqueue_and_create_worktree(&cfg, &repo_root, &brief, &base_oid, "mergetx_adapter_task")
++            .await;
++    fs::write(
++        worktree.join("src").join("lib.rs"),
++        "pub fn base() -> i32 { 1 }\npub fn mergetx_added() -> i32 { 2 }\n",
++    )
++    .unwrap();
++    let frozen = freeze_candidate_commit(&worktree, &base_oid, &task.id)
++        .await
++        .unwrap();
++    task.candidate_oid = Some(frozen.candidate_oid);
++    let result = handler
++        .finalize(
++            &task,
++            FinalizeAction::Merge,
++            CleanupAction::Retain,
++            "refs/heads/orch/integration",
++            &base_oid,
++        )
++        .await;
++    assert!(result.success, "{}", result.reason_code);
++    assert_eq!(result.reason_code, "mergetx_merged");
++    let integration = resolve_oid(&repo_root, "refs/heads/orch/integration")
++        .await
++        .unwrap();
++    assert_eq!(Some(integration), result.new_oid);
++    let source = run_git_sync(
++        &repo_root,
++        &["show", "refs/heads/orch/integration:src/lib.rs"],
++    );
++    assert!(source.contains("pub fn base()"));
++    assert!(source.contains("pub fn mergetx_added()"));
++    assert_eq!(resolve_oid(&repo_root, "HEAD").await.unwrap(), base_oid);
++}
++
++#[tokio::test]
++async fn test_mergetx_finalize_rebases_stale_approval_and_blocks_same_symbol_conflict() {
++    let Ok(binary) = std::env::var("MERGETX_BIN") else {
++        eprintln!("skipping mergetx conflict e2e: MERGETX_BIN is not configured");
++        return;
++    };
++    let dir = tempdir().unwrap();
++    let (repo_root, base_oid) = init_temp_repo(dir.path());
++    let mut cfg = write_test_config(dir.path(), &repo_root);
++    cfg.runtime.path_conflict_policy = PathConflictPolicy::Mergetx;
++    cfg.repos.get_mut("orch-pilot").unwrap().mergetx_bin = Some(PathBuf::from(&binary));
++    let store = Arc::new(Mutex::new(Store::open(&cfg.runtime.db_path).unwrap()));
++    store.lock().unwrap().sync_repos(&cfg).unwrap();
++    let runner = Arc::new(RealAcceptanceRunner::new(Arc::clone(&store), cfg.clone()));
++    let handler = GitFinalizeHandler::new(Arc::clone(&store), cfg.clone(), runner);
++
++    let brief_a = make_brief(vec!["pass_check"], vec!["src/**"], "mergetx_upstream");
++    let (mut task_a, wt_a) =
++        enqueue_and_create_worktree(&cfg, &repo_root, &brief_a, &base_oid, "mergetx_upstream")
++            .await;
++    fs::write(
++        wt_a.join("src").join("lib.rs"),
++        "pub fn base() -> i32 { 1 }\npub fn mergetx_added() -> i32 { 3 }\n",
++    )
++    .unwrap();
++    let candidate_a = freeze_candidate_commit(&wt_a, &base_oid, &task_a.id)
++        .await
++        .unwrap()
++        .candidate_oid;
++    task_a.candidate_oid = Some(candidate_a.clone());
++
++    let brief_b = make_brief(vec!["pass_check"], vec!["src/**"], "mergetx_candidate");
++    let (mut task_b, wt_b) =
++        enqueue_and_create_worktree(&cfg, &repo_root, &brief_b, &base_oid, "mergetx_candidate")
++            .await;
++    fs::write(
++        wt_b.join("src").join("lib.rs"),
++        "pub fn base() -> i32 { 1 }\npub fn mergetx_added() -> i32 { 4 }\n",
++    )
++    .unwrap();
++    let candidate_b = freeze_candidate_commit(&wt_b, &base_oid, &task_b.id)
++        .await
++        .unwrap()
++        .candidate_oid;
++    task_b.candidate_oid = Some(candidate_b);
++
++    // Another agent wins after task_b was approved against base_oid.
++    run_git_sync(
++        &repo_root,
++        &[
++            "update-ref",
++            "refs/heads/orch/integration",
++            &candidate_a,
++            &base_oid,
++        ],
++    );
++    let result = handler
++        .finalize(
++            &task_b,
++            FinalizeAction::Merge,
++            CleanupAction::Retain,
++            "refs/heads/orch/integration",
++            &base_oid,
++        )
++        .await;
++    assert!(!result.success);
++    assert!(
++        result.reason_code.starts_with("mergetx_conflict:mtx_"),
++        "{}",
++        result.reason_code
++    );
++    assert_eq!(
++        resolve_oid(&repo_root, "refs/heads/orch/integration")
++            .await
++            .unwrap(),
++        candidate_a,
++        "a same-symbol conflict must never advance integration"
++    );
++
++    let tx_id = result.reason_code.split(':').nth(1).unwrap();
++    let slice = Command::new(&binary)
++        .args(["tx", "--repo"])
++        .arg(&repo_root)
++        .args(["slice", tx_id])
++        .output()
++        .unwrap();
++    assert!(
++        slice.status.success(),
++        "{}",
++        String::from_utf8_lossy(&slice.stderr)
++    );
++    let slice: serde_json::Value = serde_json::from_slice(&slice.stdout).unwrap();
++    assert_eq!(slice["conflict_class"], "same_symbol_write_write");
++    assert!(
++        slice["recompute_contract"]["allowed_symbols"]
++            .as_array()
++            .unwrap()
++            .len()
++            == 1
++    );
++}
++
+ fn write_test_config(dir: &Path, repo_root: &Path) -> Config {
+     let cfg_path = dir.join("orch.toml");
+     let toml_str = format!(
