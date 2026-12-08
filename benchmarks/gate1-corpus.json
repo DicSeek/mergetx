@@ -1,0 +1,3778 @@
+{
+  "schema_version": 1,
+  "sampling": {
+    "history": "First 100 modified Rust files per repository, newest first-parent commit first, paths sorted; up to 100 commits. No outcome-based filtering.",
+    "counterpart": "Historical Base->Head edit paired with an independent private no-op function appended to Base. Semi-synthetic, not an observed concurrent Agent pair.",
+    "observed_concurrency": "Additionally include overlapping Rust files of actual clap merge parents, common Git merge-base, up to 40 pairs; no synthetic counterpart for these cases.",
+    "medium": "All tracked Rust files at pinned clap revision; 12 evenly spaced files with a nonopaque function, five fresh edits each; full inventory hash scan included in each timed increment.",
+    "slices": "First 40 history cases that structurally conflict when the same nonopaque function is edited on both sides, plus all 15 API injections. The Git baseline is the complete merge-file conflict output and diagnostics, not all three historical source versions. Native raw Cargo JSON diagnostics are retained separately.",
+    "repetitions": 5,
+    "eligibility": "Inputs classified before merging: syntax valid, no changed opaque symbols, no rename/move, no detached non-whitespace trivia edits. Exclusions and every fallback remain in report."
+  },
+  "repositories": [
+    {
+      "id": "orch",
+      "repository": "https://github.com/DicSeek/orch-runtime",
+      "revision": "e14a66736b906444d5d36b8a17597ddf0a911f45"
+    },
+    {
+      "id": "clap",
+      "repository": "https://github.com/clap-rs/clap",
+      "revision": "275db34ea9ac56b0f07bba784ab77a535bb492cc"
+    },
+    {
+      "id": "today",
+      "repository": "local:today",
+      "revision": "5d28861b819e9ad53889e6d5b44c8f317e767697"
+    },
+    {
+      "id": "router",
+      "repository": "local:rust-router",
+      "revision": "e381d44a0a3d95dffd214a7d7435d655c680b796"
+    }
+  ],
+  "history": [
+    {
+      "id": "orch-000",
+      "repository": "orch",
+      "base_oid": "7fd0bd5242d977f220dd84bd7a75031ba82259f5",
+      "head_oid": "e14a66736b906444d5d36b8a17597ddf0a911f45",
+      "path": "src/config.rs",
+      "base_sha256": "0bd5759c24a9f00b3546c41b57c269a8bd946f8a3027759f52715262b550c2b1",
+      "head_sha256": "6c43d09c50e9079c0c0632e9115a8f6ed8f5e30b6c123a09e197390ebec8ecae"
+    },
+    {
+      "id": "orch-001",
+      "repository": "orch",
+      "base_oid": "7fd0bd5242d977f220dd84bd7a75031ba82259f5",
+      "head_oid": "e14a66736b906444d5d36b8a17597ddf0a911f45",
+      "path": "src/config/tests.rs",
+      "base_sha256": "a8d2337b25cb1456240973e58dc943f6443f1bf727b1ff16edcbcb35160d6aab",
+      "head_sha256": "039f69080d5dc727dd4f9d728fc4547016786bf93e2c9f059d8ac60f7844164f"
+    },
+    {
+      "id": "orch-002",
+      "repository": "orch",
+      "base_oid": "7fd0bd5242d977f220dd84bd7a75031ba82259f5",
+      "head_oid": "e14a66736b906444d5d36b8a17597ddf0a911f45",
+      "path": "src/executors/codex/mod.rs",
+      "base_sha256": "73627e0bb306db950a90da53ed8e390c2f8dcfa6450d1d12e7aed91473c32d29",
+      "head_sha256": "cde08c85563630e81d2a5f89f29c488b065c0b073d7b79dee74e81e9842cf109"
+    },
+    {
+      "id": "orch-003",
+      "repository": "orch",
+      "base_oid": "7fd0bd5242d977f220dd84bd7a75031ba82259f5",
+      "head_oid": "e14a66736b906444d5d36b8a17597ddf0a911f45",
+      "path": "src/executors/mod.rs",
+      "base_sha256": "5cc90ae6e6ebf8731d89b780d3d8b01ca1f0fd729fa86f4447895deaa6930dc9",
+      "head_sha256": "d4d3be1dd7e6d66e5904a53e5c99107deacb45c72dfaf40601e5333b657950e6"
+    },
+    {
+      "id": "orch-004",
+      "repository": "orch",
+      "base_oid": "7fd0bd5242d977f220dd84bd7a75031ba82259f5",
+      "head_oid": "e14a66736b906444d5d36b8a17597ddf0a911f45",
+      "path": "tests/executors_e2e_m1.rs",
+      "base_sha256": "447d1b48e93d04595afdb1d200834cd398d58085dd57d7ed538cdcbeb05b0449",
+      "head_sha256": "ff74a145353aabb57883613b63aaaa61ac4018dbe7b64685d4607cde5736dda0"
+    },
+    {
+      "id": "orch-005",
+      "repository": "orch",
+      "base_oid": "b8dcf997820131eda3634130734f95cb9dfadb8b",
+      "head_oid": "7fd0bd5242d977f220dd84bd7a75031ba82259f5",
+      "path": "src/acceptance/mod.rs",
+      "base_sha256": "126f9a9da8a7b4e06f4bd0877403e08793810f3fce98876f01b8de20d511ad90",
+      "head_sha256": "9a69b0d1b4636cf4962218ccbf3d1ebaf965b5d0cec7474dd2a8d491bdad6bc6"
+    },
+    {
+      "id": "orch-006",
+      "repository": "orch",
+      "base_oid": "b8dcf997820131eda3634130734f95cb9dfadb8b",
+      "head_oid": "7fd0bd5242d977f220dd84bd7a75031ba82259f5",
+      "path": "src/executors/codex/mod.rs",
+      "base_sha256": "8d5fd57cc9fb3e1f6702c48ecba1f0239d4560c8117a5e640ae1b5c132a26637",
+      "head_sha256": "73627e0bb306db950a90da53ed8e390c2f8dcfa6450d1d12e7aed91473c32d29"
+    },
+    {
+      "id": "orch-007",
+      "repository": "orch",
+      "base_oid": "3fdf4ceb0599a4432671a334727004dbb66584cd",
+      "head_oid": "b8dcf997820131eda3634130734f95cb9dfadb8b",
+      "path": "src/executors/gemlatch/mod.rs",
+      "base_sha256": "6b1941d1176026133140ef542ee72d9f8cf0e3ac9641998dff7dc1fe8e0f6c15",
+      "head_sha256": "8e2d741759bc2a093babf627cc580f0c4fa414c4255abe8f487abac3d7ac6b12"
+    },
+    {
+      "id": "orch-008",
+      "repository": "orch",
+      "base_oid": "3fdf4ceb0599a4432671a334727004dbb66584cd",
+      "head_oid": "b8dcf997820131eda3634130734f95cb9dfadb8b",
+      "path": "tests/executors_e2e_m1.rs",
+      "base_sha256": "7bf498e928841228c4907ce0f1646d782701b6a7b54ec28ad9b8ae4dbfdbd58d",
+      "head_sha256": "447d1b48e93d04595afdb1d200834cd398d58085dd57d7ed538cdcbeb05b0449"
+    },
+    {
+      "id": "orch-009",
+      "repository": "orch",
+      "base_oid": "af1a560a8357044fbb94876e4a3b0550cb265bc6",
+      "head_oid": "3fdf4ceb0599a4432671a334727004dbb66584cd",
+      "path": "src/executors/gemlatch/mod.rs",
+      "base_sha256": "e7df8521e4cbf0e9f5096dc3709ec45deb38156b2c93a2c8050ea6c63cfd06b4",
+      "head_sha256": "6b1941d1176026133140ef542ee72d9f8cf0e3ac9641998dff7dc1fe8e0f6c15"
+    },
+    {
+      "id": "orch-010",
+      "repository": "orch",
+      "base_oid": "bbd94b81d64ee3222208727f7f7efdab584a1e2f",
+      "head_oid": "af1a560a8357044fbb94876e4a3b0550cb265bc6",
+      "path": "src/scheduler/mod.rs",
+      "base_sha256": "824c145d23a887dde88dec3dcb2d27cc3b51e92f5a9b19273fcced26bb68e1b2",
+      "head_sha256": "974100845942ee7727cd1b158edfc8f1ea001b0f2ae9619edd5d34da02c4ab05"
+    },
+    {
+      "id": "orch-011",
+      "repository": "orch",
+      "base_oid": "bbd94b81d64ee3222208727f7f7efdab584a1e2f",
+      "head_oid": "af1a560a8357044fbb94876e4a3b0550cb265bc6",
+      "path": "src/store/mod.rs",
+      "base_sha256": "33fa9081d49c271987ad16c9d68a670c0dbb9295a37fca55705ade7d741f0d90",
+      "head_sha256": "467c7445b84c77bb4af4c5b58f0e748d8def3aad44473805bef3c9e382250f34"
+    },
+    {
+      "id": "orch-012",
+      "repository": "orch",
+      "base_oid": "bbd94b81d64ee3222208727f7f7efdab584a1e2f",
+      "head_oid": "af1a560a8357044fbb94876e4a3b0550cb265bc6",
+      "path": "tests/m2_ch7_e2e_ledger.rs",
+      "base_sha256": "a9580dd16285bb16b44d587eb067c2d3e529f3edc87a276159a06280e72dde6b",
+      "head_sha256": "0278703cc2655ced644c50d40e7a9893d47336a1536ca86d65036ababa8fd254"
+    },
+    {
+      "id": "orch-013",
+      "repository": "orch",
+      "base_oid": "bbd94b81d64ee3222208727f7f7efdab584a1e2f",
+      "head_oid": "af1a560a8357044fbb94876e4a3b0550cb265bc6",
+      "path": "tests/m2_dag_inheritance.rs",
+      "base_sha256": "e2d280bd1ab4517182a956502b2b2a030efabf511f4ba54681303d3d2e7197b4",
+      "head_sha256": "6e28a966e30d0daada4f3313a8f7c368ff8debfc002452081c03ffcd077864b1"
+    },
+    {
+      "id": "orch-014",
+      "repository": "orch",
+      "base_oid": "bbd94b81d64ee3222208727f7f7efdab584a1e2f",
+      "head_oid": "af1a560a8357044fbb94876e4a3b0550cb265bc6",
+      "path": "tests/m2_review_breaker.rs",
+      "base_sha256": "87f2f138a54b37d8e0bbbd6cfdca139e35c4bc707f7a757645b3167a84f72230",
+      "head_sha256": "4f913fbf5440996b65c4267f402d648cd8ee022fd9844412be495837db9d6a1d"
+    },
+    {
+      "id": "orch-015",
+      "repository": "orch",
+      "base_oid": "37c49626d3322a3e3ad2cc7137cb42c9c06a4660",
+      "head_oid": "bbd94b81d64ee3222208727f7f7efdab584a1e2f",
+      "path": "src/store/mod.rs",
+      "base_sha256": "f4ada068e061d4a8c17ffbff716dd35882abaeeef5cfeba72ec93b12cdecea60",
+      "head_sha256": "33fa9081d49c271987ad16c9d68a670c0dbb9295a37fca55705ade7d741f0d90"
+    },
+    {
+      "id": "orch-016",
+      "repository": "orch",
+      "base_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "head_oid": "37c49626d3322a3e3ad2cc7137cb42c9c06a4660",
+      "path": "src/acceptance/mod.rs",
+      "base_sha256": "ccafaa88d9e89ce7a0e900e97bb03b033d5349f8aaf9af323694d7b9b25c46a1",
+      "head_sha256": "126f9a9da8a7b4e06f4bd0877403e08793810f3fce98876f01b8de20d511ad90"
+    },
+    {
+      "id": "orch-017",
+      "repository": "orch",
+      "base_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "head_oid": "37c49626d3322a3e3ad2cc7137cb42c9c06a4660",
+      "path": "src/cli.rs",
+      "base_sha256": "e6d7ab8dd6eb15ee09b044f3d860e5244d388d55c5a2766b01a49e275027d518",
+      "head_sha256": "1978eaaeb512d59c2c8a732fdef5ff37f9e423f14c59fed57fb85df61052f693"
+    },
+    {
+      "id": "orch-018",
+      "repository": "orch",
+      "base_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "head_oid": "37c49626d3322a3e3ad2cc7137cb42c9c06a4660",
+      "path": "src/domain/mod.rs",
+      "base_sha256": "c0be4a12f7466e0a8662f8ce87474cbe0d4fc8b60589270acb86c8c2c3dc495c",
+      "head_sha256": "487c3a0576f6d039396dcb086376fc6d4c6bc3a35157f8510dbfb2264723d0d4"
+    },
+    {
+      "id": "orch-019",
+      "repository": "orch",
+      "base_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "head_oid": "37c49626d3322a3e3ad2cc7137cb42c9c06a4660",
+      "path": "src/domain/tests.rs",
+      "base_sha256": "4442e4aaedc9ba842ba2e02902b83052d5640ad0c916a1154d5fb58d2a29cbe2",
+      "head_sha256": "19d11fdc82db7696f2888b07f6fed0f055a0dbe212310c0400ed1bdb14dfe298"
+    },
+    {
+      "id": "orch-020",
+      "repository": "orch",
+      "base_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "head_oid": "37c49626d3322a3e3ad2cc7137cb42c9c06a4660",
+      "path": "src/executors/mod.rs",
+      "base_sha256": "a6ce6b69e561ee8495c4be2c5ee0a2aede1d05f5d171497812cae8e97539d4c7",
+      "head_sha256": "5cc90ae6e6ebf8731d89b780d3d8b01ca1f0fd729fa86f4447895deaa6930dc9"
+    },
+    {
+      "id": "orch-021",
+      "repository": "orch",
+      "base_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "head_oid": "37c49626d3322a3e3ad2cc7137cb42c9c06a4660",
+      "path": "src/mcp/mod.rs",
+      "base_sha256": "016d21026fb26cf77cc87a57766e1cfa1d2cf337f056162a95f67a2c7ecdca85",
+      "head_sha256": "1a801b38f46ed8c9d9dee625bf2eb3aa7f03d78f1770394a80ec60b68a4314ea"
+    },
+    {
+      "id": "orch-022",
+      "repository": "orch",
+      "base_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "head_oid": "37c49626d3322a3e3ad2cc7137cb42c9c06a4660",
+      "path": "src/scheduler/mod.rs",
+      "base_sha256": "92dbe1c347f7a25e7b45fb2b212ef8f6b99a5e12dbca426872240628681316ba",
+      "head_sha256": "824c145d23a887dde88dec3dcb2d27cc3b51e92f5a9b19273fcced26bb68e1b2"
+    },
+    {
+      "id": "orch-023",
+      "repository": "orch",
+      "base_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "head_oid": "37c49626d3322a3e3ad2cc7137cb42c9c06a4660",
+      "path": "src/store/mod.rs",
+      "base_sha256": "99de575ff20da87da72a8144e69bbc65255919f583312a479b8d127ee77ecd0e",
+      "head_sha256": "f4ada068e061d4a8c17ffbff716dd35882abaeeef5cfeba72ec93b12cdecea60"
+    },
+    {
+      "id": "orch-024",
+      "repository": "orch",
+      "base_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "head_oid": "37c49626d3322a3e3ad2cc7137cb42c9c06a4660",
+      "path": "tests/m2_dag_inheritance.rs",
+      "base_sha256": "a9f191997e25a9f5cba911230eaf7d51682b0b630e65be4930734a71ee49d7a5",
+      "head_sha256": "e2d280bd1ab4517182a956502b2b2a030efabf511f4ba54681303d3d2e7197b4"
+    },
+    {
+      "id": "orch-025",
+      "repository": "orch",
+      "base_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "head_oid": "37c49626d3322a3e3ad2cc7137cb42c9c06a4660",
+      "path": "tests/m2_parallel_mutex.rs",
+      "base_sha256": "61c6c9cebc8507cf9a64d985b28a75d670183cb8014949273872f4e24d219f19",
+      "head_sha256": "b55aca11910ad19b209d225af8221a4dee59caa739829771ada06d1a40c6fde0"
+    },
+    {
+      "id": "orch-026",
+      "repository": "orch",
+      "base_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "head_oid": "37c49626d3322a3e3ad2cc7137cb42c9c06a4660",
+      "path": "tests/mcp_cli_m1.rs",
+      "base_sha256": "604d64e4bf6f4b7e54839ed34985d4a9c4baf69306f413130801ab41260692ee",
+      "head_sha256": "eb5f0ec66cb16c029b8b5116b0282dcb4d92a4f803f34849c61344605957cd6c"
+    },
+    {
+      "id": "orch-027",
+      "repository": "orch",
+      "base_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "head_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "path": "src/git/mod.rs",
+      "base_sha256": "76ce791a3463abe88cb4d481c2ab4038ca118949868e9114e8d9c5e278869b7f",
+      "head_sha256": "caa32c2b1bf1392484c610a91b811dbdf474fa99560027ce9bfdac5616831423"
+    },
+    {
+      "id": "orch-028",
+      "repository": "orch",
+      "base_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "head_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "path": "src/mcp/mod.rs",
+      "base_sha256": "19ffd56af0b607056b9f8ac457d023ccfd21a1e33e0d3c8b93bd9966efa7baeb",
+      "head_sha256": "016d21026fb26cf77cc87a57766e1cfa1d2cf337f056162a95f67a2c7ecdca85"
+    },
+    {
+      "id": "orch-029",
+      "repository": "orch",
+      "base_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "head_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "path": "src/scheduler/mod.rs",
+      "base_sha256": "26f58d274ebc11c9a09a66d2bdd9ce36c6219d1bd9704282806ca4d3af7f4026",
+      "head_sha256": "92dbe1c347f7a25e7b45fb2b212ef8f6b99a5e12dbca426872240628681316ba"
+    },
+    {
+      "id": "orch-030",
+      "repository": "orch",
+      "base_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "head_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "path": "src/store/mod.rs",
+      "base_sha256": "5ea0dcad2bf7de81425b9b076e51af8b6d383b0c2a3b7ed45106a9b26750984e",
+      "head_sha256": "99de575ff20da87da72a8144e69bbc65255919f583312a479b8d127ee77ecd0e"
+    },
+    {
+      "id": "orch-031",
+      "repository": "orch",
+      "base_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "head_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "path": "tests/m2_dag_inheritance.rs",
+      "base_sha256": "4c3e2709c77119358dcbb2be64ce67d2734ef8341ee870919ef8db7ea3c5fbb8",
+      "head_sha256": "a9f191997e25a9f5cba911230eaf7d51682b0b630e65be4930734a71ee49d7a5"
+    },
+    {
+      "id": "orch-032",
+      "repository": "orch",
+      "base_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "head_oid": "2f8f761265511aec333e7dd2aa451a39eea94534",
+      "path": "tests/mcp_cli_m1.rs",
+      "base_sha256": "0befc6764d9c9a1ae6a6684a24bd86b85784c188e1663301b423fda490dea455",
+      "head_sha256": "604d64e4bf6f4b7e54839ed34985d4a9c4baf69306f413130801ab41260692ee"
+    },
+    {
+      "id": "orch-033",
+      "repository": "orch",
+      "base_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "head_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "path": "src/acceptance/mod.rs",
+      "base_sha256": "809a740abb143d252fd63b8f48937cb49e2e28c8547d85cab16b466ec751fb3d",
+      "head_sha256": "ccafaa88d9e89ce7a0e900e97bb03b033d5349f8aaf9af323694d7b9b25c46a1"
+    },
+    {
+      "id": "orch-034",
+      "repository": "orch",
+      "base_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "head_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "path": "src/artifacts/mod.rs",
+      "base_sha256": "cb610a633b903f555f3ed1b387bea7751320a1f9db0aae8a09d76b6e5592d121",
+      "head_sha256": "a11370508f113661f3e9d5906e2d8b53706fa92e4d515a9716155b6065b04fb0"
+    },
+    {
+      "id": "orch-035",
+      "repository": "orch",
+      "base_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "head_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "path": "src/cli.rs",
+      "base_sha256": "caff62ca53cddf314969db6bfe3dafa42134e5afa8085277e6b5ad944b73d4e4",
+      "head_sha256": "e6d7ab8dd6eb15ee09b044f3d860e5244d388d55c5a2766b01a49e275027d518"
+    },
+    {
+      "id": "orch-036",
+      "repository": "orch",
+      "base_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "head_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "path": "src/domain/mod.rs",
+      "base_sha256": "86b14ba1c704d9c29ef6dd1a57c7ec77f75f22150c251fdb4213b1f6ecd72c5e",
+      "head_sha256": "c0be4a12f7466e0a8662f8ce87474cbe0d4fc8b60589270acb86c8c2c3dc495c"
+    },
+    {
+      "id": "orch-037",
+      "repository": "orch",
+      "base_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "head_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "path": "src/executors/codex/mod.rs",
+      "base_sha256": "6db5e1a35e392db3fb7bb61f925e44c26cd56d211628cb988021163e1a8b865d",
+      "head_sha256": "8d5fd57cc9fb3e1f6702c48ecba1f0239d4560c8117a5e640ae1b5c132a26637"
+    },
+    {
+      "id": "orch-038",
+      "repository": "orch",
+      "base_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "head_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "path": "src/executors/gemlatch/mod.rs",
+      "base_sha256": "0943c7a62940c3765e08a3e2b197bdec5a84ac49429e787b5abf96919054ed54",
+      "head_sha256": "e7df8521e4cbf0e9f5096dc3709ec45deb38156b2c93a2c8050ea6c63cfd06b4"
+    },
+    {
+      "id": "orch-039",
+      "repository": "orch",
+      "base_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "head_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "path": "src/git/mod.rs",
+      "base_sha256": "71c885f60e78c29e7b7470a7757e5402fadb0274fb1ac63c96a5e75fb4412e1e",
+      "head_sha256": "76ce791a3463abe88cb4d481c2ab4038ca118949868e9114e8d9c5e278869b7f"
+    },
+    {
+      "id": "orch-040",
+      "repository": "orch",
+      "base_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "head_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "path": "src/mcp/mod.rs",
+      "base_sha256": "2ca15ef881344c875ad968c8ead26168a2006ac8abe52b90dd45f67542ad39d9",
+      "head_sha256": "19ffd56af0b607056b9f8ac457d023ccfd21a1e33e0d3c8b93bd9966efa7baeb"
+    },
+    {
+      "id": "orch-041",
+      "repository": "orch",
+      "base_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "head_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "path": "src/scheduler/mod.rs",
+      "base_sha256": "19ec19a1dc4f9db593270e5c892d07d4010da64b19052121f5f3eb2de9377ee6",
+      "head_sha256": "26f58d274ebc11c9a09a66d2bdd9ce36c6219d1bd9704282806ca4d3af7f4026"
+    },
+    {
+      "id": "orch-042",
+      "repository": "orch",
+      "base_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "head_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "path": "src/store/mod.rs",
+      "base_sha256": "1ffa60a1edb39e0fc97e2f9b4f59f3364e46f07b92da5a496a348c9bb2ea7bb0",
+      "head_sha256": "5ea0dcad2bf7de81425b9b076e51af8b6d383b0c2a3b7ed45106a9b26750984e"
+    },
+    {
+      "id": "orch-043",
+      "repository": "orch",
+      "base_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "head_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "path": "tests/executors_e2e_m1.rs",
+      "base_sha256": "d5d3539bdf487a19ad72106abfeb9ff0d7a741a0c5c57e02e240faa06673be02",
+      "head_sha256": "7bf498e928841228c4907ce0f1646d782701b6a7b54ec28ad9b8ae4dbfdbd58d"
+    },
+    {
+      "id": "orch-044",
+      "repository": "orch",
+      "base_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "head_oid": "b91508da4f657a643c772e1cc13a3e7b60194789",
+      "path": "tests/mcp_cli_m1.rs",
+      "base_sha256": "51c5e186f387af33ddc0bd98c6f35cd376521a02431b22fb4ad8770c05ab18cb",
+      "head_sha256": "0befc6764d9c9a1ae6a6684a24bd86b85784c188e1663301b423fda490dea455"
+    },
+    {
+      "id": "orch-045",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/acceptance/mod.rs",
+      "base_sha256": "cad34d8b1dc90a2e46f2f4a1c2781503bb28c2bdf61bc2a7e354f22f8b7803f4",
+      "head_sha256": "809a740abb143d252fd63b8f48937cb49e2e28c8547d85cab16b466ec751fb3d"
+    },
+    {
+      "id": "orch-046",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/artifacts/mod.rs",
+      "base_sha256": "dd2f8f579efcbeab8a6e48916ed13546f628ee9510ef51e830b1b2d18f593932",
+      "head_sha256": "cb610a633b903f555f3ed1b387bea7751320a1f9db0aae8a09d76b6e5592d121"
+    },
+    {
+      "id": "orch-047",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/cli.rs",
+      "base_sha256": "b33f63d22423e1e5919a644f3b881585941341b88e593bee5d8f8c4eccd047e2",
+      "head_sha256": "caff62ca53cddf314969db6bfe3dafa42134e5afa8085277e6b5ad944b73d4e4"
+    },
+    {
+      "id": "orch-048",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/config.rs",
+      "base_sha256": "90ef690877f4d19be9cf1d5a6f92a7a4ae307c1a3a6d04af6fe0a0b5972b4805",
+      "head_sha256": "0bd5759c24a9f00b3546c41b57c269a8bd946f8a3027759f52715262b550c2b1"
+    },
+    {
+      "id": "orch-049",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/config/tests.rs",
+      "base_sha256": "b3f7ef7e82d50793845d047b129973c01150fce95209a4d20680d624cf77c6a3",
+      "head_sha256": "a8d2337b25cb1456240973e58dc943f6443f1bf727b1ff16edcbcb35160d6aab"
+    },
+    {
+      "id": "orch-050",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/domain/mod.rs",
+      "base_sha256": "221891640cd103d4f6f7062f54dc4abe46b6aac063928babca509d961419937c",
+      "head_sha256": "86b14ba1c704d9c29ef6dd1a57c7ec77f75f22150c251fdb4213b1f6ecd72c5e"
+    },
+    {
+      "id": "orch-051",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/domain/paths.rs",
+      "base_sha256": "8a630bc41da85bbc5a36797b1506610129ade3be714f1345c684599424529fa7",
+      "head_sha256": "6374a4ff5b847968bdebb4c062cc2c34f3ed6d0d12a1a190a17b46cd395d7d4b"
+    },
+    {
+      "id": "orch-052",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/domain/tests.rs",
+      "base_sha256": "a8c45ad4f999f3b049d47ef5b100b55f303bf8079e178a99c8321ddfe047b6fd",
+      "head_sha256": "4442e4aaedc9ba842ba2e02902b83052d5640ad0c916a1154d5fb58d2a29cbe2"
+    },
+    {
+      "id": "orch-053",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/executors/codex/mod.rs",
+      "base_sha256": "b731b30a5e0f7de93ff99e4165cbc889a53000082def6ccf273c6661431afd13",
+      "head_sha256": "6db5e1a35e392db3fb7bb61f925e44c26cd56d211628cb988021163e1a8b865d"
+    },
+    {
+      "id": "orch-054",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/executors/codex/parser.rs",
+      "base_sha256": "f1f2f0ce12b1f2387770ab66b69ab2c8ff52075d51cfeb8bd8f0c7f44ff41123",
+      "head_sha256": "b02a745d898f0c69b08d8a32ce0082ef855ad64d4df8035fe1b6b3c349001182"
+    },
+    {
+      "id": "orch-055",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/executors/gemlatch/mod.rs",
+      "base_sha256": "892b1ad121089efa1674cb30b849dd554de2013229c4a5b5ee3d8b95723e425b",
+      "head_sha256": "0943c7a62940c3765e08a3e2b197bdec5a84ac49429e787b5abf96919054ed54"
+    },
+    {
+      "id": "orch-056",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/executors/gemlatch/receipt.rs",
+      "base_sha256": "00f881328fce1ac7f326e7e67c7f146cfe5d9d006aed9ecb6e9c32294dc6062f",
+      "head_sha256": "086c94454aa936e33feda7e7805f40a26e632bab5a8a67d375de7ad1ed0fd246"
+    },
+    {
+      "id": "orch-057",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/executors/mod.rs",
+      "base_sha256": "2ca8ca6203d595a70a83b01137c1bffbe83069a57cdf0c600e1b9e4972272c29",
+      "head_sha256": "a6ce6b69e561ee8495c4be2c5ee0a2aede1d05f5d171497812cae8e97539d4c7"
+    },
+    {
+      "id": "orch-058",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/git/mod.rs",
+      "base_sha256": "ee7338eec5b5e0de19bde48dcfd4d0352e95104af79d9a5773c14cf701adce0c",
+      "head_sha256": "71c885f60e78c29e7b7470a7757e5402fadb0274fb1ac63c96a5e75fb4412e1e"
+    },
+    {
+      "id": "orch-059",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/mcp/mod.rs",
+      "base_sha256": "34a2246759ae905b50800d5d96dee192cee38d8ecaffd2e62bc29f54eadc1503",
+      "head_sha256": "2ca15ef881344c875ad968c8ead26168a2006ac8abe52b90dd45f67542ad39d9"
+    },
+    {
+      "id": "orch-060",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/platform/mod.rs",
+      "base_sha256": "a2ffd843bd1ec00176a1e25907cb665194e279230b19ffeaa24656853c4e6592",
+      "head_sha256": "c3d098bcab7d7a8071eb3e983f7d429987a10200f750a2075e9ac0b7920575ba"
+    },
+    {
+      "id": "orch-061",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/scheduler/mod.rs",
+      "base_sha256": "acb84127d44c93b1c0df7be3a0595a3fadbc4439db1ca9115c00b6961f7935a7",
+      "head_sha256": "19ec19a1dc4f9db593270e5c892d07d4010da64b19052121f5f3eb2de9377ee6"
+    },
+    {
+      "id": "orch-062",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/store/mod.rs",
+      "base_sha256": "f39208c64e9820371aeb6698f7fa9091ee7a736a67280f219aa43fc81344399d",
+      "head_sha256": "1ffa60a1edb39e0fc97e2f9b4f59f3364e46f07b92da5a496a348c9bb2ea7bb0"
+    },
+    {
+      "id": "orch-063",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "src/store/tests.rs",
+      "base_sha256": "fcf690d11bf77994b9233d4bbf1c45e0fc7c5f53af246341ad86bb148ebc7a3b",
+      "head_sha256": "7c3fa49ead3febf30fbbe0b2c285ee224e365596abb57408a5c337360baba7fd"
+    },
+    {
+      "id": "orch-064",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "tests/executors_e2e_m1.rs",
+      "base_sha256": "4136abceae8218d4421fc8a2edc68a6fe1cd89cbad2c6828a155c583378793b3",
+      "head_sha256": "d5d3539bdf487a19ad72106abfeb9ff0d7a741a0c5c57e02e240faa06673be02"
+    },
+    {
+      "id": "orch-065",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "tests/mcp_cli_m1.rs",
+      "base_sha256": "c06c2a2839bab53f1f589ad0e471f94603eddf2f7e139cf5be72009657ddb19a",
+      "head_sha256": "51c5e186f387af33ddc0bd98c6f35cd376521a02431b22fb4ad8770c05ab18cb"
+    },
+    {
+      "id": "orch-066",
+      "repository": "orch",
+      "base_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "head_oid": "155e7d718b02e17aefebb81736f0f9719a642fcc",
+      "path": "tests/platform_git_acceptance.rs",
+      "base_sha256": "35bb40ffdf6d7c0ef00e1bcde517080544fcb02706627db302adafac09766ce3",
+      "head_sha256": "e98b0b2c31427ae882cd772d7404eaf50ea99b208c1a151164c66ab36d6e860e"
+    },
+    {
+      "id": "orch-067",
+      "repository": "orch",
+      "base_oid": "54469a3029b19bc051ba60718227a074097f8d96",
+      "head_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "path": "src/cli.rs",
+      "base_sha256": "28ac72f9259c3e8cbb338babd0cd0a012ccd2914e05bfffc994d4ab6b5a8b347",
+      "head_sha256": "b33f63d22423e1e5919a644f3b881585941341b88e593bee5d8f8c4eccd047e2"
+    },
+    {
+      "id": "orch-068",
+      "repository": "orch",
+      "base_oid": "54469a3029b19bc051ba60718227a074097f8d96",
+      "head_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "path": "src/git/mod.rs",
+      "base_sha256": "a2209177dddb2f9f792a9f573478a22688d452913642f1b50f0aac84f83710c4",
+      "head_sha256": "ee7338eec5b5e0de19bde48dcfd4d0352e95104af79d9a5773c14cf701adce0c"
+    },
+    {
+      "id": "orch-069",
+      "repository": "orch",
+      "base_oid": "54469a3029b19bc051ba60718227a074097f8d96",
+      "head_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "path": "src/lib.rs",
+      "base_sha256": "472ec656cb70d61229a46670c8680743e33d5372f57a707ceae71f2e00e9959a",
+      "head_sha256": "1a65a9f33913f7e8103e465f66e45a9199ff010ab776bc312dbccf2a5760f3e2"
+    },
+    {
+      "id": "orch-070",
+      "repository": "orch",
+      "base_oid": "54469a3029b19bc051ba60718227a074097f8d96",
+      "head_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "path": "src/scheduler/mod.rs",
+      "base_sha256": "8d4ddf2b2c077cd0e1e4a23587c6a77daae1b72ba00c6657464ff84d8c200ca3",
+      "head_sha256": "acb84127d44c93b1c0df7be3a0595a3fadbc4439db1ca9115c00b6961f7935a7"
+    },
+    {
+      "id": "orch-071",
+      "repository": "orch",
+      "base_oid": "54469a3029b19bc051ba60718227a074097f8d96",
+      "head_oid": "d556b9263f60d5c9d999bda30a461912c4ea9f65",
+      "path": "src/store/mod.rs",
+      "base_sha256": "92deff9158cc982d8f76e689f3faee4f741bf81da87172481589b462318a7a21",
+      "head_sha256": "f39208c64e9820371aeb6698f7fa9091ee7a736a67280f219aa43fc81344399d"
+    },
+    {
+      "id": "orch-072",
+      "repository": "orch",
+      "base_oid": "7ce446b45d376413a58929fef2534526119d559c",
+      "head_oid": "54469a3029b19bc051ba60718227a074097f8d96",
+      "path": "src/cli.rs",
+      "base_sha256": "5235f45048d12199da185b5e2810b1719aa30eb845e2d7b4b149531585ae7e54",
+      "head_sha256": "28ac72f9259c3e8cbb338babd0cd0a012ccd2914e05bfffc994d4ab6b5a8b347"
+    },
+    {
+      "id": "orch-073",
+      "repository": "orch",
+      "base_oid": "7ce446b45d376413a58929fef2534526119d559c",
+      "head_oid": "54469a3029b19bc051ba60718227a074097f8d96",
+      "path": "src/lib.rs",
+      "base_sha256": "b4830e92e23588828346a710e8e33caed89b17ecc60baf3db9670a476f9401a4",
+      "head_sha256": "472ec656cb70d61229a46670c8680743e33d5372f57a707ceae71f2e00e9959a"
+    },
+    {
+      "id": "orch-074",
+      "repository": "orch",
+      "base_oid": "7ce446b45d376413a58929fef2534526119d559c",
+      "head_oid": "54469a3029b19bc051ba60718227a074097f8d96",
+      "path": "src/store/mod.rs",
+      "base_sha256": "7255c03e2192154be705e9f2b7c489a34911e96dc0cbdb8c72a5c157c1a91ba0",
+      "head_sha256": "92deff9158cc982d8f76e689f3faee4f741bf81da87172481589b462318a7a21"
+    },
+    {
+      "id": "orch-075",
+      "repository": "orch",
+      "base_oid": "9400036a65837bea3297d880c06a37c5aa7e9cd2",
+      "head_oid": "7ce446b45d376413a58929fef2534526119d559c",
+      "path": "src/domain/mod.rs",
+      "base_sha256": "71c2918620703f3eebe957f3e121e653ec326fe34f2470546e55375ac3b9dc91",
+      "head_sha256": "221891640cd103d4f6f7062f54dc4abe46b6aac063928babca509d961419937c"
+    },
+    {
+      "id": "orch-076",
+      "repository": "orch",
+      "base_oid": "9400036a65837bea3297d880c06a37c5aa7e9cd2",
+      "head_oid": "7ce446b45d376413a58929fef2534526119d559c",
+      "path": "src/lib.rs",
+      "base_sha256": "8f8c4f6da1954cea05da7f6fca0f91ac3d15b354059a735bbc29d23a058ad503",
+      "head_sha256": "b4830e92e23588828346a710e8e33caed89b17ecc60baf3db9670a476f9401a4"
+    },
+    {
+      "id": "orch-077",
+      "repository": "orch",
+      "base_oid": "9400036a65837bea3297d880c06a37c5aa7e9cd2",
+      "head_oid": "7ce446b45d376413a58929fef2534526119d559c",
+      "path": "src/main.rs",
+      "base_sha256": "536e506bb90914c243a12b397b9a998f85ae2cbd9ba02dfd03a9e155ca5ca0f4",
+      "head_sha256": "5b57ae9ec23446c5e233791b9674a0efe27b9776cba073c189bb2c46af1a686b"
+    },
+    {
+      "id": "orch-078",
+      "repository": "orch",
+      "base_oid": "9400036a65837bea3297d880c06a37c5aa7e9cd2",
+      "head_oid": "7ce446b45d376413a58929fef2534526119d559c",
+      "path": "src/store/mod.rs",
+      "base_sha256": "7ad148eeb5345cbcf0eca7901a1475fefddae81e8d9824329da98c46c935dbbe",
+      "head_sha256": "7255c03e2192154be705e9f2b7c489a34911e96dc0cbdb8c72a5c157c1a91ba0"
+    },
+    {
+      "id": "clap-000",
+      "repository": "clap",
+      "base_oid": "4201754a400f676c9744da66383c89eb9f41af88",
+      "head_oid": "f733b73a1ca3d815aa76681b96838adfab16f6a1",
+      "path": "tests/derive/deny_warnings.rs",
+      "base_sha256": "4f15ed3ae24c38f92896d5eb2602d06af287bd3f21c00799224c977d325e5163",
+      "head_sha256": "a981b6f6867ac5c302b3f9e3655440dba644460e490226bd13498d17f4d9c65d"
+    },
+    {
+      "id": "clap-001",
+      "repository": "clap",
+      "base_oid": "547f59d21414312b3ec00ce0b09afba8183d3f45",
+      "head_oid": "54fac10c7b2287eed9eff478105f86dc69aaf0a4",
+      "path": "src/lib.rs",
+      "base_sha256": "1261154338aea78d757d1ae13c88c88f56a8670626995687e2801c7e5afd3075",
+      "head_sha256": "1466176871c1249a2da1fb7c89416fdf8d3062c7970fbc05947551edae850a1b"
+    },
+    {
+      "id": "clap-002",
+      "repository": "clap",
+      "base_oid": "487474f013d3e0cbffc911934575f7ebcc72a6d4",
+      "head_oid": "406918d795c271deac27808a5891a716d899c47b",
+      "path": "clap_builder/src/parser/parser.rs",
+      "base_sha256": "79fb335aa444ff0ebee406801e3073d5d1497b50c2e46e90a664e5c0c833766b",
+      "head_sha256": "5928c741202bf112923bb0042d7eb75b1cda6d332728aa4513e757ee4a60cd0f"
+    },
+    {
+      "id": "clap-003",
+      "repository": "clap",
+      "base_oid": "92330aa45761fe8d21105cd1981cbee2cf9617fa",
+      "head_oid": "487474f013d3e0cbffc911934575f7ebcc72a6d4",
+      "path": "src/lib.rs",
+      "base_sha256": "3b563aa8dfa2017a9de3d60da370af58801e9b3d730611ed4b41ec79238b8a62",
+      "head_sha256": "1261154338aea78d757d1ae13c88c88f56a8670626995687e2801c7e5afd3075"
+    },
+    {
+      "id": "clap-004",
+      "repository": "clap",
+      "base_oid": "db2ba033207e7ad0a116b33a5d195262752c3be3",
+      "head_oid": "ccaeed534ccd7e7278f4f0e8e0240260ae278962",
+      "path": "clap_derive/src/derives/args.rs",
+      "base_sha256": "b05e09a005aa7736592a70aa473a857e287ced5631c60cdd76e83291bc1e4356",
+      "head_sha256": "da5f8db6b6a92f971fa1328a15d4bf9ffaf6be8fd1984d190386f89237bd0ceb"
+    },
+    {
+      "id": "clap-005",
+      "repository": "clap",
+      "base_oid": "416d0b0e606841d7d5f23d9bd92fd5a83562961f",
+      "head_oid": "db86ef6eccb2ed5ae16d3035982907692ecb10ef",
+      "path": "src/lib.rs",
+      "base_sha256": "60346ce7c2bedb8bf2b441450aecc41e9ccdf238f0d363c5473f7fac954eb3d2",
+      "head_sha256": "3b563aa8dfa2017a9de3d60da370af58801e9b3d730611ed4b41ec79238b8a62"
+    },
+    {
+      "id": "clap-006",
+      "repository": "clap",
+      "base_oid": "552461024b3d668dedda4087f8b67102f3ac6b46",
+      "head_oid": "bebd2fdf6d3b826642e29d890695e370cfceb620",
+      "path": "clap_derive/src/derives/args.rs",
+      "base_sha256": "ef2fe1a4d886b42984c29b59bdeb1c86949c023ac66fa48bef22eb9d2aa00016",
+      "head_sha256": "b05e09a005aa7736592a70aa473a857e287ced5631c60cdd76e83291bc1e4356"
+    },
+    {
+      "id": "clap-007",
+      "repository": "clap",
+      "base_oid": "552461024b3d668dedda4087f8b67102f3ac6b46",
+      "head_oid": "bebd2fdf6d3b826642e29d890695e370cfceb620",
+      "path": "clap_derive/src/derives/subcommand.rs",
+      "base_sha256": "dc86761722cd4b8f781e343cd8e9142aa54fcdd937ec7caff1028605204daff9",
+      "head_sha256": "3d4babd00dcd9dd54ee960a2b370c44fa8a13b3729f882f825ae1177ac3f587e"
+    },
+    {
+      "id": "clap-008",
+      "repository": "clap",
+      "base_oid": "61d7b6f190f4dbb05dbda1c4dd8b2c9487795148",
+      "head_oid": "552461024b3d668dedda4087f8b67102f3ac6b46",
+      "path": "tests/derive_ui.rs",
+      "base_sha256": "783f7ba7a58f85bf99ad8b5b331de49775c383c16e5e92aa6e13932b56709528",
+      "head_sha256": "f1fbc4caa2893666564cff73b4ae2e3b09fdf385905514033c620795e5c1f1cb"
+    },
+    {
+      "id": "clap-009",
+      "repository": "clap",
+      "base_oid": "54605ceeee4d932f169546a708444062f2b7cf4b",
+      "head_oid": "61d7b6f190f4dbb05dbda1c4dd8b2c9487795148",
+      "path": "clap_builder/src/builder/command.rs",
+      "base_sha256": "495d471f5b60b0c61e926ac729f0ba34f835cff1119f8b0f87aee642b70cea11",
+      "head_sha256": "419b691330ba8456f73f5749282fcc72aa25c56ea1f30598773f59a55af13943"
+    },
+    {
+      "id": "clap-010",
+      "repository": "clap",
+      "base_oid": "54605ceeee4d932f169546a708444062f2b7cf4b",
+      "head_oid": "61d7b6f190f4dbb05dbda1c4dd8b2c9487795148",
+      "path": "clap_builder/src/parser/parser.rs",
+      "base_sha256": "0347f3b3f6fc4665634050cbbe3dd88a9b98474e1312bdccfa8e9c119935faf3",
+      "head_sha256": "79fb335aa444ff0ebee406801e3073d5d1497b50c2e46e90a664e5c0c833766b"
+    },
+    {
+      "id": "clap-011",
+      "repository": "clap",
+      "base_oid": "54605ceeee4d932f169546a708444062f2b7cf4b",
+      "head_oid": "61d7b6f190f4dbb05dbda1c4dd8b2c9487795148",
+      "path": "tests/derive/app_name.rs",
+      "base_sha256": "85a37e73f1448124c2136a4d1072d126ba9b3b896b243c231e6962022b82ced4",
+      "head_sha256": "8937264b606303d6c2036792c4970059697f026735c00e7a17a4217f79612392"
+    },
+    {
+      "id": "clap-012",
+      "repository": "clap",
+      "base_oid": "4be56132cf7a5ef6e237409a13225a5829cb24e4",
+      "head_oid": "ccc89b83875474399e9d9d70841163f6319d1a41",
+      "path": "src/_derive/_tutorial.rs",
+      "base_sha256": "fee5e06dc487bac2eded1008f167bcc87559f45e2df8bbbeeb5dcba755f6fafa",
+      "head_sha256": "5de405359bda8438fa207ea1e7eac40e522bbfcee791986309e47ac31a12497c"
+    },
+    {
+      "id": "clap-013",
+      "repository": "clap",
+      "base_oid": "4be56132cf7a5ef6e237409a13225a5829cb24e4",
+      "head_oid": "ccc89b83875474399e9d9d70841163f6319d1a41",
+      "path": "src/_tutorial.rs",
+      "base_sha256": "03141e466c06faf981568e1511f297e09632b7d5c2494a940f4a87191f02e67c",
+      "head_sha256": "4aa5bcf0d4de204ce938dede23b5a0bae5f913ba6c7732764103577a77686b79"
+    },
+    {
+      "id": "clap-014",
+      "repository": "clap",
+      "base_oid": "4be56132cf7a5ef6e237409a13225a5829cb24e4",
+      "head_oid": "ccc89b83875474399e9d9d70841163f6319d1a41",
+      "path": "tests/derive_ui.rs",
+      "base_sha256": "2c9b0d1c2d9d5ae4ad062e22d3de08709808538d0bd68257e8804348b6af184f",
+      "head_sha256": "783f7ba7a58f85bf99ad8b5b331de49775c383c16e5e92aa6e13932b56709528"
+    },
+    {
+      "id": "clap-015",
+      "repository": "clap",
+      "base_oid": "8ab46fe22b4aa5c3bd09cc0e6c3fe9a75fc178a8",
+      "head_oid": "6cde7384bc47913bdbf456cd2f0e3ebb94cb3557",
+      "path": "clap_builder/src/lib.rs",
+      "base_sha256": "dd4915f3422665aa6697c8b98ae2a7210ce85ad15cc0bbcfc129680ca544d106",
+      "head_sha256": "782ce3795f8becb3a69c322aca5a8d3b75f22247a6aa587875393483400d9cd2"
+    },
+    {
+      "id": "clap-016",
+      "repository": "clap",
+      "base_oid": "8ab46fe22b4aa5c3bd09cc0e6c3fe9a75fc178a8",
+      "head_oid": "6cde7384bc47913bdbf456cd2f0e3ebb94cb3557",
+      "path": "clap_complete/src/lib.rs",
+      "base_sha256": "e42b0c6f1844d8ab39bbbad80011426cea101f5d8e24899a362450d0137228b0",
+      "head_sha256": "f6133a2071579d45685f2e64111ab999e7949a252e0bda6c7af9a21d96b8477d"
+    },
+    {
+      "id": "clap-017",
+      "repository": "clap",
+      "base_oid": "8ab46fe22b4aa5c3bd09cc0e6c3fe9a75fc178a8",
+      "head_oid": "6cde7384bc47913bdbf456cd2f0e3ebb94cb3557",
+      "path": "clap_complete_nushell/src/lib.rs",
+      "base_sha256": "0e63b684f44bb6ef5c1d17c36459b77cd66779dad0f14599e1f64285cb658684",
+      "head_sha256": "f0b96ab368bfb5edc0beb8bbab2a39b16fe2e7c3307fc282d04e7b377beab861"
+    },
+    {
+      "id": "clap-018",
+      "repository": "clap",
+      "base_oid": "8ab46fe22b4aa5c3bd09cc0e6c3fe9a75fc178a8",
+      "head_oid": "6cde7384bc47913bdbf456cd2f0e3ebb94cb3557",
+      "path": "clap_derive/src/lib.rs",
+      "base_sha256": "c301582c4752f1cdcafc89e37ec2b9e841150b0c6baa2e25f1631b374ba53303",
+      "head_sha256": "50fe2254dcb8ae036f675c15add90b23e400af179740e9c7dde36fadb0ffba42"
+    },
+    {
+      "id": "clap-019",
+      "repository": "clap",
+      "base_oid": "8ab46fe22b4aa5c3bd09cc0e6c3fe9a75fc178a8",
+      "head_oid": "6cde7384bc47913bdbf456cd2f0e3ebb94cb3557",
+      "path": "clap_mangen/src/lib.rs",
+      "base_sha256": "2f754f3c6330e6fae847718673d311d635a080a745715fa2f3b40a3b086caf10",
+      "head_sha256": "fccb7a1fa656af239ec1e2aebb643e9a8be62a2dcf5639b162f9cb019a4072f2"
+    },
+    {
+      "id": "clap-020",
+      "repository": "clap",
+      "base_oid": "7f26a2553eaaa40eccb896fc39002292fd0ab981",
+      "head_oid": "8542fea5f9bd1de89fcac7eeb5724b565743c6fb",
+      "path": "clap_builder/src/lib.rs",
+      "base_sha256": "bd8987448be4ace2a3501375f6850261252f3485ea1c9879e137a2245359fbf5",
+      "head_sha256": "dd4915f3422665aa6697c8b98ae2a7210ce85ad15cc0bbcfc129680ca544d106"
+    },
+    {
+      "id": "clap-021",
+      "repository": "clap",
+      "base_oid": "7f26a2553eaaa40eccb896fc39002292fd0ab981",
+      "head_oid": "8542fea5f9bd1de89fcac7eeb5724b565743c6fb",
+      "path": "clap_complete/src/lib.rs",
+      "base_sha256": "083c5b958db79384aa0d35e57d0554b964de207936560350996219a69b1be374",
+      "head_sha256": "e42b0c6f1844d8ab39bbbad80011426cea101f5d8e24899a362450d0137228b0"
+    },
+    {
+      "id": "clap-022",
+      "repository": "clap",
+      "base_oid": "7f26a2553eaaa40eccb896fc39002292fd0ab981",
+      "head_oid": "8542fea5f9bd1de89fcac7eeb5724b565743c6fb",
+      "path": "clap_complete_nushell/src/lib.rs",
+      "base_sha256": "3463fcf1e56291e54c87ff867122ba10ea0ea848ee1146e945f7ffa39ab8c04c",
+      "head_sha256": "0e63b684f44bb6ef5c1d17c36459b77cd66779dad0f14599e1f64285cb658684"
+    },
+    {
+      "id": "clap-023",
+      "repository": "clap",
+      "base_oid": "7f26a2553eaaa40eccb896fc39002292fd0ab981",
+      "head_oid": "8542fea5f9bd1de89fcac7eeb5724b565743c6fb",
+      "path": "clap_derive/src/lib.rs",
+      "base_sha256": "ecb7d751f03cb24ae5ba7c963d2298716d67cae9baa16c7b301b198e810ca893",
+      "head_sha256": "c301582c4752f1cdcafc89e37ec2b9e841150b0c6baa2e25f1631b374ba53303"
+    },
+    {
+      "id": "clap-024",
+      "repository": "clap",
+      "base_oid": "7f26a2553eaaa40eccb896fc39002292fd0ab981",
+      "head_oid": "8542fea5f9bd1de89fcac7eeb5724b565743c6fb",
+      "path": "clap_mangen/src/lib.rs",
+      "base_sha256": "23fab9dcced4ef16cae4a7ac9e2bbca119f524ec8d29e5b4f212e4bc2c5e14a6",
+      "head_sha256": "2f754f3c6330e6fae847718673d311d635a080a745715fa2f3b40a3b086caf10"
+    },
+    {
+      "id": "clap-025",
+      "repository": "clap",
+      "base_oid": "7f26a2553eaaa40eccb896fc39002292fd0ab981",
+      "head_oid": "8542fea5f9bd1de89fcac7eeb5724b565743c6fb",
+      "path": "src/_faq.rs",
+      "base_sha256": "998d5c156930c87a78066ec6db87ac48553e00ce16a7633cc29e7a5684c3321e",
+      "head_sha256": "0e0f0be157519fb7a91934d3750c000565055d549f0da1220de9445285bda126"
+    },
+    {
+      "id": "clap-026",
+      "repository": "clap",
+      "base_oid": "7f26a2553eaaa40eccb896fc39002292fd0ab981",
+      "head_oid": "8542fea5f9bd1de89fcac7eeb5724b565743c6fb",
+      "path": "src/lib.rs",
+      "base_sha256": "7cc12d03be294e8fe5014d27d54102a9d16f2f8c0ca7213e5c4542be3354a665",
+      "head_sha256": "60346ce7c2bedb8bf2b441450aecc41e9ccdf238f0d363c5473f7fac954eb3d2"
+    },
+    {
+      "id": "clap-027",
+      "repository": "clap",
+      "base_oid": "e6adcc21a6b4ea285bd646e977884c8d653841b7",
+      "head_oid": "34430008f695f43d37364ce47cce5156febb1c52",
+      "path": "clap_complete/src/aot/shells/zsh.rs",
+      "base_sha256": "cb2fdd7c9a4ede1233bdfd8763383eb51e6aca43ee844a9615d502fd79971aa7",
+      "head_sha256": "aff5befaf7c8dea5dcbc9c9d64736b4b54bba8b8e35457242c5442372cd5ba7e"
+    },
+    {
+      "id": "clap-028",
+      "repository": "clap",
+      "base_oid": "e6adcc21a6b4ea285bd646e977884c8d653841b7",
+      "head_oid": "34430008f695f43d37364ce47cce5156febb1c52",
+      "path": "clap_complete/tests/testsuite/common.rs",
+      "base_sha256": "a1643f3ea155b52b1ae9c81288d1afd358310d5fe52a5ecf384121903dcd137b",
+      "head_sha256": "afa5de3940b0a2bf6c48f05b67ce5bede92e0a13fde86bd817c750c231720f3d"
+    },
+    {
+      "id": "clap-029",
+      "repository": "clap",
+      "base_oid": "e6adcc21a6b4ea285bd646e977884c8d653841b7",
+      "head_oid": "34430008f695f43d37364ce47cce5156febb1c52",
+      "path": "clap_complete/tests/testsuite/main.rs",
+      "base_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "head_sha256": "af011251d3330300bd0c58c76bc789126e37d3182370035218985a43d55f5246"
+    },
+    {
+      "id": "clap-030",
+      "repository": "clap",
+      "base_oid": "3304fead40c107f92f63daccf25af7b4f34ba709",
+      "head_oid": "13f2db5072d600c11d8d6298e4e9ba53ffc6c1ab",
+      "path": "src/lib.rs",
+      "base_sha256": "7973fbe450158a455d40fddc92fddeeaa9867b2d16b48ad72ec4fba64807068b",
+      "head_sha256": "7cc12d03be294e8fe5014d27d54102a9d16f2f8c0ca7213e5c4542be3354a665"
+    },
+    {
+      "id": "today-000",
+      "repository": "today",
+      "base_oid": "6a890719d77ae00ecf2e00ea6173498f98669495",
+      "head_oid": "5d28861b819e9ad53889e6d5b44c8f317e767697",
+      "path": "src/cli.rs",
+      "base_sha256": "56055a8ff522ec51bffdaa043d19e3537f129af6f6014136ec65ab53c1fc379e",
+      "head_sha256": "de7b85c751f2d9372fcc0f8150ad9cbbea16a79894afa9d1da139bcb16584702"
+    },
+    {
+      "id": "today-001",
+      "repository": "today",
+      "base_oid": "6a890719d77ae00ecf2e00ea6173498f98669495",
+      "head_oid": "5d28861b819e9ad53889e6d5b44c8f317e767697",
+      "path": "src/config.rs",
+      "base_sha256": "985ee0f605db8b4ee978a6e36efed1fb7992dabb030149d3df97fdd1e306373f",
+      "head_sha256": "72852c48116f1f33570d1c0be13ae18147480a737944edd28bdd791c710acf05"
+    },
+    {
+      "id": "today-002",
+      "repository": "today",
+      "base_oid": "6a890719d77ae00ecf2e00ea6173498f98669495",
+      "head_oid": "5d28861b819e9ad53889e6d5b44c8f317e767697",
+      "path": "src/server/protocol.rs",
+      "base_sha256": "3f477b71d6892d255ea1734b5aaa3960e108182816d9c7e6d8a098fec501b1d6",
+      "head_sha256": "86aa376d1f0df33b3640359d4becd0b1744e2e37460c372cf56fd54fd1e0630a"
+    },
+    {
+      "id": "today-003",
+      "repository": "today",
+      "base_oid": "6a890719d77ae00ecf2e00ea6173498f98669495",
+      "head_oid": "5d28861b819e9ad53889e6d5b44c8f317e767697",
+      "path": "src/server/ui.rs",
+      "base_sha256": "d5f0028e46b01d46421c251482697bfe706067ed70d63c8fbf116cda0a988c5e",
+      "head_sha256": "8f1e4b08568e2e955cd607faf059fb94b0c90f5ea1202a729948ba3e5fc4cef2"
+    },
+    {
+      "id": "today-004",
+      "repository": "today",
+      "base_oid": "6a890719d77ae00ecf2e00ea6173498f98669495",
+      "head_oid": "5d28861b819e9ad53889e6d5b44c8f317e767697",
+      "path": "src/today/account_pool.rs",
+      "base_sha256": "026dd576de93c3d600a77a6c85cb05cff9121aa0ffe6b3fed57aa6c077bb0669",
+      "head_sha256": "9a326c1fe2734301c6ef1829092bcd0074281c358c24f137139f18954e632b5a"
+    },
+    {
+      "id": "today-005",
+      "repository": "today",
+      "base_oid": "6a890719d77ae00ecf2e00ea6173498f98669495",
+      "head_oid": "5d28861b819e9ad53889e6d5b44c8f317e767697",
+      "path": "src/today/auth.rs",
+      "base_sha256": "ea3713f866780bb6e5262cb42b05a2d33a7ce015c72c370dcb99c314ebc5f428",
+      "head_sha256": "9aa10661f0451fc884dae49ba5ec412f4b39eea52ebf8ca28b0a9b579a0fc851"
+    },
+    {
+      "id": "today-006",
+      "repository": "today",
+      "base_oid": "6a890719d77ae00ecf2e00ea6173498f98669495",
+      "head_oid": "5d28861b819e9ad53889e6d5b44c8f317e767697",
+      "path": "src/today/constants.rs",
+      "base_sha256": "149626d334517dc92c43b5609dbcae2f1fb521ec5b5d76f4eb4232b850f9100d",
+      "head_sha256": "a7c2fa75a298d362d5928bdc27b1ff84f42a6e0656ae2cf2cb19005dcb7ff8ee"
+    },
+    {
+      "id": "today-007",
+      "repository": "today",
+      "base_oid": "6a890719d77ae00ecf2e00ea6173498f98669495",
+      "head_oid": "5d28861b819e9ad53889e6d5b44c8f317e767697",
+      "path": "src/today/http_client.rs",
+      "base_sha256": "10c9b4fd134862ee18732e890e1912bde29828756c965d3de662acbd8f297a4e",
+      "head_sha256": "44a0a6ed12a5b09dd538887957ce38297b154555f2a418b75c0442aa19e2b512"
+    },
+    {
+      "id": "today-008",
+      "repository": "today",
+      "base_oid": "6a890719d77ae00ecf2e00ea6173498f98669495",
+      "head_oid": "5d28861b819e9ad53889e6d5b44c8f317e767697",
+      "path": "src/today/mod.rs",
+      "base_sha256": "360b992fb06afec8bf0d9bc921add101a29decc7bd56db82b9450d08d2841319",
+      "head_sha256": "c40cfc4a1421098c06db2a1f2a72a7c592f26c7e9aea1d2734cd557cd1e55bb0"
+    },
+    {
+      "id": "today-009",
+      "repository": "today",
+      "base_oid": "6a890719d77ae00ecf2e00ea6173498f98669495",
+      "head_oid": "5d28861b819e9ad53889e6d5b44c8f317e767697",
+      "path": "src/today/session_actor.rs",
+      "base_sha256": "e2d157796bc071dfa345b3ae59e3852b309c8b5b62ba837c9350f6b4bed1bfd6",
+      "head_sha256": "fb6ef40942646a4915ef45831d35667fb2a385c29b99ac81fa22ca06add190bf"
+    },
+    {
+      "id": "today-010",
+      "repository": "today",
+      "base_oid": "6a890719d77ae00ecf2e00ea6173498f98669495",
+      "head_oid": "5d28861b819e9ad53889e6d5b44c8f317e767697",
+      "path": "src/today/ws_client.rs",
+      "base_sha256": "bcea1b14b85b5d5d44d71c5bb615d0a653aa073031b6c3846df01cdfce1b9a52",
+      "head_sha256": "837b056c29b43420965dfc328e0d6caf6f02f9e7a630df043f5106deecc5ba46"
+    },
+    {
+      "id": "today-011",
+      "repository": "today",
+      "base_oid": "6a890719d77ae00ecf2e00ea6173498f98669495",
+      "head_oid": "5d28861b819e9ad53889e6d5b44c8f317e767697",
+      "path": "tests/account_pool_test.rs",
+      "base_sha256": "72d851b1220a44e5c4b1658ad1bbec64309756f8187fe4345f6b633cf2adf23b",
+      "head_sha256": "1a67862a73568fab94f81128febe037959ad73f1f9968509476d736168919cba"
+    },
+    {
+      "id": "today-012",
+      "repository": "today",
+      "base_oid": "6a890719d77ae00ecf2e00ea6173498f98669495",
+      "head_oid": "5d28861b819e9ad53889e6d5b44c8f317e767697",
+      "path": "tests/common/mock_today_server.rs",
+      "base_sha256": "fbdf48031dc7e1e0a6d49af03760d9a07d60a5c13e69276c8304bc2a4d1fd51d",
+      "head_sha256": "be8500aa85d858fb7e081f21b5fd4a1e906d85b1e16aa83d966a8516499b317c"
+    },
+    {
+      "id": "today-013",
+      "repository": "today",
+      "base_oid": "6a890719d77ae00ecf2e00ea6173498f98669495",
+      "head_oid": "5d28861b819e9ad53889e6d5b44c8f317e767697",
+      "path": "tests/regression_wp3_account_pool.rs",
+      "base_sha256": "791552c187209db98bc86e529e6b613189a7e5ead3cd24846584842d6f323035",
+      "head_sha256": "4c51b10c5efe3ede917d22e7f8e5d126866c2cf68b8b5b4ae27f3c60c22d6ccc"
+    },
+    {
+      "id": "today-014",
+      "repository": "today",
+      "base_oid": "6a890719d77ae00ecf2e00ea6173498f98669495",
+      "head_oid": "5d28861b819e9ad53889e6d5b44c8f317e767697",
+      "path": "tests/ui_admin_test.rs",
+      "base_sha256": "63d1e342946f3b7934046a7805315c784016dccae94ae6c1abb474c810b42414",
+      "head_sha256": "ed7eaf3750d700d0f147f944b4901136c2b3d74b0b13e5cf905cfab31514d3c8"
+    },
+    {
+      "id": "today-015",
+      "repository": "today",
+      "base_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "head_oid": "7be25b7671e05638860020fd6d079d00a6922095",
+      "path": "src/bridge/tool_mapper.rs",
+      "base_sha256": "b0a5446bfbb5d5ad20cf235561be1f1b10cc396a7f5116b851a48f7fce5eb3b9",
+      "head_sha256": "616d30fb6dfb168cc074f621fabc41010d76deb7cdb42349734af110ec178cec"
+    },
+    {
+      "id": "today-016",
+      "repository": "today",
+      "base_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "head_oid": "7be25b7671e05638860020fd6d079d00a6922095",
+      "path": "src/cli.rs",
+      "base_sha256": "69f71e26f4dfcab7b76670736f27e4cdeec07c1bfbe9e49ca68ba51cb0c7173f",
+      "head_sha256": "56055a8ff522ec51bffdaa043d19e3537f129af6f6014136ec65ab53c1fc379e"
+    },
+    {
+      "id": "today-017",
+      "repository": "today",
+      "base_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "head_oid": "7be25b7671e05638860020fd6d079d00a6922095",
+      "path": "src/config.rs",
+      "base_sha256": "1b46068db36a998cb9052d44718b8c77f3b5316478a0f83bdf1bc2f22114548c",
+      "head_sha256": "985ee0f605db8b4ee978a6e36efed1fb7992dabb030149d3df97fdd1e306373f"
+    },
+    {
+      "id": "today-018",
+      "repository": "today",
+      "base_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "head_oid": "7be25b7671e05638860020fd6d079d00a6922095",
+      "path": "src/server/http_server.rs",
+      "base_sha256": "76ef33d4afc69be0d80f03d4bc7a0798810c66c7d7b2c60b02724785d90605a8",
+      "head_sha256": "13d610f982d5f01bd0d56b97c2b10323d5813e68f788090b532b360545f93225"
+    },
+    {
+      "id": "today-019",
+      "repository": "today",
+      "base_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "head_oid": "7be25b7671e05638860020fd6d079d00a6922095",
+      "path": "src/server/protocol.rs",
+      "base_sha256": "60867b8d20ee7e30b2dd6f64fbc0af1eb4b2fb72b744d9d3c0393f7937dccbf2",
+      "head_sha256": "3f477b71d6892d255ea1734b5aaa3960e108182816d9c7e6d8a098fec501b1d6"
+    },
+    {
+      "id": "today-020",
+      "repository": "today",
+      "base_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "head_oid": "7be25b7671e05638860020fd6d079d00a6922095",
+      "path": "src/server/ui.rs",
+      "base_sha256": "d2f1db7923fe92b663de4e93f7d20012e8c6b03a430391bf9e80acbf8c179e91",
+      "head_sha256": "d5f0028e46b01d46421c251482697bfe706067ed70d63c8fbf116cda0a988c5e"
+    },
+    {
+      "id": "today-021",
+      "repository": "today",
+      "base_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "head_oid": "7be25b7671e05638860020fd6d079d00a6922095",
+      "path": "src/today/account_pool.rs",
+      "base_sha256": "26ca052ac364586747a46a71c383e003da542a8fda68efe022b8d935cbc9fae6",
+      "head_sha256": "026dd576de93c3d600a77a6c85cb05cff9121aa0ffe6b3fed57aa6c077bb0669"
+    },
+    {
+      "id": "today-022",
+      "repository": "today",
+      "base_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "head_oid": "7be25b7671e05638860020fd6d079d00a6922095",
+      "path": "src/today/auth.rs",
+      "base_sha256": "7ca542852c2524e16ff51cb4b95a7fb1ea07eb371d2063b4de3a3e0b81634e8f",
+      "head_sha256": "ea3713f866780bb6e5262cb42b05a2d33a7ce015c72c370dcb99c314ebc5f428"
+    },
+    {
+      "id": "today-023",
+      "repository": "today",
+      "base_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "head_oid": "7be25b7671e05638860020fd6d079d00a6922095",
+      "path": "src/today/device_pool.rs",
+      "base_sha256": "a56527d2d027ada916ac59ce1c8f2f35f05063dcdd6ef1d29b536b71868f62d7",
+      "head_sha256": "5135b9c60df7c1413d5998e2c674d574173d96cb6ff653d55b246a022496d87d"
+    },
+    {
+      "id": "today-024",
+      "repository": "today",
+      "base_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "head_oid": "7be25b7671e05638860020fd6d079d00a6922095",
+      "path": "src/today/session_actor.rs",
+      "base_sha256": "2b29acb606c3b15e192ddb47bb31e26ccea203321975dc9b05f3f3595ff2ea97",
+      "head_sha256": "e2d157796bc071dfa345b3ae59e3852b309c8b5b62ba837c9350f6b4bed1bfd6"
+    },
+    {
+      "id": "today-025",
+      "repository": "today",
+      "base_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "head_oid": "7be25b7671e05638860020fd6d079d00a6922095",
+      "path": "tests/regression_wp4_security_misc.rs",
+      "base_sha256": "d417cf4e6285d2503d1f05e82e3523fa1b23dbcf9968e306e10a47688efedf31",
+      "head_sha256": "41058d0dc1534386e973f20efe41a0b195302789cc65ceca55559f64756287de"
+    },
+    {
+      "id": "today-026",
+      "repository": "today",
+      "base_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "head_oid": "7be25b7671e05638860020fd6d079d00a6922095",
+      "path": "tests/ui_admin_test.rs",
+      "base_sha256": "3bcc5b2bfdb048dfb4178ce3843a4b33a6b462d8b8960681605e1403c29fadf2",
+      "head_sha256": "63d1e342946f3b7934046a7805315c784016dccae94ae6c1abb474c810b42414"
+    },
+    {
+      "id": "today-027",
+      "repository": "today",
+      "base_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "head_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "path": "src/diagnostics/probe_tools.rs",
+      "base_sha256": "03a5ed882d98ec3cbdc5b3199f0e23df4f12d4a5c6b536e2c966331a2d539954",
+      "head_sha256": "2082a221dbaa03d21523d0802ec27fca31831b629e313f0bc4de5a62bb3b06fb"
+    },
+    {
+      "id": "today-028",
+      "repository": "today",
+      "base_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "head_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "path": "src/security/secret_store.rs",
+      "base_sha256": "28a2c11e3ba7ba452f53737ce0c2e7b110e9c4447efe8ab018e2a232bbd6d45e",
+      "head_sha256": "2807735cf7ac9e87533b70d9c8817a636cc3b21f986748372af6fcd29632ed04"
+    },
+    {
+      "id": "today-029",
+      "repository": "today",
+      "base_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "head_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "path": "src/server/http_server.rs",
+      "base_sha256": "38a9b4130fef3b15530d1f5444ed23297c736cd1fb36f7ae44dc2aafba62e423",
+      "head_sha256": "76ef33d4afc69be0d80f03d4bc7a0798810c66c7d7b2c60b02724785d90605a8"
+    },
+    {
+      "id": "today-030",
+      "repository": "today",
+      "base_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "head_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "path": "src/server/ui.rs",
+      "base_sha256": "28bffbefcfe2d495cb52eec413823484840e0911ce539d243105c7c59d98ca4a",
+      "head_sha256": "d2f1db7923fe92b663de4e93f7d20012e8c6b03a430391bf9e80acbf8c179e91"
+    },
+    {
+      "id": "today-031",
+      "repository": "today",
+      "base_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "head_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "path": "src/today/account_pool.rs",
+      "base_sha256": "6450e7c9d32a9698e6f23ce68356c2f589ba1c6d23ebb1529aa13035998506ed",
+      "head_sha256": "26ca052ac364586747a46a71c383e003da542a8fda68efe022b8d935cbc9fae6"
+    },
+    {
+      "id": "today-032",
+      "repository": "today",
+      "base_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "head_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "path": "src/today/auth.rs",
+      "base_sha256": "da8ee702b1a8f5236f88825a90398a4854d13e8a28129df8465f5baaea1e1d44",
+      "head_sha256": "7ca542852c2524e16ff51cb4b95a7fb1ea07eb371d2063b4de3a3e0b81634e8f"
+    },
+    {
+      "id": "today-033",
+      "repository": "today",
+      "base_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "head_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "path": "src/today/http_client.rs",
+      "base_sha256": "80877b3756519a66328a425ee8eb02029db95ef28d2c03a05c934a440d214e78",
+      "head_sha256": "10c9b4fd134862ee18732e890e1912bde29828756c965d3de662acbd8f297a4e"
+    },
+    {
+      "id": "today-034",
+      "repository": "today",
+      "base_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "head_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "path": "src/today/session_actor.rs",
+      "base_sha256": "a80db1b5c5dc92e3cedbf98aba5a920ee6d77f5ac09c424cacfc34e6ce21f140",
+      "head_sha256": "2b29acb606c3b15e192ddb47bb31e26ccea203321975dc9b05f3f3595ff2ea97"
+    },
+    {
+      "id": "today-035",
+      "repository": "today",
+      "base_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "head_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "path": "tests/account_pool_test.rs",
+      "base_sha256": "b052f2a54404c2760fc58fdf067ed1d099d50c19f54da36dfd04177519e03de1",
+      "head_sha256": "72d851b1220a44e5c4b1658ad1bbec64309756f8187fe4345f6b633cf2adf23b"
+    },
+    {
+      "id": "today-036",
+      "repository": "today",
+      "base_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "head_oid": "b0d5c5270e62626789f36af4e4a1e3a52f6d21d6",
+      "path": "tests/regression_wp3_account_pool.rs",
+      "base_sha256": "4df00d4fbd5cf1ac14c0e3207c0901d76d121b977b6e4f3c3aa5a1f391fadb85",
+      "head_sha256": "791552c187209db98bc86e529e6b613189a7e5ead3cd24846584842d6f323035"
+    },
+    {
+      "id": "today-037",
+      "repository": "today",
+      "base_oid": "f4694850bfacf4a0ba72f91080b92706291d89d4",
+      "head_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "path": "src/bridge/types.rs",
+      "base_sha256": "0974251914cd5436928f16eafaa43c42cd5bdc5789bd8ce5ff64063c867ee0d6",
+      "head_sha256": "82ed6caa7faf021a1563354bfc59996482a95c5b95ee58743934aaa0a9840cdd"
+    },
+    {
+      "id": "today-038",
+      "repository": "today",
+      "base_oid": "f4694850bfacf4a0ba72f91080b92706291d89d4",
+      "head_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "path": "src/server/chat_adapter.rs",
+      "base_sha256": "f691bd3a00c87237683699377d0942627e43ddc68ab06326c6729cb015725458",
+      "head_sha256": "26877fa5d8c7cace49812949d721630de4a656b221f53528ccf6e5950e13b510"
+    },
+    {
+      "id": "today-039",
+      "repository": "today",
+      "base_oid": "f4694850bfacf4a0ba72f91080b92706291d89d4",
+      "head_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "path": "src/server/protocol.rs",
+      "base_sha256": "231f8b9b00d244a544458483dec4500cdfcc096e3fa3af7aaf81fadea5cf4502",
+      "head_sha256": "60867b8d20ee7e30b2dd6f64fbc0af1eb4b2fb72b744d9d3c0393f7937dccbf2"
+    },
+    {
+      "id": "today-040",
+      "repository": "today",
+      "base_oid": "f4694850bfacf4a0ba72f91080b92706291d89d4",
+      "head_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "path": "src/server/responses_adapter.rs",
+      "base_sha256": "55c3b18214ee8177fcf56092912089b5d954dcd8d2ed38d7414674c7aa606aa1",
+      "head_sha256": "1e6539491454ab3ad8449ef51d0098ed8bdda49d73d53b215920cec711876434"
+    },
+    {
+      "id": "today-041",
+      "repository": "today",
+      "base_oid": "f4694850bfacf4a0ba72f91080b92706291d89d4",
+      "head_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "path": "src/today/session_actor.rs",
+      "base_sha256": "332569955fc2f51a52e9c9ab87afe859bc71194fcca99b30ddd28be7e995ee9a",
+      "head_sha256": "a80db1b5c5dc92e3cedbf98aba5a920ee6d77f5ac09c424cacfc34e6ce21f140"
+    },
+    {
+      "id": "today-042",
+      "repository": "today",
+      "base_oid": "f4694850bfacf4a0ba72f91080b92706291d89d4",
+      "head_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "path": "tests/regression_wp2_routing_history.rs",
+      "base_sha256": "476c261afc55b4d0d68014c47707824055d74372fe0adc19e9468e212921adc7",
+      "head_sha256": "0f601bee1348460915da753107825adedf44a79710f0dea877b228488df51841"
+    },
+    {
+      "id": "today-043",
+      "repository": "today",
+      "base_oid": "f4694850bfacf4a0ba72f91080b92706291d89d4",
+      "head_oid": "75709d35fc1c95feb0c1685d31ef39b00689f5c5",
+      "path": "tests/responses_tool_loop_test.rs",
+      "base_sha256": "ab8e747fd6688afd74260ce6a85cbf2ed3afc186d3615e4011257502fdaf51d3",
+      "head_sha256": "73caeb8511820e6e046100cf8260873c0661d785ef9965c0a234e0ce0b48a235"
+    },
+    {
+      "id": "today-044",
+      "repository": "today",
+      "base_oid": "3e00645a83137522fa7b24d98fc21468737cbf89",
+      "head_oid": "f4694850bfacf4a0ba72f91080b92706291d89d4",
+      "path": "src/config.rs",
+      "base_sha256": "8b4f2c95af4a0531c790daa2da440aad9c74d2bf3670e73f4c5b8dcb9cf40340",
+      "head_sha256": "1b46068db36a998cb9052d44718b8c77f3b5316478a0f83bdf1bc2f22114548c"
+    },
+    {
+      "id": "today-045",
+      "repository": "today",
+      "base_oid": "3e00645a83137522fa7b24d98fc21468737cbf89",
+      "head_oid": "f4694850bfacf4a0ba72f91080b92706291d89d4",
+      "path": "src/server/protocol.rs",
+      "base_sha256": "5f1b9b3ca2837eef19276b4b943de6659b5eda95d62c628c44148c803be1232c",
+      "head_sha256": "231f8b9b00d244a544458483dec4500cdfcc096e3fa3af7aaf81fadea5cf4502"
+    },
+    {
+      "id": "today-046",
+      "repository": "today",
+      "base_oid": "3e00645a83137522fa7b24d98fc21468737cbf89",
+      "head_oid": "f4694850bfacf4a0ba72f91080b92706291d89d4",
+      "path": "src/today/device_pool.rs",
+      "base_sha256": "d1e091001743c7707d00c37ef9e59e74c3b375f15c1a65445dd4df48ac8f21c1",
+      "head_sha256": "a56527d2d027ada916ac59ce1c8f2f35f05063dcdd6ef1d29b536b71868f62d7"
+    },
+    {
+      "id": "today-047",
+      "repository": "today",
+      "base_oid": "3e00645a83137522fa7b24d98fc21468737cbf89",
+      "head_oid": "f4694850bfacf4a0ba72f91080b92706291d89d4",
+      "path": "src/today/session_actor.rs",
+      "base_sha256": "a4d1f19d749e27abec9b21942c005d504aee842f506c37534c663227fe0e11f7",
+      "head_sha256": "332569955fc2f51a52e9c9ab87afe859bc71194fcca99b30ddd28be7e995ee9a"
+    },
+    {
+      "id": "today-048",
+      "repository": "today",
+      "base_oid": "3e00645a83137522fa7b24d98fc21468737cbf89",
+      "head_oid": "f4694850bfacf4a0ba72f91080b92706291d89d4",
+      "path": "src/today/ws_client.rs",
+      "base_sha256": "88c869462e63b1b631e4f7630d36648b367ecc39a57fef94f65b91ee5caced23",
+      "head_sha256": "bcea1b14b85b5d5d44d71c5bb615d0a653aa073031b6c3846df01cdfce1b9a52"
+    },
+    {
+      "id": "today-049",
+      "repository": "today",
+      "base_oid": "3e00645a83137522fa7b24d98fc21468737cbf89",
+      "head_oid": "f4694850bfacf4a0ba72f91080b92706291d89d4",
+      "path": "tests/regression_wp1_lifecycle.rs",
+      "base_sha256": "f11fd89051688a77dbfd8d29233190426f9e3b5175e18f08f95f657d8537e46e",
+      "head_sha256": "6735f969a87b19eb06e172fded479310459d47b29fb4639814617c6d1ebf6c24"
+    },
+    {
+      "id": "today-050",
+      "repository": "today",
+      "base_oid": "3e00645a83137522fa7b24d98fc21468737cbf89",
+      "head_oid": "f4694850bfacf4a0ba72f91080b92706291d89d4",
+      "path": "tests/responses_tool_loop_test.rs",
+      "base_sha256": "ebbf1b77a66afa98f1a56e4d8d2e4b89b0357e44273eac85cd54f7b239421c69",
+      "head_sha256": "ab8e747fd6688afd74260ce6a85cbf2ed3afc186d3615e4011257502fdaf51d3"
+    },
+    {
+      "id": "today-051",
+      "repository": "today",
+      "base_oid": "eb6da11271f78d43592a599575e9b5221a50da4d",
+      "head_oid": "3e00645a83137522fa7b24d98fc21468737cbf89",
+      "path": "src/today/account_pool.rs",
+      "base_sha256": "9ade89b1680878bf1d77ac6db30c6e3c4859fdf408597756708ec25705f6850b",
+      "head_sha256": "6450e7c9d32a9698e6f23ce68356c2f589ba1c6d23ebb1529aa13035998506ed"
+    },
+    {
+      "id": "today-052",
+      "repository": "today",
+      "base_oid": "eb6da11271f78d43592a599575e9b5221a50da4d",
+      "head_oid": "3e00645a83137522fa7b24d98fc21468737cbf89",
+      "path": "src/today/session_actor.rs",
+      "base_sha256": "9bc2d33850e16bd1cc1712841d8910f4f61300d9419f8cc25587e7cb6f10d888",
+      "head_sha256": "a4d1f19d749e27abec9b21942c005d504aee842f506c37534c663227fe0e11f7"
+    },
+    {
+      "id": "today-053",
+      "repository": "today",
+      "base_oid": "eb6da11271f78d43592a599575e9b5221a50da4d",
+      "head_oid": "3e00645a83137522fa7b24d98fc21468737cbf89",
+      "path": "tests/common/mock_today_server.rs",
+      "base_sha256": "ff86f09ccbb555329e80d2d576779153aca615c61a23a52d7ad3e7ea738eb159",
+      "head_sha256": "fbdf48031dc7e1e0a6d49af03760d9a07d60a5c13e69276c8304bc2a4d1fd51d"
+    },
+    {
+      "id": "router-000",
+      "repository": "router",
+      "base_oid": "518c7e6f320bc572827e3e79b190abb83153ca04",
+      "head_oid": "c2f6430460af789d4899a273d83a053db7fd3ad6",
+      "path": "crates/router-core/src/routing/bandit.rs",
+      "base_sha256": "4206c3f1567be4908073f200a42e198ab9cba5e8cca9632b097ba15e54c9c41c",
+      "head_sha256": "0732d41dbfbd147c8ad9a8ebfa7e5295863a5f4c15156b5924340f4d9e726595"
+    },
+    {
+      "id": "router-001",
+      "repository": "router",
+      "base_oid": "518c7e6f320bc572827e3e79b190abb83153ca04",
+      "head_oid": "c2f6430460af789d4899a273d83a053db7fd3ad6",
+      "path": "crates/router-core/src/routing/bandit/shadow.rs",
+      "base_sha256": "d224ac5396e4e4bd5b3977ff4b42ee084f78fc66d2de146af33d1f828ac9b3f4",
+      "head_sha256": "803bfeb078aaa42185986ad156e71106478ac31616255c80b1c70cd57960526a"
+    },
+    {
+      "id": "router-002",
+      "repository": "router",
+      "base_oid": "a4c7a85a3efe1d4c20cae2b406adf22049d146c1",
+      "head_oid": "0217653cc5074fb91a32cc63475a31ee970ea4ab",
+      "path": "apps/router-desktop/src-tauri/src/commands/config.rs",
+      "base_sha256": "110fc24cc292503edec79cab702c533e9ac54e35cdd119013ef1063ce893934e",
+      "head_sha256": "dae25210062937b8c6b656de3e05adf69448b9aadd49397c435129a1a7946330"
+    },
+    {
+      "id": "router-003",
+      "repository": "router",
+      "base_oid": "a4c7a85a3efe1d4c20cae2b406adf22049d146c1",
+      "head_oid": "0217653cc5074fb91a32cc63475a31ee970ea4ab",
+      "path": "apps/router-desktop/src-tauri/src/commands/diagnostics.rs",
+      "base_sha256": "c28c1ae9b35e954ee77d10e762a3c07e25cf8cc4dd6dcb55d4496263ca74695d",
+      "head_sha256": "2c27a11b9d38b68e344d0edd21b72792159e224d34716f33822273288d95b0a3"
+    },
+    {
+      "id": "router-004",
+      "repository": "router",
+      "base_oid": "a4c7a85a3efe1d4c20cae2b406adf22049d146c1",
+      "head_oid": "0217653cc5074fb91a32cc63475a31ee970ea4ab",
+      "path": "apps/router-desktop/src-tauri/src/commands/gateway.rs",
+      "base_sha256": "3770c27abaa4c78c3ca0a172336f88527bb1f8c4d1df3c79394b533d1b0ef09d",
+      "head_sha256": "7894bbc268da60c5b48fa973d8d9946db0e217ab9c2d68afa900cce423097972"
+    },
+    {
+      "id": "router-005",
+      "repository": "router",
+      "base_oid": "a4c7a85a3efe1d4c20cae2b406adf22049d146c1",
+      "head_oid": "0217653cc5074fb91a32cc63475a31ee970ea4ab",
+      "path": "apps/router-desktop/src-tauri/src/lib.rs",
+      "base_sha256": "43c4997e6456d697d39c70e2a5deef0c640814f4c4ec4087f7ff231a16a0d791",
+      "head_sha256": "f34725a076ef4d0cd9e2f86298ae507044280950a91f1c8428daf484b53b78b6"
+    },
+    {
+      "id": "router-006",
+      "repository": "router",
+      "base_oid": "a4c7a85a3efe1d4c20cae2b406adf22049d146c1",
+      "head_oid": "0217653cc5074fb91a32cc63475a31ee970ea4ab",
+      "path": "apps/router-desktop/src-tauri/src/mock_server.rs",
+      "base_sha256": "43ebec29bb403d70052d2b208d266ef725bde82ecb95712b7608e4e625117d42",
+      "head_sha256": "08bb127aba47a68eaf991ef237c66a9702479fc03a8c26d3b8de5a4572000d2b"
+    },
+    {
+      "id": "router-007",
+      "repository": "router",
+      "base_oid": "a4c7a85a3efe1d4c20cae2b406adf22049d146c1",
+      "head_oid": "0217653cc5074fb91a32cc63475a31ee970ea4ab",
+      "path": "apps/router-desktop/src-tauri/src/storage.rs",
+      "base_sha256": "aac3e1ae81bec52fe55f484a410ba76b03fb14cf81f35fbb7905b1e466bbb1b0",
+      "head_sha256": "0d4014beea89a579db09d2571ca36a9da5c9d32ad0f7c5351734ef983997ecda"
+    },
+    {
+      "id": "router-008",
+      "repository": "router",
+      "base_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "head_oid": "a4c7a85a3efe1d4c20cae2b406adf22049d146c1",
+      "path": "apps/router-cli/src/cli.rs",
+      "base_sha256": "a7fe820087bf567356880d161f066c94d66753375760681c91c7b71aafc69af1",
+      "head_sha256": "81f09069102ded97a16945cdb965e4c8fe98d7d806fbf039ed878a0e3d28cf0e"
+    },
+    {
+      "id": "router-009",
+      "repository": "router",
+      "base_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "head_oid": "a4c7a85a3efe1d4c20cae2b406adf22049d146c1",
+      "path": "apps/router-cli/src/main.rs",
+      "base_sha256": "952059afdda9ce4cd6733327f7071b0ec97aab1c34bf4041c8874f6ea2f22b4e",
+      "head_sha256": "6db48f82835b64e25a897a1d616d0f7306a4c69a41c7d915df72efe983bdb151"
+    },
+    {
+      "id": "router-010",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/api/chat.rs",
+      "base_sha256": "bad629a8ca9494dd3f286315d40833364124087d01b7608d8e1b68ac73cfbd6b",
+      "head_sha256": "6a902fa4f3e28cbc9cb945d85108229422ac3cac2d93361977dbee185fce9765"
+    },
+    {
+      "id": "router-011",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/api/chat_response.rs",
+      "base_sha256": "9d9cc1556219cf1f5cc886774ca8e47fbb1affa9547871e3081d1dee4e83391c",
+      "head_sha256": "62b1c84f7e26b0c846fb02f37ffc8774b0eaa398eb49351f63601cd3cb9cdf7e"
+    },
+    {
+      "id": "router-012",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/api/chat_stream.rs",
+      "base_sha256": "583c245710c8501ca092c3e15e5cb0468f00cc6fa16bdbee0d4b6d92d39602e5",
+      "head_sha256": "477c3a882f3a672dbbc4af98dbdf7ed05cfd3ea70db18ce4b7143b11412561c3"
+    },
+    {
+      "id": "router-013",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/api/common.rs",
+      "base_sha256": "d0d4a86ac6eb52f718ed6b5a7197fe05f5430646698cbe1ef37aa5191947fb2f",
+      "head_sha256": "5e747865031861fbe519058ba868e8b8e00930520a3d48e55779f0e964de1364"
+    },
+    {
+      "id": "router-014",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/api/messages.rs",
+      "base_sha256": "1bad94ea54d3a68d4f8ae134f7304f681e08ff399c1b4734472e1597ec1f3b19",
+      "head_sha256": "a395ded86197a04275e79bd7bb9614cb011bd7fd80678b4299585fd326582b2f"
+    },
+    {
+      "id": "router-015",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/api/messages_bridge/response.rs",
+      "base_sha256": "5e3949c42bf25acb8095472d209ab9976899b5cfbf88a03b777e795e47a6816a",
+      "head_sha256": "2fee3c5fc37cc8dc4fc6631412ac5f8bc6b357450444e079ab23222325328cac"
+    },
+    {
+      "id": "router-016",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/api/messages_bridge/stream.rs",
+      "base_sha256": "17ad8f55959183f60cea105b7778a36d46cd99a4760c822f6b5bb0ffe3580f92",
+      "head_sha256": "4a3438b597e59214c020d1e99a11207bf9d9bc0889f407b43586c0e0a45a9cda"
+    },
+    {
+      "id": "router-017",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/api/mod.rs",
+      "base_sha256": "ea911644a4f251f7e68534524a13151f9df95818a31df53c84fc167e5f30cab9",
+      "head_sha256": "10488df3372a30d8ea7239d8e16e3e6e46b36e4e2ab7bde79ffa93ae709f052a"
+    },
+    {
+      "id": "router-018",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/api/responses.rs",
+      "base_sha256": "e2744ca5633cbff63a32e398c4c178a8fd8ec004ae09429ae150e2a7a607b71e",
+      "head_sha256": "12f880b21362331ce8204aa91b92f940f59fab92cbe9ad5729f20f566f463578"
+    },
+    {
+      "id": "router-019",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/api/stream_end.rs",
+      "base_sha256": "c7d0fadad774f34f5b8b019dd039104d00fa6efc776cf85ef9e9a7c69738dab1",
+      "head_sha256": "cab635bbc16b7876bea4eceb64fea0d9377091907767a2ac2186c31f23c56234"
+    },
+    {
+      "id": "router-020",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/config.rs",
+      "base_sha256": "24d9bfa799d0ab078156c7913aff7f98ffbc1329c1e392ca9949a4b0d26d33c0",
+      "head_sha256": "7d3ebfa228a51bb17d5511ff9be9306c835580fed5ab51dab71c604f85b9c218"
+    },
+    {
+      "id": "router-021",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/controller.rs",
+      "base_sha256": "4a79ceab93980655255a38aa8706b049436fd75ba63a22cc3a33978e79147583",
+      "head_sha256": "a628d623cfe45a98dce1dcd34ee02c7152e0789af65c9dc408f35f32b470fc1e"
+    },
+    {
+      "id": "router-022",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/routing/bandit.rs",
+      "base_sha256": "e637b345cf6830d32ca46cda524447f4744e21c56aa70f47b66005724f974c1a",
+      "head_sha256": "4206c3f1567be4908073f200a42e198ab9cba5e8cca9632b097ba15e54c9c41c"
+    },
+    {
+      "id": "router-023",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/routing/mod.rs",
+      "base_sha256": "b4d32e4154decece92fec766671850ba0d7972546f12e1dc5b19e222635254ce",
+      "head_sha256": "cce6e409d16094ad57c43bbec79cba0dc76fd6262b6c81d06d332b9f2315a641"
+    },
+    {
+      "id": "router-024",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/routing/selector.rs",
+      "base_sha256": "302279b72a78c30fd032d5048a59c07c108315733b9db5bb707bc24e6a6c7d1a",
+      "head_sha256": "b66dd53f0193e72739b7f9c9c3e2e1b563638a7958985b2083ad7ceddf4d357b"
+    },
+    {
+      "id": "router-025",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/routing/semantic.rs",
+      "base_sha256": "97b2a423b7485e74ff29394eb551289eaa8ab4e405017182dca97796589b6625",
+      "head_sha256": "50a757bc68c50b6c0c2040ee5581ed5e1795eb4277c07f7ec45f0f2e36e4e0c7"
+    },
+    {
+      "id": "router-026",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/src/telemetry.rs",
+      "base_sha256": "70ffff6a1772831e18d5e5149fb9d8b14e693bd2b890e46e8f7a316638a4451c",
+      "head_sha256": "4e3708e8f9d11972b7d338fe38cb488725bddc71cbb0f78f09bc64feeca4668f"
+    },
+    {
+      "id": "router-027",
+      "repository": "router",
+      "base_oid": "b6b4806000cd7e5dd42ee066ca699e6f4d209c64",
+      "head_oid": "910558f0dead05dabba4d34efd133aaed0b34ca7",
+      "path": "crates/router-core/tests/gateway_integration.rs",
+      "base_sha256": "9d2508c359620169348e8e17546b3748ad8beef7e7d1159c8790a5e59d8397d8",
+      "head_sha256": "00f946fde18ffcd82bbd71a224cc46e8d817ff00412898a861723fec0fd37894"
+    },
+    {
+      "id": "router-028",
+      "repository": "router",
+      "base_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "head_oid": "29366f79c3627afb4ec93d9958cb3d6ceda2a3be",
+      "path": "apps/router-desktop/src-tauri/src/commands/ai/tests/hybrid.rs",
+      "base_sha256": "d458aa071ac948d75d58542398355fece2f9b86713e20bfbde1ccfc52bd92389",
+      "head_sha256": "7c3a316cb1f471c9077d6bc9c0a70e4d1a95b069d77114aec42a7da0c713f14e"
+    },
+    {
+      "id": "router-029",
+      "repository": "router",
+      "base_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "head_oid": "29366f79c3627afb4ec93d9958cb3d6ceda2a3be",
+      "path": "apps/router-desktop/src-tauri/src/commands/gateway.rs",
+      "base_sha256": "49b02b52850369ad34c5363a8cf88674a88d92758d63c838a234cccb143a2a9a",
+      "head_sha256": "3770c27abaa4c78c3ca0a172336f88527bb1f8c4d1df3c79394b533d1b0ef09d"
+    },
+    {
+      "id": "router-030",
+      "repository": "router",
+      "base_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "head_oid": "29366f79c3627afb4ec93d9958cb3d6ceda2a3be",
+      "path": "apps/router-desktop/src-tauri/src/lib.rs",
+      "base_sha256": "dea4e6f85e4bd0f7ab28830dc37a568c64658ba6b8e0edae6389e4b704ca7a6b",
+      "head_sha256": "43c4997e6456d697d39c70e2a5deef0c640814f4c4ec4087f7ff231a16a0d791"
+    },
+    {
+      "id": "router-031",
+      "repository": "router",
+      "base_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "head_oid": "29366f79c3627afb4ec93d9958cb3d6ceda2a3be",
+      "path": "crates/router-core/src/api/common.rs",
+      "base_sha256": "300ad216f014e751dfbd4f402a6927934cffbf733d690cf9fb1173e16ea57ae9",
+      "head_sha256": "d0d4a86ac6eb52f718ed6b5a7197fe05f5430646698cbe1ef37aa5191947fb2f"
+    },
+    {
+      "id": "router-032",
+      "repository": "router",
+      "base_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "head_oid": "29366f79c3627afb4ec93d9958cb3d6ceda2a3be",
+      "path": "crates/router-core/src/config.rs",
+      "base_sha256": "8f624fe158d10b38fddeeedfb3872a72dbc6f4a8bf4fedbeb5510467a3afba33",
+      "head_sha256": "24d9bfa799d0ab078156c7913aff7f98ffbc1329c1e392ca9949a4b0d26d33c0"
+    },
+    {
+      "id": "router-033",
+      "repository": "router",
+      "base_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "head_oid": "29366f79c3627afb4ec93d9958cb3d6ceda2a3be",
+      "path": "crates/router-core/src/config/route_groups.rs",
+      "base_sha256": "a6b31e71d7d7d128b289e2374629a69b6aa6d2ead670fa973cccb610922eee59",
+      "head_sha256": "529578f110fed5e1a37e1ec6c0ee4235d73c186c8f967a8b7f62fded7fe0e341"
+    },
+    {
+      "id": "router-034",
+      "repository": "router",
+      "base_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "head_oid": "29366f79c3627afb4ec93d9958cb3d6ceda2a3be",
+      "path": "crates/router-core/src/routing/classifier/hybrid.rs",
+      "base_sha256": "486fd6940f8010ded352ecbfd533650b1297a470daeb29ed29ccc4efca372ec9",
+      "head_sha256": "a8376a1e5bcd0e5b4fbe2deea67f57b1233a9d3e041acc109bc93480b64237f4"
+    },
+    {
+      "id": "router-035",
+      "repository": "router",
+      "base_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "head_oid": "29366f79c3627afb4ec93d9958cb3d6ceda2a3be",
+      "path": "crates/router-core/src/routing/hybrid.rs",
+      "base_sha256": "996608ab35e23bf76ba4c39e62a33abd698658723d7ca4821deeaaafd3f61a0f",
+      "head_sha256": "789659af63b10fe979e27d1ef8029b5a803e3e734c3a259ce12edc15b06951eb"
+    },
+    {
+      "id": "router-036",
+      "repository": "router",
+      "base_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "head_oid": "29366f79c3627afb4ec93d9958cb3d6ceda2a3be",
+      "path": "crates/router-core/src/routing/mod.rs",
+      "base_sha256": "7d44cf17acf615d07de84b151bf6c9e89ae9add7df2f4cdd0b1062239c05160d",
+      "head_sha256": "b4d32e4154decece92fec766671850ba0d7972546f12e1dc5b19e222635254ce"
+    },
+    {
+      "id": "router-037",
+      "repository": "router",
+      "base_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "head_oid": "29366f79c3627afb4ec93d9958cb3d6ceda2a3be",
+      "path": "crates/router-core/src/routing/selector.rs",
+      "base_sha256": "a750181d67ecd5c729090e9a7248d2f92159ee4fb78bf98f15a039f19813cfd0",
+      "head_sha256": "302279b72a78c30fd032d5048a59c07c108315733b9db5bb707bc24e6a6c7d1a"
+    },
+    {
+      "id": "router-038",
+      "repository": "router",
+      "base_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "head_oid": "29366f79c3627afb4ec93d9958cb3d6ceda2a3be",
+      "path": "crates/router-core/src/routing/selector/groups/hybrid.rs",
+      "base_sha256": "3c98011043a75490729c94080e9f4783a7de3ffe6b2fc62eeffbc8115bef7ec5",
+      "head_sha256": "1bb6737e77eb796f0a55362d5d0a36380cdb0dd5d1521cd535bf2faba8f3fe8c"
+    },
+    {
+      "id": "router-039",
+      "repository": "router",
+      "base_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "head_oid": "29366f79c3627afb4ec93d9958cb3d6ceda2a3be",
+      "path": "crates/router-core/src/telemetry.rs",
+      "base_sha256": "c081cf98ef4f11db464e3a82829a1e381aac3df4cd3aa8ec7d9ea0d02176e04b",
+      "head_sha256": "70ffff6a1772831e18d5e5149fb9d8b14e693bd2b890e46e8f7a316638a4451c"
+    },
+    {
+      "id": "router-040",
+      "repository": "router",
+      "base_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "head_oid": "29366f79c3627afb4ec93d9958cb3d6ceda2a3be",
+      "path": "crates/router-core/tests/runtime_classifier.rs",
+      "base_sha256": "59d8ab66136b3bfa4c210000561ce524d54ac86c5f02523e377c08f6ad7cb84b",
+      "head_sha256": "12ed9604fb5d88fc6c2c5df1217c6d1a2b6e5794278512e953b669534f83969a"
+    },
+    {
+      "id": "router-041",
+      "repository": "router",
+      "base_oid": "ca39dc4040527dc1f6284456ad483e88915fa597",
+      "head_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "path": "apps/router-desktop/src-tauri/src/client_claude.rs",
+      "base_sha256": "46f4c6c79231ba82c7240c3994ab5818abe0e472d8013d430aa2908e64bc4bc6",
+      "head_sha256": "e814db5bdb46605b7f5e5c32b6472281c8e9b326417edeebda3fb7a7309cdfb8"
+    },
+    {
+      "id": "router-042",
+      "repository": "router",
+      "base_oid": "ca39dc4040527dc1f6284456ad483e88915fa597",
+      "head_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "path": "apps/router-desktop/src-tauri/src/client_import.rs",
+      "base_sha256": "01da4cc98472c0e5f5dbe595b1a6adc109de0af8dcc2b88f679b38e52bf03c2e",
+      "head_sha256": "99c6f95161dbd103d5135233d615577fc3bc95d179a5087b3d0c9069f80823f6"
+    },
+    {
+      "id": "router-043",
+      "repository": "router",
+      "base_oid": "ca39dc4040527dc1f6284456ad483e88915fa597",
+      "head_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "path": "apps/router-desktop/src-tauri/src/client_opencode.rs",
+      "base_sha256": "9e5dcb0301b6e47dc999ac9fcd671078d8d31f0c51eb2cba53a28a86957606b6",
+      "head_sha256": "603f165127db0d18266871dbb18680474a60530f540d31f3b76e80e271b36aaf"
+    },
+    {
+      "id": "router-044",
+      "repository": "router",
+      "base_oid": "ca39dc4040527dc1f6284456ad483e88915fa597",
+      "head_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "path": "crates/router-core/src/api/chat.rs",
+      "base_sha256": "a96707755ed44565227e50a6d1e2df969bf36c0812815bb2c25929a1b0963965",
+      "head_sha256": "bad629a8ca9494dd3f286315d40833364124087d01b7608d8e1b68ac73cfbd6b"
+    },
+    {
+      "id": "router-045",
+      "repository": "router",
+      "base_oid": "ca39dc4040527dc1f6284456ad483e88915fa597",
+      "head_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "path": "crates/router-core/src/api/messages_bridge/request.rs",
+      "base_sha256": "a7280f6f64ba947257fe5b2aba8fdfb42e811652c04f54c50a21ddde31e6be5a",
+      "head_sha256": "c212da048e8c60561809c115f9573f71547a732fd1aa0288d029cb9682ac6ddf"
+    },
+    {
+      "id": "router-046",
+      "repository": "router",
+      "base_oid": "ca39dc4040527dc1f6284456ad483e88915fa597",
+      "head_oid": "2a4ca044c6fdb19662947c489015f952faa53bab",
+      "path": "crates/router-core/src/api/mod.rs",
+      "base_sha256": "f457d12cec5e19756f9108e14d47145f08c4cb7b89b5b36c84b4787d9da5801a",
+      "head_sha256": "ea911644a4f251f7e68534524a13151f9df95818a31df53c84fc167e5f30cab9"
+    },
+    {
+      "id": "router-047",
+      "repository": "router",
+      "base_oid": "fa046f51e0963096eb5e47f5c5f3bf7c680f8b2a",
+      "head_oid": "b6ab5412f9cfc426eb07523fabe30fc3d5fd804d",
+      "path": "apps/router-desktop/src-tauri/src/client_claude_desktop.rs",
+      "base_sha256": "87820f05ff4e611b4b18f1a9e5cdd49f0d3fd6e1fe07c26ee8e355de1db6ce7b",
+      "head_sha256": "6049adefbdad014f02b4cdebd2ce73f645d92d82b9c3bc76d1d9a45c3d00c8fb"
+    },
+    {
+      "id": "router-048",
+      "repository": "router",
+      "base_oid": "fa046f51e0963096eb5e47f5c5f3bf7c680f8b2a",
+      "head_oid": "b6ab5412f9cfc426eb07523fabe30fc3d5fd804d",
+      "path": "apps/router-desktop/src-tauri/src/commands/clients.rs",
+      "base_sha256": "a761b5e45fdaf61f8eabba48d5203c3776ec1938caeafac59aa3c43468f9a9f7",
+      "head_sha256": "36f460df853a1ebc6020c94dbf567807b8cb59edfad680f2481f74b2d5672802"
+    },
+    {
+      "id": "router-049",
+      "repository": "router",
+      "base_oid": "0e899851161dc9f3da8db507855282a7ecb1b4d3",
+      "head_oid": "fa046f51e0963096eb5e47f5c5f3bf7c680f8b2a",
+      "path": "apps/router-desktop/src-tauri/src/commands/ai/hybrid.rs",
+      "base_sha256": "3332ad5f46c5dccbe13bf5afa91ae139c7552be01097a64c22ca1f7bd05cea0a",
+      "head_sha256": "aa30147c658211e27766487ef94ba6be8032fcabde1f74c253e761e68be93284"
+    },
+    {
+      "id": "router-050",
+      "repository": "router",
+      "base_oid": "56e51005408fa8557a9f6767a3dfe457cbb2fcf8",
+      "head_oid": "0e899851161dc9f3da8db507855282a7ecb1b4d3",
+      "path": "apps/router-desktop/src-tauri/src/commands/ai/hybrid.rs",
+      "base_sha256": "c60013ccc7dbc8cf859f332ac1db3aee53db1d8f9976a77e94b48a82da38d12b",
+      "head_sha256": "3332ad5f46c5dccbe13bf5afa91ae139c7552be01097a64c22ca1f7bd05cea0a"
+    },
+    {
+      "id": "router-051",
+      "repository": "router",
+      "base_oid": "033ef46a6d997756c5e4917bf54787cb18cabdd3",
+      "head_oid": "ade62f6d103ee6ec4cc1cfe728b7b9b1e2d66d1b",
+      "path": "apps/router-desktop/src-tauri/src/mock_server.rs",
+      "base_sha256": "6a241d9fd00eea720c0392eed116ca44e6a037e0729749171e1f3640d7a81871",
+      "head_sha256": "43ebec29bb403d70052d2b208d266ef725bde82ecb95712b7608e4e625117d42"
+    },
+    {
+      "id": "router-052",
+      "repository": "router",
+      "base_oid": "033ef46a6d997756c5e4917bf54787cb18cabdd3",
+      "head_oid": "ade62f6d103ee6ec4cc1cfe728b7b9b1e2d66d1b",
+      "path": "apps/router-desktop/src-tauri/src/storage.rs",
+      "base_sha256": "614ce1174fcec34ba47cb0c25caead35386e491566f366e2e97836d55d58b27a",
+      "head_sha256": "aac3e1ae81bec52fe55f484a410ba76b03fb14cf81f35fbb7905b1e466bbb1b0"
+    },
+    {
+      "id": "router-053",
+      "repository": "router",
+      "base_oid": "033ef46a6d997756c5e4917bf54787cb18cabdd3",
+      "head_oid": "ade62f6d103ee6ec4cc1cfe728b7b9b1e2d66d1b",
+      "path": "crates/router-core/src/api/chat.rs",
+      "base_sha256": "938afba0fe4b5af876e20a59947b87430b13ff53bd9f9d3b753dc68b60bf9def",
+      "head_sha256": "a96707755ed44565227e50a6d1e2df969bf36c0812815bb2c25929a1b0963965"
+    },
+    {
+      "id": "router-054",
+      "repository": "router",
+      "base_oid": "033ef46a6d997756c5e4917bf54787cb18cabdd3",
+      "head_oid": "ade62f6d103ee6ec4cc1cfe728b7b9b1e2d66d1b",
+      "path": "crates/router-core/src/api/common.rs",
+      "base_sha256": "fb8918e18d86412670d767c24b8e8897399c5dfd5b337576adb0a298d2c1480c",
+      "head_sha256": "300ad216f014e751dfbd4f402a6927934cffbf733d690cf9fb1173e16ea57ae9"
+    },
+    {
+      "id": "router-055",
+      "repository": "router",
+      "base_oid": "033ef46a6d997756c5e4917bf54787cb18cabdd3",
+      "head_oid": "ade62f6d103ee6ec4cc1cfe728b7b9b1e2d66d1b",
+      "path": "crates/router-core/src/api/messages.rs",
+      "base_sha256": "221bfb4499216f22082825c483389648d59fe237488baeac57959230bf7eab8c",
+      "head_sha256": "1bad94ea54d3a68d4f8ae134f7304f681e08ff399c1b4734472e1597ec1f3b19"
+    },
+    {
+      "id": "router-056",
+      "repository": "router",
+      "base_oid": "033ef46a6d997756c5e4917bf54787cb18cabdd3",
+      "head_oid": "ade62f6d103ee6ec4cc1cfe728b7b9b1e2d66d1b",
+      "path": "crates/router-core/src/api/responses.rs",
+      "base_sha256": "7d7c4f1ee2f1df2d0663af6f2d048b64ad425ad9c9e23f96a01da0934a2f290d",
+      "head_sha256": "e2744ca5633cbff63a32e398c4c178a8fd8ec004ae09429ae150e2a7a607b71e"
+    },
+    {
+      "id": "router-057",
+      "repository": "router",
+      "base_oid": "033ef46a6d997756c5e4917bf54787cb18cabdd3",
+      "head_oid": "ade62f6d103ee6ec4cc1cfe728b7b9b1e2d66d1b",
+      "path": "crates/router-core/src/config.rs",
+      "base_sha256": "b439f6e7a3572018864425e10390174a4f585d45a12b65fb2fd6b38122330f0d",
+      "head_sha256": "8f624fe158d10b38fddeeedfb3872a72dbc6f4a8bf4fedbeb5510467a3afba33"
+    },
+    {
+      "id": "router-058",
+      "repository": "router",
+      "base_oid": "033ef46a6d997756c5e4917bf54787cb18cabdd3",
+      "head_oid": "ade62f6d103ee6ec4cc1cfe728b7b9b1e2d66d1b",
+      "path": "crates/router-core/src/routing/mod.rs",
+      "base_sha256": "9684060ef055f11b2e6ecd7a70b405a0fae2566fd2fb5dc1b11b1e1e582216e5",
+      "head_sha256": "7d44cf17acf615d07de84b151bf6c9e89ae9add7df2f4cdd0b1062239c05160d"
+    },
+    {
+      "id": "router-059",
+      "repository": "router",
+      "base_oid": "033ef46a6d997756c5e4917bf54787cb18cabdd3",
+      "head_oid": "ade62f6d103ee6ec4cc1cfe728b7b9b1e2d66d1b",
+      "path": "crates/router-core/src/routing/selector.rs",
+      "base_sha256": "9c90a0c79b5d2e242f7b3a640bbd6cc94c921a00e695677a5804bdcc2078ddd3",
+      "head_sha256": "a750181d67ecd5c729090e9a7248d2f92159ee4fb78bf98f15a039f19813cfd0"
+    },
+    {
+      "id": "router-060",
+      "repository": "router",
+      "base_oid": "033ef46a6d997756c5e4917bf54787cb18cabdd3",
+      "head_oid": "ade62f6d103ee6ec4cc1cfe728b7b9b1e2d66d1b",
+      "path": "crates/router-core/tests/gateway_integration.rs",
+      "base_sha256": "de473216f02eba49c006f2345ae97c3185be2caba80b2118455d1905f860e002",
+      "head_sha256": "9d2508c359620169348e8e17546b3748ad8beef7e7d1159c8790a5e59d8397d8"
+    },
+    {
+      "id": "router-061",
+      "repository": "router",
+      "base_oid": "743d7625d4894437f3a4e9cd4ccfe7de7d94fae6",
+      "head_oid": "033ef46a6d997756c5e4917bf54787cb18cabdd3",
+      "path": "apps/router-desktop/src-tauri/src/commands/diagnostics.rs",
+      "base_sha256": "3b0d6eee30ca96f04f8867d013a54be21763420a4da43a959cacead341a50495",
+      "head_sha256": "c28c1ae9b35e954ee77d10e762a3c07e25cf8cc4dd6dcb55d4496263ca74695d"
+    },
+    {
+      "id": "router-062",
+      "repository": "router",
+      "base_oid": "22a3813275c2c2c43cbe7384702dd1b3b7a1aa36",
+      "head_oid": "e585a5b98401846cac46cb25b7d65be5860b6f9c",
+      "path": "apps/router-desktop/src-tauri/src/commands/clients.rs",
+      "base_sha256": "6c65e1a32d5e1a786e05ab72310be518bfdd382f728994c8adb14cc73177277d",
+      "head_sha256": "a761b5e45fdaf61f8eabba48d5203c3776ec1938caeafac59aa3c43468f9a9f7"
+    },
+    {
+      "id": "router-063",
+      "repository": "router",
+      "base_oid": "22a3813275c2c2c43cbe7384702dd1b3b7a1aa36",
+      "head_oid": "e585a5b98401846cac46cb25b7d65be5860b6f9c",
+      "path": "apps/router-desktop/src-tauri/src/commands/diagnostics.rs",
+      "base_sha256": "90cd15b4df8f3ccd2cf3fd0523f2ab3fa2724e1bc9eef9ca3f03555d11981d0f",
+      "head_sha256": "3b0d6eee30ca96f04f8867d013a54be21763420a4da43a959cacead341a50495"
+    },
+    {
+      "id": "router-064",
+      "repository": "router",
+      "base_oid": "22a3813275c2c2c43cbe7384702dd1b3b7a1aa36",
+      "head_oid": "e585a5b98401846cac46cb25b7d65be5860b6f9c",
+      "path": "apps/router-desktop/src-tauri/src/keyring_store.rs",
+      "base_sha256": "7948d8295e534c9d3cfdfa5238d21993aa19dccec03354021adf824edbc9a445",
+      "head_sha256": "d3b82b6bb5cea2037fc716280796bec660874a5b70721c12fd5827ffdca6386e"
+    },
+    {
+      "id": "router-065",
+      "repository": "router",
+      "base_oid": "ca72cc7f6db5ccd1c5e98790ec3371a4056c63ca",
+      "head_oid": "7692768b90b043d60043e3143d89a7c486c49713",
+      "path": "crates/router-core/src/routing/difficulty.rs",
+      "base_sha256": "dfbc2f5bb21ad55df413fd2b01fbe75c0b5c26614931478f73207a981a83d700",
+      "head_sha256": "1a8d7dc509348e2aa9f2a59903d52f06333e73a63379ff3a0c27dff78254acb8"
+    },
+    {
+      "id": "router-066",
+      "repository": "router",
+      "base_oid": "ca72cc7f6db5ccd1c5e98790ec3371a4056c63ca",
+      "head_oid": "7692768b90b043d60043e3143d89a7c486c49713",
+      "path": "crates/router-core/src/routing/hybrid/frame.rs",
+      "base_sha256": "81b1a6534da04c1e6fd92563e5b81a554f3ed19a9cae3c2d64fd078eb5cf8514",
+      "head_sha256": "97e10eacb4f5882a0bb825c828034f0574f8815b443451df5d4269d9ebef3d52"
+    },
+    {
+      "id": "router-067",
+      "repository": "router",
+      "base_oid": "ca72cc7f6db5ccd1c5e98790ec3371a4056c63ca",
+      "head_oid": "7692768b90b043d60043e3143d89a7c486c49713",
+      "path": "crates/router-core/src/routing/hybrid/tests.rs",
+      "base_sha256": "689160d1474d534e38ad4c609c44d6b43e281ab06d4ba8b74ad3a458ee992a2f",
+      "head_sha256": "4586929d0b4cc142dced3de338a680f296c15fe98f72c783734bc2a1a01421ca"
+    },
+    {
+      "id": "router-068",
+      "repository": "router",
+      "base_oid": "ca72cc7f6db5ccd1c5e98790ec3371a4056c63ca",
+      "head_oid": "7692768b90b043d60043e3143d89a7c486c49713",
+      "path": "crates/router-core/src/routing/lexicon.rs",
+      "base_sha256": "eaf47f8612eb5721e41965a0ac3a174390f37d444f582b03a641133223ae9ba9",
+      "head_sha256": "6b71e7a5c7fb63c9ccf6bbbfe6e5f2c6a6b182c11e2d9180ad0222a6b869a141"
+    },
+    {
+      "id": "router-069",
+      "repository": "router",
+      "base_oid": "194353d323caf3b94bd0851b0fe507dcc13f115c",
+      "head_oid": "ca72cc7f6db5ccd1c5e98790ec3371a4056c63ca",
+      "path": "apps/router-desktop/src-tauri/src/client_claude_desktop.rs",
+      "base_sha256": "86ba787741e304c99a011d2d4728ae8e832af450c125aedadf693707572697c1",
+      "head_sha256": "87820f05ff4e611b4b18f1a9e5cdd49f0d3fd6e1fe07c26ee8e355de1db6ce7b"
+    },
+    {
+      "id": "router-070",
+      "repository": "router",
+      "base_oid": "194353d323caf3b94bd0851b0fe507dcc13f115c",
+      "head_oid": "ca72cc7f6db5ccd1c5e98790ec3371a4056c63ca",
+      "path": "apps/router-desktop/src-tauri/src/commands/clients.rs",
+      "base_sha256": "c1fdd245cfec7d53146a5e3cda81fcfa8e0cb356ef6c51f88943d6ac947a1982",
+      "head_sha256": "6c65e1a32d5e1a786e05ab72310be518bfdd382f728994c8adb14cc73177277d"
+    },
+    {
+      "id": "router-071",
+      "repository": "router",
+      "base_oid": "194353d323caf3b94bd0851b0fe507dcc13f115c",
+      "head_oid": "ca72cc7f6db5ccd1c5e98790ec3371a4056c63ca",
+      "path": "crates/router-core/src/api/common.rs",
+      "base_sha256": "0fa5953cf19de08a650442e0dcb6fcefbe02adab2f541f774e5056f51729a76d",
+      "head_sha256": "fb8918e18d86412670d767c24b8e8897399c5dfd5b337576adb0a298d2c1480c"
+    },
+    {
+      "id": "router-072",
+      "repository": "router",
+      "base_oid": "194353d323caf3b94bd0851b0fe507dcc13f115c",
+      "head_oid": "ca72cc7f6db5ccd1c5e98790ec3371a4056c63ca",
+      "path": "crates/router-core/src/api/messages.rs",
+      "base_sha256": "1c6d089c433195251e4e5b263b0f361157a4f384c0ffe9a96a8c9a8f42c8850c",
+      "head_sha256": "221bfb4499216f22082825c483389648d59fe237488baeac57959230bf7eab8c"
+    },
+    {
+      "id": "router-073",
+      "repository": "router",
+      "base_oid": "194353d323caf3b94bd0851b0fe507dcc13f115c",
+      "head_oid": "ca72cc7f6db5ccd1c5e98790ec3371a4056c63ca",
+      "path": "crates/router-core/src/config.rs",
+      "base_sha256": "35615cfbb26bc1d0fcdd420d4eb49e123712056743f4d32e1495b86fb520b104",
+      "head_sha256": "b439f6e7a3572018864425e10390174a4f585d45a12b65fb2fd6b38122330f0d"
+    },
+    {
+      "id": "router-074",
+      "repository": "router",
+      "base_oid": "194353d323caf3b94bd0851b0fe507dcc13f115c",
+      "head_oid": "ca72cc7f6db5ccd1c5e98790ec3371a4056c63ca",
+      "path": "crates/router-core/src/config/route_groups.rs",
+      "base_sha256": "4f62db283e5194e4a7ae712b2462deff10ef6ac8d55b8ddcc3ccb6205cae3d47",
+      "head_sha256": "a6b31e71d7d7d128b289e2374629a69b6aa6d2ead670fa973cccb610922eee59"
+    },
+    {
+      "id": "router-075",
+      "repository": "router",
+      "base_oid": "2031060e4105b0dfbb060ea6389934e699767db7",
+      "head_oid": "547cb90a12ee0f1da137e51c04714487ca962eb8",
+      "path": "apps/router-desktop/src-tauri/src/lib.rs",
+      "base_sha256": "b4475eabce86ad494f60b09e54c3351785525509080425b17826b1d25cc7e830",
+      "head_sha256": "dea4e6f85e4bd0f7ab28830dc37a568c64658ba6b8e0edae6389e4b704ca7a6b"
+    },
+    {
+      "id": "router-076",
+      "repository": "router",
+      "base_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "head_oid": "2031060e4105b0dfbb060ea6389934e699767db7",
+      "path": "crates/router-core/src/api/chat.rs",
+      "base_sha256": "be35cfa3f076122bd36959dc63bf3be2c1af6c2fd45cd8131b5b078809081877",
+      "head_sha256": "938afba0fe4b5af876e20a59947b87430b13ff53bd9f9d3b753dc68b60bf9def"
+    },
+    {
+      "id": "router-077",
+      "repository": "router",
+      "base_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "head_oid": "2031060e4105b0dfbb060ea6389934e699767db7",
+      "path": "crates/router-core/src/api/chat_stream.rs",
+      "base_sha256": "066282cb5a0b4e33a4c930a15e942cf09f7d2462d70decfda5180fc5133ae115",
+      "head_sha256": "583c245710c8501ca092c3e15e5cb0468f00cc6fa16bdbee0d4b6d92d39602e5"
+    },
+    {
+      "id": "router-078",
+      "repository": "router",
+      "base_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "head_oid": "2031060e4105b0dfbb060ea6389934e699767db7",
+      "path": "crates/router-core/src/api/common.rs",
+      "base_sha256": "7d7c47ef92c505b1837d4a6da33d5f83879b87198d66cba4d45068beca14f664",
+      "head_sha256": "0fa5953cf19de08a650442e0dcb6fcefbe02adab2f541f774e5056f51729a76d"
+    },
+    {
+      "id": "router-079",
+      "repository": "router",
+      "base_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "head_oid": "2031060e4105b0dfbb060ea6389934e699767db7",
+      "path": "crates/router-core/src/api/messages.rs",
+      "base_sha256": "0bd0ac7b008fc861b4458ec7aabc7738446197c9fabb83f69772cc3ec90a74aa",
+      "head_sha256": "1c6d089c433195251e4e5b263b0f361157a4f384c0ffe9a96a8c9a8f42c8850c"
+    },
+    {
+      "id": "router-080",
+      "repository": "router",
+      "base_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "head_oid": "2031060e4105b0dfbb060ea6389934e699767db7",
+      "path": "crates/router-core/src/api/messages_bridge/stream.rs",
+      "base_sha256": "0936b609e7a7ccbf1a3d37a80447c421343a7f3562f40f567da6f69401037b6d",
+      "head_sha256": "17ad8f55959183f60cea105b7778a36d46cd99a4760c822f6b5bb0ffe3580f92"
+    },
+    {
+      "id": "router-081",
+      "repository": "router",
+      "base_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "head_oid": "2031060e4105b0dfbb060ea6389934e699767db7",
+      "path": "crates/router-core/src/api/responses.rs",
+      "base_sha256": "c14c6a38544c901f155ffb05748557144926a035425666a8562248a8e8f84663",
+      "head_sha256": "7d7c4f1ee2f1df2d0663af6f2d048b64ad425ad9c9e23f96a01da0934a2f290d"
+    },
+    {
+      "id": "router-082",
+      "repository": "router",
+      "base_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "head_oid": "2031060e4105b0dfbb060ea6389934e699767db7",
+      "path": "crates/router-core/src/routing/hybrid.rs",
+      "base_sha256": "e69d3d849249451bf406be4549a55c071b2197a9b054236b9ec6a9e93cf701a4",
+      "head_sha256": "996608ab35e23bf76ba4c39e62a33abd698658723d7ca4821deeaaafd3f61a0f"
+    },
+    {
+      "id": "router-083",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "apps/router-desktop/src-tauri/src/commands/ai.rs",
+      "base_sha256": "c9a62304449515e0ea4b87c41c2b55e8b61efe738938cbeb09fb03b7bd9b3e89",
+      "head_sha256": "abba0ebb61a78068c731943851ad495d406083aae18927d2f228f630c26cdc9d"
+    },
+    {
+      "id": "router-084",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "apps/router-desktop/src-tauri/src/commands/ai/hybrid.rs",
+      "base_sha256": "309b2260f265fc4e921bb582b336889a241b6ee3aa2d7acc7fb24266babde2e1",
+      "head_sha256": "c60013ccc7dbc8cf859f332ac1db3aee53db1d8f9976a77e94b48a82da38d12b"
+    },
+    {
+      "id": "router-085",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "apps/router-desktop/src-tauri/src/commands/ai/tests.rs",
+      "base_sha256": "7292f64139f9f5ad77d31aef1cb0921495dcda8f32a44ed44750c0882dd3de49",
+      "head_sha256": "b41ed2cd1cd143254c519fa78262b0df704279f860e23267aa67f064fa607c53"
+    },
+    {
+      "id": "router-086",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "apps/router-desktop/src-tauri/src/commands/ai/tests/hybrid.rs",
+      "base_sha256": "9331b22f0c44f99c07385de93b446f328e8370aa5da6b91a5a8f32d8824fd83b",
+      "head_sha256": "d458aa071ac948d75d58542398355fece2f9b86713e20bfbde1ccfc52bd92389"
+    },
+    {
+      "id": "router-087",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "apps/router-desktop/src-tauri/src/commands/clients.rs",
+      "base_sha256": "225f7ef006ab1b94d9cd0958e74afceeb9955875aa0b20599a181f48a0799df7",
+      "head_sha256": "c1fdd245cfec7d53146a5e3cda81fcfa8e0cb356ef6c51f88943d6ac947a1982"
+    },
+    {
+      "id": "router-088",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "apps/router-desktop/src-tauri/src/commands/config.rs",
+      "base_sha256": "0b5ac6f0c79b0f76f0dd2566b4581cc7ca6721f058bdb340024caf6e664cc298",
+      "head_sha256": "110fc24cc292503edec79cab702c533e9ac54e35cdd119013ef1063ce893934e"
+    },
+    {
+      "id": "router-089",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "apps/router-desktop/src-tauri/src/commands/diagnostics.rs",
+      "base_sha256": "2e28e500de6966a21c5611559b8f5dd7b4e11366919a1eadfe50f37eab078360",
+      "head_sha256": "90cd15b4df8f3ccd2cf3fd0523f2ab3fa2724e1bc9eef9ca3f03555d11981d0f"
+    },
+    {
+      "id": "router-090",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "apps/router-desktop/src-tauri/src/commands/gateway.rs",
+      "base_sha256": "d8c386ffbfd0e5c9022bfc67929fdfa114a5efcb46afed66dcd981f7aee239f9",
+      "head_sha256": "49b02b52850369ad34c5363a8cf88674a88d92758d63c838a234cccb143a2a9a"
+    },
+    {
+      "id": "router-091",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "apps/router-desktop/src-tauri/src/lib.rs",
+      "base_sha256": "fda69e3ab396570a432ba7c581f18be7defe1cec40aea6d8be13adc50c9eb7d1",
+      "head_sha256": "b4475eabce86ad494f60b09e54c3351785525509080425b17826b1d25cc7e830"
+    },
+    {
+      "id": "router-092",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "apps/router-desktop/src-tauri/src/mock_server.rs",
+      "base_sha256": "a70c08dbe1c200624f7ed12d65e3b66720fe37573e5a243c3b588b6e71ddc6fc",
+      "head_sha256": "6a241d9fd00eea720c0392eed116ca44e6a037e0729749171e1f3640d7a81871"
+    },
+    {
+      "id": "router-093",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "crates/router-core/examples/route_group_eval.rs",
+      "base_sha256": "7435ea9324defb84fa4d0997a2c74faa07dacf4153aa428ffed50ceb337b013f",
+      "head_sha256": "c26b9d9a3de4f16f836e3f05f1a12832e7a746a6c8e1db8eef6d48b786ad5986"
+    },
+    {
+      "id": "router-094",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "crates/router-core/src/api/common.rs",
+      "base_sha256": "2bf74f40502991706676479971f9a5b09e47779e683b482019f94fb255e4fc22",
+      "head_sha256": "7d7c47ef92c505b1837d4a6da33d5f83879b87198d66cba4d45068beca14f664"
+    },
+    {
+      "id": "router-095",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "crates/router-core/src/api/mod.rs",
+      "base_sha256": "70b6ab85540f8a4f786a05487bf21d488a33ffaf887ba4b6d6e448f4503acea3",
+      "head_sha256": "f457d12cec5e19756f9108e14d47145f08c4cb7b89b5b36c84b4787d9da5801a"
+    },
+    {
+      "id": "router-096",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "crates/router-core/src/config.rs",
+      "base_sha256": "14e3619f76363356969add00a60d8ce88f7eab09fde29b1e00d0003c61789a0c",
+      "head_sha256": "35615cfbb26bc1d0fcdd420d4eb49e123712056743f4d32e1495b86fb520b104"
+    },
+    {
+      "id": "router-097",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "crates/router-core/src/config/route_groups.rs",
+      "base_sha256": "d8d15e8b6cd3d366637a7b3542779f10b82512edd083609a981ebfe0a8a18f5a",
+      "head_sha256": "4f62db283e5194e4a7ae712b2462deff10ef6ac8d55b8ddcc3ccb6205cae3d47"
+    },
+    {
+      "id": "router-098",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "crates/router-core/src/controller.rs",
+      "base_sha256": "3c2ef5dc7a40777ed2f56a5805defca12a600190d961c24ba279d4d9ad1ead10",
+      "head_sha256": "4a79ceab93980655255a38aa8706b049436fd75ba63a22cc3a33978e79147583"
+    },
+    {
+      "id": "router-099",
+      "repository": "router",
+      "base_oid": "00ca4ff95d73f78a3cb961201b681078e2c93dfc",
+      "head_oid": "8dfecadbd49ed42029a48e369f142a2fa0d4f503",
+      "path": "crates/router-core/src/routing/classifier.rs",
+      "base_sha256": "230efec962f2d9817da58a4eef37a58df079d10b4a8cf9598cd5bed48ac908eb",
+      "head_sha256": "27be426a7ff0a8744155d8fd1474780839be58935caea2b8f010133665b27362"
+    },
+    {
+      "id": "clap-concurrent-000",
+      "repository": "clap",
+      "base_oid": "db2ba033207e7ad0a116b33a5d195262752c3be3",
+      "head_oid": "4201754a400f676c9744da66383c89eb9f41af88",
+      "theirs_oid": "b8e60e2c4cce9e42f85040c5208db9d190200bd3",
+      "observed_merge_oid": "f733b73a1ca3d815aa76681b96838adfab16f6a1",
+      "path": "clap_derive/src/derives/args.rs",
+      "base_sha256": "b05e09a005aa7736592a70aa473a857e287ced5631c60cdd76e83291bc1e4356",
+      "head_sha256": "da5f8db6b6a92f971fa1328a15d4bf9ffaf6be8fd1984d190386f89237bd0ceb",
+      "theirs_sha256": "da5f8db6b6a92f971fa1328a15d4bf9ffaf6be8fd1984d190386f89237bd0ceb"
+    }
+  ],
+  "medium": {
+    "repository": "clap",
+    "revision": "275db34ea9ac56b0f07bba784ab77a535bb492cc",
+    "files": [
+      {
+        "path": "clap_bench/benches/complex.rs",
+        "sha256": "f1d8267b435fe9889164ebee5ac9581e236a2d713015580454312233446fcf96"
+      },
+      {
+        "path": "clap_bench/benches/empty.rs",
+        "sha256": "23b2173342b7ff1d0f50b04c189bb88b4596dcc14669ea9e10034ab578aa57b7"
+      },
+      {
+        "path": "clap_bench/benches/ripgrep.rs",
+        "sha256": "479a8266c4e0633a2e56858d36a5c74e463e165bafd90edb5f191bea28eebc29"
+      },
+      {
+        "path": "clap_bench/benches/rustup.rs",
+        "sha256": "e5f336608aa537d09d6f821202644429f3201268648c4d8204098081f4fc3597"
+      },
+      {
+        "path": "clap_bench/benches/simple.rs",
+        "sha256": "4b7d34d908d180c16c2841a6f68723e0780351cdd24650c787484d3c2cdba033"
+      },
+      {
+        "path": "clap_bench/src/lib.rs",
+        "sha256": "8e260d43218851cfd0b5b03deaa7126f344595940ec1c9a11ce5dc33af2ef370"
+      },
+      {
+        "path": "clap_builder/src/builder/action.rs",
+        "sha256": "121e3f3f18094a47a9ff122ee0b6b8b2f07f49c52a7745bd504cec17f95048d5"
+      },
+      {
+        "path": "clap_builder/src/builder/app_settings.rs",
+        "sha256": "05143ef7a7d318f5d56025e1633174c2d0e3fccb1918aee7fac77b453cc3a82e"
+      },
+      {
+        "path": "clap_builder/src/builder/arg.rs",
+        "sha256": "4c2281170249a34878ddab824c70e5a80a41f4eb11ac0e8b6f58303d3f01d2d8"
+      },
+      {
+        "path": "clap_builder/src/builder/arg_group.rs",
+        "sha256": "d01681d1aaba0a376a92e5e2d1ca89c6be699a06da80365f72d52db5b5f82325"
+      },
+      {
+        "path": "clap_builder/src/builder/arg_predicate.rs",
+        "sha256": "4fe55fdd0441acb1577f28188c86f920df4863f451a7dcad8e050dbb6e1e7516"
+      },
+      {
+        "path": "clap_builder/src/builder/arg_settings.rs",
+        "sha256": "e8ad1bd6d36da43d7329b6cd86833d4cc63734e64119c6b950a45ded5e3aec9c"
+      },
+      {
+        "path": "clap_builder/src/builder/command.rs",
+        "sha256": "419b691330ba8456f73f5749282fcc72aa25c56ea1f30598773f59a55af13943"
+      },
+      {
+        "path": "clap_builder/src/builder/debug_asserts.rs",
+        "sha256": "20dd51b8294080ea2854e535cbf3bb1317a23afeccf428f18e30e5bf9b9c407f"
+      },
+      {
+        "path": "clap_builder/src/builder/ext.rs",
+        "sha256": "b337f096992d51f686e64096fc219340c38276c7cd27199711c5862f86925d59"
+      },
+      {
+        "path": "clap_builder/src/builder/mod.rs",
+        "sha256": "c2b552aced3607ad926c72ad6fb4ccf7dfb0df57185084f0c0427b9b5136b1c8"
+      },
+      {
+        "path": "clap_builder/src/builder/os_str.rs",
+        "sha256": "d962afab42772b0429f6a570bd0fc8c1b47fc3c3073bb2ca2303474061f67e9b"
+      },
+      {
+        "path": "clap_builder/src/builder/possible_value.rs",
+        "sha256": "3c174a11e4e893adb0912084ea2f0432258e773871f8c41813df176917cace08"
+      },
+      {
+        "path": "clap_builder/src/builder/range.rs",
+        "sha256": "ecc8f3f9a3344b25504e854cbe10db989fa613bfc71d0207211beb1cbe42b13b"
+      },
+      {
+        "path": "clap_builder/src/builder/resettable.rs",
+        "sha256": "e8e8c94b77ba1d226c609eb9044a035601a7c8f6f64fcae20052bf9e9c066902"
+      },
+      {
+        "path": "clap_builder/src/builder/str.rs",
+        "sha256": "4d77e812cc5ea783f7065d239bad050ef340045a0dc50ded012b2c67241f7d11"
+      },
+      {
+        "path": "clap_builder/src/builder/styled_str.rs",
+        "sha256": "e09663bcbd99b283794618331a8c31cbbf0f321ddd63c1bf5f118c45e084d751"
+      },
+      {
+        "path": "clap_builder/src/builder/styling.rs",
+        "sha256": "e9b5de80b697e5386a2d6ebccadb737bccee37545f7b2840e66e6bc9a04495f7"
+      },
+      {
+        "path": "clap_builder/src/builder/tests.rs",
+        "sha256": "98d8722732e1c45aee32960fdfd763dd03dae6a04e2e5198459b57f42ee7468b"
+      },
+      {
+        "path": "clap_builder/src/builder/value_hint.rs",
+        "sha256": "94edd8bb17a898959a92b12d7556286b13612a25832dfe56de914c79d0d21f4f"
+      },
+      {
+        "path": "clap_builder/src/builder/value_parser.rs",
+        "sha256": "408d538a5ec467ba22db1231d2b48f1ecc3cbe4c6b25eec968699e4ad3da18e4"
+      },
+      {
+        "path": "clap_builder/src/derive.rs",
+        "sha256": "9435f58f2ebcc16aba2bbc3a5374e0dfd4fe1d1bfc4cd6dc5ca8a08d4e9e9680"
+      },
+      {
+        "path": "clap_builder/src/error/context.rs",
+        "sha256": "156d2611a349ce826378476c9dcb3242a01ad834a095baad096a10cc2f73e1ed"
+      },
+      {
+        "path": "clap_builder/src/error/format.rs",
+        "sha256": "4d6ebf19760331de05cabcedffe33a297fab82c9252949d904e2fe88620ec50e"
+      },
+      {
+        "path": "clap_builder/src/error/kind.rs",
+        "sha256": "63d46fcc06df195060b6a996659f7d39452b4a30597a081a7b4878c33b6b3a31"
+      },
+      {
+        "path": "clap_builder/src/error/mod.rs",
+        "sha256": "e1884c15bf526ad1334c39494a0ba0cf9652c2fa5b0a554367bc3c6373e93fe8"
+      },
+      {
+        "path": "clap_builder/src/lib.rs",
+        "sha256": "782ce3795f8becb3a69c322aca5a8d3b75f22247a6aa587875393483400d9cd2"
+      },
+      {
+        "path": "clap_builder/src/macros.rs",
+        "sha256": "3f60aff102fb43aaeeecac07c1a98b040205f41972a290e0f3fc2641e8dbbc4f"
+      },
+      {
+        "path": "clap_builder/src/mkeymap.rs",
+        "sha256": "7911271311ef9ab092069fe93e6b9d6b86d2637c50655f335a81361694c2edc9"
+      },
+      {
+        "path": "clap_builder/src/output/fmt.rs",
+        "sha256": "7404d4b7a284d858c33b479dcc87e1197f5575481a77105b3ffc8c604b9a8f0e"
+      },
+      {
+        "path": "clap_builder/src/output/help.rs",
+        "sha256": "b3bb6cfffe9c1113d377f1f4951a22b6ad2ba2813dcc55a146899c808cd393d3"
+      },
+      {
+        "path": "clap_builder/src/output/help_template.rs",
+        "sha256": "12a050e83acfeb1b9fb60267c8e3585ed3744d5e71ec27c2030e8ab3ce65d0df"
+      },
+      {
+        "path": "clap_builder/src/output/mod.rs",
+        "sha256": "74ea52be8981c30d10fda3f6c80cf51aafb15700de99aa73bc94700bca25ae11"
+      },
+      {
+        "path": "clap_builder/src/output/textwrap/core.rs",
+        "sha256": "0d45b1ebe8bba3e54e8bcbfec015be626d55803a0a46aef753eb3a4be3cabab4"
+      },
+      {
+        "path": "clap_builder/src/output/textwrap/mod.rs",
+        "sha256": "37dd12c2c75d47129ee1213de019b0691f5f64d2389141e3c8e703665cb68669"
+      },
+      {
+        "path": "clap_builder/src/output/textwrap/word_separators.rs",
+        "sha256": "ae3af310295e707ae1aa95633f6bb078cedf8f65662a86caa9d25420f459acc1"
+      },
+      {
+        "path": "clap_builder/src/output/textwrap/wrap_algorithms.rs",
+        "sha256": "c1cee22c0a0dd0ffc18adb7cae8d5f105082d8b57569528cbaf778dec6b49871"
+      },
+      {
+        "path": "clap_builder/src/output/usage.rs",
+        "sha256": "bc163453080573e8c9065ad69e0e5a5d89ed31af88f6b7444379f4696f5aef02"
+      },
+      {
+        "path": "clap_builder/src/parser/arg_matcher.rs",
+        "sha256": "4d515740dfe1d8875747e191c3bc1a8f5e5ac4e133e294f9d1025fe875c577b3"
+      },
+      {
+        "path": "clap_builder/src/parser/error.rs",
+        "sha256": "3b5d9cd00d37b62b9185ed264676993d28591112cdfe3475f89b1e476696da4d"
+      },
+      {
+        "path": "clap_builder/src/parser/features/mod.rs",
+        "sha256": "6ed075e97af56bff22f22ed1ee83ff6479360e05f9d3661a3145f822c242b694"
+      },
+      {
+        "path": "clap_builder/src/parser/features/suggestions.rs",
+        "sha256": "53bc28bfcf16695a2c47a0f5e23ff1e17a0122b01a578058770b27d9559be4ad"
+      },
+      {
+        "path": "clap_builder/src/parser/matches/arg_matches.rs",
+        "sha256": "d024ce60b6bfeda2da51a0deb8086460bdca42657efadfcbeb35a595725e9176"
+      },
+      {
+        "path": "clap_builder/src/parser/matches/matched_arg.rs",
+        "sha256": "a871fab7815e35dac1a021f5ac85a5226a3552cf3dbfa0363f15a821a2f858a5"
+      },
+      {
+        "path": "clap_builder/src/parser/matches/mod.rs",
+        "sha256": "5578335f4b9103cc4060546621e5664d5e92c43848ec48c2d95a4b045373de1f"
+      },
+      {
+        "path": "clap_builder/src/parser/matches/value_source.rs",
+        "sha256": "ecb9e09db06579489daa9cbcf351381041dff7c5e2956fb96052b70b9360955b"
+      },
+      {
+        "path": "clap_builder/src/parser/mod.rs",
+        "sha256": "985c4c3bf0167c0902a1063b19b14043bbdab5e54166554790388e323668f955"
+      },
+      {
+        "path": "clap_builder/src/parser/parser.rs",
+        "sha256": "5928c741202bf112923bb0042d7eb75b1cda6d332728aa4513e757ee4a60cd0f"
+      },
+      {
+        "path": "clap_builder/src/parser/validator.rs",
+        "sha256": "6d8ab4e765833e592a11722e92f81881fee1e5e9443f8dfab497d0a672963037"
+      },
+      {
+        "path": "clap_builder/src/util/any_value.rs",
+        "sha256": "ac88e78c520ae84edb160c121d1277ce64db3aea7199fbddfe1024d6c312f722"
+      },
+      {
+        "path": "clap_builder/src/util/color.rs",
+        "sha256": "bb30d024f4d4af0de21d3d790d08ca8002c9ef97d4db1137d7db0179ebf75632"
+      },
+      {
+        "path": "clap_builder/src/util/escape.rs",
+        "sha256": "ca4b06f64dee555ac4a92a3416b6880c771047ae5487d4aaf8265b1a0069196c"
+      },
+      {
+        "path": "clap_builder/src/util/flat_map.rs",
+        "sha256": "b0ea1259d8983edd83011f71513f53a9585f9a7d075e53ff919b3f85069732ac"
+      },
+      {
+        "path": "clap_builder/src/util/flat_set.rs",
+        "sha256": "6c7852c7fe57346ac77e84ca32a4856ebf55b6e7540cc15635077d548481160b"
+      },
+      {
+        "path": "clap_builder/src/util/graph.rs",
+        "sha256": "a2a62c8e2ff1987af26455f5c04894267a86ab87c71b845bd879192942c212cc"
+      },
+      {
+        "path": "clap_builder/src/util/id.rs",
+        "sha256": "7fa7378e3183bbf0bf6970a57bd8baebc79ba235f030856637059689a6294b92"
+      },
+      {
+        "path": "clap_builder/src/util/mod.rs",
+        "sha256": "ff57dfec6b3a71fc31d165a0d20b13cb772f3fe1f825ed478e9fda04cf85b6fc"
+      },
+      {
+        "path": "clap_builder/src/util/str_to_bool.rs",
+        "sha256": "1ce90b4939a884eeefc73392722bdfcf906e3070c4398e1557c586c10c684cd0"
+      },
+      {
+        "path": "clap_complete/examples/completion-derive.rs",
+        "sha256": "e3fe06cb39faa5c3c4d46aeb7faab83680702cbf6d0084eac682a8722ef1d88b"
+      },
+      {
+        "path": "clap_complete/examples/completion.rs",
+        "sha256": "a6a4fd141dd2e339d5fc7f3f80b4825eee18f51f7bcb4a2123ddc2b3c942bb28"
+      },
+      {
+        "path": "clap_complete/examples/dynamic.rs",
+        "sha256": "295c0e6b51155bcab3924d7c774283b8baeb6ec93184295426844b612578eb29"
+      },
+      {
+        "path": "clap_complete/examples/exhaustive.rs",
+        "sha256": "fb7279ed457875be2d30f7a938e4cfe4e9cb41b6325b6596f3360428954a5fbb"
+      },
+      {
+        "path": "clap_complete/src/aot/generator/mod.rs",
+        "sha256": "a75292daf9cac79fcdf376cbb0fc49a1d34fad5721f1eb4e35b987b67fb2a4e2"
+      },
+      {
+        "path": "clap_complete/src/aot/generator/utils.rs",
+        "sha256": "40365e7d748293f51ac25449c56c3088f5bc92fe7802865903e111ab45a605e6"
+      },
+      {
+        "path": "clap_complete/src/aot/mod.rs",
+        "sha256": "b173a23f43e59d0095814c837f7af3b832c665e49db0a2a136a43c8b2c810ce8"
+      },
+      {
+        "path": "clap_complete/src/aot/shells/bash.rs",
+        "sha256": "2c02f014b3fad283e830e336e65a6ec8d46493cbe8d110e2025367c2f4785908"
+      },
+      {
+        "path": "clap_complete/src/aot/shells/elvish.rs",
+        "sha256": "14e8d7f8cc85ebb55226ccdfaea605139323b898eb2e7c4c063ef749d912f05a"
+      },
+      {
+        "path": "clap_complete/src/aot/shells/fish.rs",
+        "sha256": "a27b6b2d94af329cd605794dab1297c9921a4f77958b44b4382f53093f56605d"
+      },
+      {
+        "path": "clap_complete/src/aot/shells/mod.rs",
+        "sha256": "002352299be1ece75540e7b1502120590f4635f69a925b19484d272bd5491505"
+      },
+      {
+        "path": "clap_complete/src/aot/shells/powershell.rs",
+        "sha256": "db202dba067bc3ce2138eb79fff64a5beee7ba563214812dfbaeaf04371e1bae"
+      },
+      {
+        "path": "clap_complete/src/aot/shells/shell.rs",
+        "sha256": "158d862dc33be0307e191cb7b108f656382069d090142a763171500e96be32d2"
+      },
+      {
+        "path": "clap_complete/src/aot/shells/zsh.rs",
+        "sha256": "aff5befaf7c8dea5dcbc9c9d64736b4b54bba8b8e35457242c5442372cd5ba7e"
+      },
+      {
+        "path": "clap_complete/src/engine/candidate.rs",
+        "sha256": "1ae7dba851bc3cc3a79943e6dae6036a4b14e1fb6195daa2db5e3ca8fccda95a"
+      },
+      {
+        "path": "clap_complete/src/engine/complete.rs",
+        "sha256": "057addf8d5366ee78421ddd8a6c3ac33d78361c7d45ba34143014f787230de11"
+      },
+      {
+        "path": "clap_complete/src/engine/custom.rs",
+        "sha256": "2e5ea93211342e96cd8502618c56ce5e4d6c40de8f86d1c15e407a4a3df7c8e7"
+      },
+      {
+        "path": "clap_complete/src/engine/mod.rs",
+        "sha256": "65136dd00dcdb4a13703c657f80e95625c0ddb17ee7060af7a314ade33fe6109"
+      },
+      {
+        "path": "clap_complete/src/env/mod.rs",
+        "sha256": "2f3d1e192ce16f0e9a1c8d0b286e73c71f2584f4ae9da0e329c780b749c93b85"
+      },
+      {
+        "path": "clap_complete/src/env/shells.rs",
+        "sha256": "2f0480004f1db9cb634a67ef8d0236584ef04d57c3566da5164427b1ef0327cb"
+      },
+      {
+        "path": "clap_complete/src/lib.rs",
+        "sha256": "f6133a2071579d45685f2e64111ab999e7949a252e0bda6c7af9a21d96b8477d"
+      },
+      {
+        "path": "clap_complete/src/macros.rs",
+        "sha256": "c6d771067cfae00ed78d128f408944fbab35bfd80d8458e18a833e38d73e0c03"
+      },
+      {
+        "path": "clap_complete/tests/examples.rs",
+        "sha256": "d1c72c6d2f577b563dece30a2f6194a9c4db080972213b73e9d66173aac3b7d3"
+      },
+      {
+        "path": "clap_complete/tests/testsuite/bash.rs",
+        "sha256": "2776a36bdf8938d40a4d6e2948f9c3ecaf8b9cc9cb1f2a854bd803a227668902"
+      },
+      {
+        "path": "clap_complete/tests/testsuite/common.rs",
+        "sha256": "afa5de3940b0a2bf6c48f05b67ce5bede92e0a13fde86bd817c750c231720f3d"
+      },
+      {
+        "path": "clap_complete/tests/testsuite/elvish.rs",
+        "sha256": "44208e38b00faf893a2dfd507390b7e42a54c3332953b156212a4ef003e90658"
+      },
+      {
+        "path": "clap_complete/tests/testsuite/engine.rs",
+        "sha256": "8e4e5fc614c463cb44b903060ec7be2708c5744c143a5c2177560e915033d4d7"
+      },
+      {
+        "path": "clap_complete/tests/testsuite/fish.rs",
+        "sha256": "a932386a089759d4720d1dffaf99b6ae5a618cd86674bef2d9e594b5b4c57c90"
+      },
+      {
+        "path": "clap_complete/tests/testsuite/general.rs",
+        "sha256": "edc9e9f1554d60d6bec34b0cb73fd30b7e438c32e3ce9c297f2f034e8bdf5758"
+      },
+      {
+        "path": "clap_complete/tests/testsuite/main.rs",
+        "sha256": "af011251d3330300bd0c58c76bc789126e37d3182370035218985a43d55f5246"
+      },
+      {
+        "path": "clap_complete/tests/testsuite/powershell.rs",
+        "sha256": "4c4843cf4367fd2b46d42ef3b706ff752e112388737a4a3dc1fd84dc6150deca"
+      },
+      {
+        "path": "clap_complete/tests/testsuite/zsh.rs",
+        "sha256": "aeff492fb1eff2a42edb8053132d707aa65813e858e90d55f2d046c1d8a9baca"
+      },
+      {
+        "path": "clap_complete_nushell/examples/nushell_completion.rs",
+        "sha256": "3803aef45f8c74e6e55a5cd2d5a7208aa7ca38308ebc54c517c4741d81ab39ab"
+      },
+      {
+        "path": "clap_complete_nushell/examples/sub_subcommands.rs",
+        "sha256": "e89e6b7cd8035024fe4a50db7e906bb26ca7df97fca534d9d80edf9b9e827e00"
+      },
+      {
+        "path": "clap_complete_nushell/examples/test.rs",
+        "sha256": "5e97f0d5550c85c94cff72cc4945033446ec03d6172663cb65ba70c6a82daa67"
+      },
+      {
+        "path": "clap_complete_nushell/src/lib.rs",
+        "sha256": "f0b96ab368bfb5edc0beb8bbab2a39b16fe2e7c3307fc282d04e7b377beab861"
+      },
+      {
+        "path": "clap_complete_nushell/tests/common.rs",
+        "sha256": "4cff4648ab78c5c74996669e18262b42a0639dc9d9d9a86fff24356291d0b1e5"
+      },
+      {
+        "path": "clap_complete_nushell/tests/completion.rs",
+        "sha256": "1ddfaba6d2b86a77f9f9d01b97b9088a1c60fdfb170ca63a577e9df82771a502"
+      },
+      {
+        "path": "clap_complete_nushell/tests/nushell.rs",
+        "sha256": "a297cac567aace2a485521ec10eb49fe03eca3b276ff09c9f02a523a8187757e"
+      },
+      {
+        "path": "clap_derive/src/attr.rs",
+        "sha256": "94861c00bc57d3b063d6042673752b6b708fbfa12f75aa02f2e414fa5da64bbf"
+      },
+      {
+        "path": "clap_derive/src/derives/args.rs",
+        "sha256": "da5f8db6b6a92f971fa1328a15d4bf9ffaf6be8fd1984d190386f89237bd0ceb"
+      },
+      {
+        "path": "clap_derive/src/derives/into_app.rs",
+        "sha256": "fb1d0708ede65e15ae3ec80ced5a38fa4960c372ceae65c916b48bcc9bd5a9dc"
+      },
+      {
+        "path": "clap_derive/src/derives/mod.rs",
+        "sha256": "660c5d27942993d7331025ddfc29ee4c1d7f3a7f49ae2ee2293624e6b2abd952"
+      },
+      {
+        "path": "clap_derive/src/derives/parser.rs",
+        "sha256": "11af0826ebec312d44dfec3d94d8c516e4bf9fdb1bd0712e26fd9207b643fbc0"
+      },
+      {
+        "path": "clap_derive/src/derives/subcommand.rs",
+        "sha256": "3d4babd00dcd9dd54ee960a2b370c44fa8a13b3729f882f825ae1177ac3f587e"
+      },
+      {
+        "path": "clap_derive/src/derives/value_enum.rs",
+        "sha256": "251a794bfa7e8a267abca8db518175ddfaeb6b68e75591742bae06f986da722a"
+      },
+      {
+        "path": "clap_derive/src/dummies.rs",
+        "sha256": "f3217ddec1c671e37c6efbc471cda390b0a98092c1bc8b019b02ed3379dca498"
+      },
+      {
+        "path": "clap_derive/src/item.rs",
+        "sha256": "e62a263bbfece319b5b844d592b2f362f9b9c3f4c5b04759d4d14edb66aca67f"
+      },
+      {
+        "path": "clap_derive/src/lib.rs",
+        "sha256": "50fe2254dcb8ae036f675c15add90b23e400af179740e9c7dde36fadb0ffba42"
+      },
+      {
+        "path": "clap_derive/src/macros.rs",
+        "sha256": "3f60c5673c005548bbcd47f84e1f0fc6d1fb190d467681c3d9c52014bb4c6d36"
+      },
+      {
+        "path": "clap_derive/src/utils/doc_comments.rs",
+        "sha256": "1f106617e61102c267f69ab82aadf38174c75e62a065eb751014ec885e349069"
+      },
+      {
+        "path": "clap_derive/src/utils/error.rs",
+        "sha256": "977fd26c7ec7c33e20b1cf20944ed1e529b52a8f733694e30c211f97c8c32e72"
+      },
+      {
+        "path": "clap_derive/src/utils/mod.rs",
+        "sha256": "d7fd1c1a8f45816b49d22c224546dcd11939c7c5fe7d38944e76abe1d78e13d6"
+      },
+      {
+        "path": "clap_derive/src/utils/spanned.rs",
+        "sha256": "4ed8b8d350f7ee3c15a3a108856c6fb011637fa3a583ae128573061bd5291faf"
+      },
+      {
+        "path": "clap_derive/src/utils/ty.rs",
+        "sha256": "8e9a298c7b990a1d067ad9a883f3ffbf27cd0adb05cc7e348eafb7a4d46dbb79"
+      },
+      {
+        "path": "clap_lex/src/ext.rs",
+        "sha256": "2261786f7d085bb9b36af8b8629633d531b348300de826c0881a4385e9da127f"
+      },
+      {
+        "path": "clap_lex/src/lib.rs",
+        "sha256": "5ea6362c3fe3f140c837446310cc83afe689d7460ecc8533760836b751ab1a83"
+      },
+      {
+        "path": "clap_lex/tests/testsuite/lexer.rs",
+        "sha256": "4bfb68b4bd25027b2f598ee6b034d6e1ec1dc3fa40b3a7129febcddf4dc8f3c6"
+      },
+      {
+        "path": "clap_lex/tests/testsuite/main.rs",
+        "sha256": "af011251d3330300bd0c58c76bc789126e37d3182370035218985a43d55f5246"
+      },
+      {
+        "path": "clap_lex/tests/testsuite/parsed.rs",
+        "sha256": "617ebc9788fba46ecd3f6136707b5aafcae2527a117df24e634628eab82cc918"
+      },
+      {
+        "path": "clap_lex/tests/testsuite/shorts.rs",
+        "sha256": "d30455af380d1ad26612a2ff34d64f643ede5f2b393cb00749198371d2f35e9b"
+      },
+      {
+        "path": "clap_mangen/examples/man.rs",
+        "sha256": "4cae2b77874b70adca7c963af037eaff79064c2ac4a94005576ae428df545b59"
+      },
+      {
+        "path": "clap_mangen/src/lib.rs",
+        "sha256": "fccb7a1fa656af239ec1e2aebb643e9a8be62a2dcf5639b162f9cb019a4072f2"
+      },
+      {
+        "path": "clap_mangen/src/render.rs",
+        "sha256": "fdd650691b7418e58949d24ebfa6c543388fd1e178c9e4ee0fc1f2a3d449fe64"
+      },
+      {
+        "path": "clap_mangen/tests/testsuite/common.rs",
+        "sha256": "66ececc940ae6e7665d010d0e2e38280e553364b8eec380d36a1776871a29543"
+      },
+      {
+        "path": "clap_mangen/tests/testsuite/main.rs",
+        "sha256": "af011251d3330300bd0c58c76bc789126e37d3182370035218985a43d55f5246"
+      },
+      {
+        "path": "clap_mangen/tests/testsuite/roff.rs",
+        "sha256": "f081483f43a46cd159666fe86ff14b5d57376ca66739d83a376fb2979bc11d17"
+      },
+      {
+        "path": "examples/cargo-example-derive.rs",
+        "sha256": "e4a69cb1260b91ba07252a01ca9dceb3a9e47da44f51250d2ad64ecf1c31bd48"
+      },
+      {
+        "path": "examples/cargo-example.rs",
+        "sha256": "d8009d4c71e81dd1b21ba6189bef45400d907b32e1e24daa668b2ac53aabaff0"
+      },
+      {
+        "path": "examples/demo.rs",
+        "sha256": "2b06a625319d9485b22228f25beb344c660c2b2b7f5fb5890b6881bd6c70661f"
+      },
+      {
+        "path": "examples/derive_ref/augment_args.rs",
+        "sha256": "ebe94d63de696052eae0d742bde0fe1abd3e44e77eb26936c56c2508395f5567"
+      },
+      {
+        "path": "examples/derive_ref/augment_subcommands.rs",
+        "sha256": "f202fd8a836552c53bb4b33a652b577f254726334f8a72f5fac0526937ab15ef"
+      },
+      {
+        "path": "examples/derive_ref/flatten_hand_args.rs",
+        "sha256": "d3783fdea6297ffef23939df913ece655670b617f39addfab5147dc217e70fb1"
+      },
+      {
+        "path": "examples/derive_ref/hand_subcommand.rs",
+        "sha256": "81feef269cb8766a9eb7dcea41a71f52ee5a45c1e959582ad9325b7e33c24ae9"
+      },
+      {
+        "path": "examples/escaped-positional-derive.rs",
+        "sha256": "f292db181e81031fe29235830caa92892f19472df03a467857450332f87efe74"
+      },
+      {
+        "path": "examples/escaped-positional.rs",
+        "sha256": "51f489f97b9a411870d0b4952189ef84a6fee65adbb9af1c8a2744cd4e416d35"
+      },
+      {
+        "path": "examples/find.rs",
+        "sha256": "cef261978e9c388089ea5a20d9cf900fb6836f5b024090ce6e64f1d68dfd74c5"
+      },
+      {
+        "path": "examples/git-derive.rs",
+        "sha256": "c1289d154fda298bf23c051a8933da71980c141c23a335b0a898543c2feeb028"
+      },
+      {
+        "path": "examples/git.rs",
+        "sha256": "0bd288eb2f308aef113a13aa76053c6551097ea46d453b12c36e245c4b42f709"
+      },
+      {
+        "path": "examples/multicall-busybox.rs",
+        "sha256": "84159f60d0cbd1bb498ce4a2ba38ba69eb8eb3bac53d477248f387958ff797b7"
+      },
+      {
+        "path": "examples/multicall-hostname.rs",
+        "sha256": "cc58a924dd2e57281f36e30481a1cbc8186952adbf149f9e1e13f9c673614fd9"
+      },
+      {
+        "path": "examples/pacman.rs",
+        "sha256": "11c16d16868aa848f6f1ee57ca35e5cfc04309131fe8845c4d94bd364b56a227"
+      },
+      {
+        "path": "examples/repl-derive.rs",
+        "sha256": "a6be1ff8837d61ba48a10be38e7ca05a2044051fc94075f784531980548cfb2e"
+      },
+      {
+        "path": "examples/repl.rs",
+        "sha256": "972ed0b06962f9daf20b7cee5dd6dc873fc31747e84bce646c0e057678c653f3"
+      },
+      {
+        "path": "examples/tutorial_builder/01_quick.rs",
+        "sha256": "904b89a363ee28fc64ae4c55536d3c58db4af1d895e7498604e1a49280e9f723"
+      },
+      {
+        "path": "examples/tutorial_builder/02_app_settings.rs",
+        "sha256": "95d7f76e34762505a0a76f47125ef00de691bd33e5d54971684576b85d26317a"
+      },
+      {
+        "path": "examples/tutorial_builder/02_apps.rs",
+        "sha256": "73740f0f074cbe2ccdb5ab25f642fa8460ab3533f442df97cc7774b5d5aa3c36"
+      },
+      {
+        "path": "examples/tutorial_builder/02_crate.rs",
+        "sha256": "b0bdc601133bf9e566231dd6be439d0ce82b6911ca53ae4b5c1b5da62eb2acd8"
+      },
+      {
+        "path": "examples/tutorial_builder/03_01_flag_bool.rs",
+        "sha256": "726990399b0f3b52dd2a9f291bc2af3373e8c29426f4bc3c21d029a90a2fe2d1"
+      },
+      {
+        "path": "examples/tutorial_builder/03_01_flag_count.rs",
+        "sha256": "b8ea1c984044cf0c48e047446bf080ba7ff338c58563c98081189d8dad519ce4"
+      },
+      {
+        "path": "examples/tutorial_builder/03_02_option.rs",
+        "sha256": "cadd099ad98540b00b595d33cb61ed6e2ae9f2254ab13c2be8b617677b5c8946"
+      },
+      {
+        "path": "examples/tutorial_builder/03_02_option_mult.rs",
+        "sha256": "9dc976300b11a08f9290171ce3d9be8ad175327c28653d07d8179330f028d116"
+      },
+      {
+        "path": "examples/tutorial_builder/03_03_positional.rs",
+        "sha256": "4c77e2102999880b1aa343235f1da1d30a11e2cfb2d2ec9116d6d1944043aa01"
+      },
+      {
+        "path": "examples/tutorial_builder/03_03_positional_mult.rs",
+        "sha256": "d18e891d56ba65345722f8d30570b9e7e27f29aa549d7dd76f81a301f40af6a2"
+      },
+      {
+        "path": "examples/tutorial_builder/03_04_subcommands.rs",
+        "sha256": "bfcfa6d89587b171c2604749f72f685eadd6c9b0f4c24039211ab5bf8185d278"
+      },
+      {
+        "path": "examples/tutorial_builder/03_05_default_values.rs",
+        "sha256": "96c8bd0004cf0dc0338851ccf4ae3309ec49e61cc90f41bcf912207eac95ea18"
+      },
+      {
+        "path": "examples/tutorial_builder/03_06_required.rs",
+        "sha256": "9c22acc4913e769abf8bd687609c8cb7597412d5906294e4611ff7a2d324a4e9"
+      },
+      {
+        "path": "examples/tutorial_builder/04_01_enum.rs",
+        "sha256": "eea573b32aee3c7ccac53407c49f2362a447880f4c85acc1788c3a1ff77f66b9"
+      },
+      {
+        "path": "examples/tutorial_builder/04_01_possible.rs",
+        "sha256": "3d781b26d257061b55a957744c2dbd99c1d2346c151230fb18fe5f576d19585c"
+      },
+      {
+        "path": "examples/tutorial_builder/04_02_parse.rs",
+        "sha256": "fb9f82791717775b7112bc829e950db29277c5b21367d73e322a87f326678fd4"
+      },
+      {
+        "path": "examples/tutorial_builder/04_02_validate.rs",
+        "sha256": "a5c03e60d4e475d23c38b253bcea29a4673f9494f60359a243f09b84c34e5a2a"
+      },
+      {
+        "path": "examples/tutorial_builder/04_03_relations.rs",
+        "sha256": "28ddaaaffbec583bafc561891ba28823e69e31b09fecf122a0c46562b7d0d988"
+      },
+      {
+        "path": "examples/tutorial_builder/04_04_custom.rs",
+        "sha256": "a7339eaf17fc8f61d1b7df992f880e3bc1998ad3adf73fbfde4855b803b29ddf"
+      },
+      {
+        "path": "examples/tutorial_builder/05_01_assert.rs",
+        "sha256": "c42469ab8eeaaaab6dcec816459a934fb1380d208b14055d15e3e877b375bb20"
+      },
+      {
+        "path": "examples/tutorial_derive/01_quick.rs",
+        "sha256": "72d4d18abec6ffff5dec325372e920a7faaa7cdf5f3d68458484944a7dee60d5"
+      },
+      {
+        "path": "examples/tutorial_derive/02_app_settings.rs",
+        "sha256": "551e752d8baa2aee3b75248ac0476b321a2a3fb28db402c2d26ea3b9990fce45"
+      },
+      {
+        "path": "examples/tutorial_derive/02_apps.rs",
+        "sha256": "b1031c150f39440b04403cfad02c923872acc053c3ca58fdc57c6af4ea44f1fe"
+      },
+      {
+        "path": "examples/tutorial_derive/02_crate.rs",
+        "sha256": "dad7603268e52fc091f23e5c19042abef601c277851b325fd911bcc60f126281"
+      },
+      {
+        "path": "examples/tutorial_derive/03_01_flag_bool.rs",
+        "sha256": "9eb1ddedc4b682c47dc2043787ca65551e3b7c74052833a6e6c607e795008a7f"
+      },
+      {
+        "path": "examples/tutorial_derive/03_01_flag_count.rs",
+        "sha256": "5959afc98120dc8d8ca773f1833f7cd0614363704fadce213166bf9ac5b6d116"
+      },
+      {
+        "path": "examples/tutorial_derive/03_02_option.rs",
+        "sha256": "dc02f859e1ae986e19b788efcc18eb47eee4b33a4c6fe9e1e8d6dd7aca4ada96"
+      },
+      {
+        "path": "examples/tutorial_derive/03_02_option_mult.rs",
+        "sha256": "54f9d253860da2ea4affa9632b7b0ffbf2786fdfc6a0e1876ecc685234ed650a"
+      },
+      {
+        "path": "examples/tutorial_derive/03_03_positional.rs",
+        "sha256": "7adb319e393cbb95f240ca3550df6b31c9634163f21c362b0b732320ada82b3a"
+      },
+      {
+        "path": "examples/tutorial_derive/03_03_positional_mult.rs",
+        "sha256": "6fd6ff50456fb5aeec5287670c00671c3bc9301f0fbd1c60888db5e121863d8f"
+      },
+      {
+        "path": "examples/tutorial_derive/03_04_subcommands.rs",
+        "sha256": "c0765d2269681d5b221ed0404b7443b980a3c72a5f831193c51aba8ae045fa43"
+      },
+      {
+        "path": "examples/tutorial_derive/03_04_subcommands_alt.rs",
+        "sha256": "0b5b85f339037d805673c0fa0fcdc63499959d27eaeb705a20a25bef2369f452"
+      },
+      {
+        "path": "examples/tutorial_derive/03_05_default_values.rs",
+        "sha256": "52b347b338206903d3ad3f7233967d3e7f73b4554d9103dddd41d44ea34e5058"
+      },
+      {
+        "path": "examples/tutorial_derive/03_06_optional.rs",
+        "sha256": "836d09e503b6764392250b0b8cbf13b7d9f25151012ea2ad6a4732a24f1208cb"
+      },
+      {
+        "path": "examples/tutorial_derive/04_01_enum.rs",
+        "sha256": "c9757a342aee558014c30b0758ef5f5359e675ebbb7647571d4b227f4021c184"
+      },
+      {
+        "path": "examples/tutorial_derive/04_02_parse.rs",
+        "sha256": "532ef1b9dae8a6fca32b49b5b79ddd36b82ab799fed360f4ae2b25122a7b7424"
+      },
+      {
+        "path": "examples/tutorial_derive/04_02_validate.rs",
+        "sha256": "bae539ef173dc8e44101ce17135b7952b9a4850b732e6115e1a3effd683edd20"
+      },
+      {
+        "path": "examples/tutorial_derive/04_03_relations.rs",
+        "sha256": "47e132f2e7dd69ae4e30df498812fcaf61bc663ac6167300e5c4390a387f573f"
+      },
+      {
+        "path": "examples/tutorial_derive/04_04_custom.rs",
+        "sha256": "a1380fa2a97a8948e46e4746ee6fcb0aa23817eb1849ace397a671fadb693b35"
+      },
+      {
+        "path": "examples/tutorial_derive/05_01_assert.rs",
+        "sha256": "55f7e86100a95800634b959c5cf25fcb246226e4edd03784bfc1371776d6dda1"
+      },
+      {
+        "path": "examples/typed-derive/builtin.rs",
+        "sha256": "25e5aad18946c72f0e25b222ecbb98cc059eec316ac4ad852221be5d77e783f7"
+      },
+      {
+        "path": "examples/typed-derive/custom.rs",
+        "sha256": "fb7abba0960d1050cadbe79e811acacdc44d4f42d774b7052c8637f3f688923a"
+      },
+      {
+        "path": "examples/typed-derive/fn_parser.rs",
+        "sha256": "729f75cc2f592f94285378a06c10e27a310063028af7b09a2c6f2b07e270f76e"
+      },
+      {
+        "path": "examples/typed-derive/foreign_crate.rs",
+        "sha256": "c616a43cd1bb9bfda89d5ac75c65524daa309dec45cc592c937805e7c120a877"
+      },
+      {
+        "path": "examples/typed-derive/implicit.rs",
+        "sha256": "062247f6052231559e99bdf46fd1cb5b360846129cfe396f41cb12cc2d5cb1a6"
+      },
+      {
+        "path": "examples/typed-derive/main.rs",
+        "sha256": "b1a0b3aa0013dec76a773a8c399069aea60f4e493dfb546c3368765d2e79de1b"
+      },
+      {
+        "path": "src/_concepts.rs",
+        "sha256": "0330af938a6a7b78b4094772f898982d627c79c8cba08f6600ee625a82c51db8"
+      },
+      {
+        "path": "src/_cookbook/cargo_example.rs",
+        "sha256": "fe7594a5233e9106a159aa1f5d5f0cde0d844356f630d55c78b8ef322327d4e5"
+      },
+      {
+        "path": "src/_cookbook/cargo_example_derive.rs",
+        "sha256": "badf3e931ef5d5b7f5addc4912aca057ba83ee6302c43d7eeecd1661673fd407"
+      },
+      {
+        "path": "src/_cookbook/escaped_positional.rs",
+        "sha256": "2789d8fea126355805b29e76b52c6cea4982565014087a46e0d48e4ddfbed7ab"
+      },
+      {
+        "path": "src/_cookbook/escaped_positional_derive.rs",
+        "sha256": "802d0b672f4ed48152235d4a26a64c97fa921b361177bdd3a1a33cbac96f665d"
+      },
+      {
+        "path": "src/_cookbook/find.rs",
+        "sha256": "6152ad5df466adc6de56bddb0f01930b4e4db1997fa972b055217cc7d6748a0a"
+      },
+      {
+        "path": "src/_cookbook/git.rs",
+        "sha256": "372977252a22fc776e3acaa4629e964114ccd6a49b8ef334d2b6646f12e8b5ee"
+      },
+      {
+        "path": "src/_cookbook/git_derive.rs",
+        "sha256": "4ab7c0197efda06607ca60c2a85ea743aed3494f5fe9e408d935ea0500a345fc"
+      },
+      {
+        "path": "src/_cookbook/mod.rs",
+        "sha256": "53a00dbec35e6f8f608acf8be550862909f3c2597251c0283702b28f8a247a01"
+      },
+      {
+        "path": "src/_cookbook/multicall_busybox.rs",
+        "sha256": "56176b4fa15e7a39c433706971d4e68aaf26ddc2a5790078b6dbe722ee13efee"
+      },
+      {
+        "path": "src/_cookbook/multicall_hostname.rs",
+        "sha256": "907f8decf81ea4d4cbf81639ea4cd2f925eda64d4831454a7656369b65522780"
+      },
+      {
+        "path": "src/_cookbook/pacman.rs",
+        "sha256": "4df09c7e47de2ba89984cf33634e88f3e94412456af6d9e4dded85bf80101a36"
+      },
+      {
+        "path": "src/_cookbook/repl.rs",
+        "sha256": "1393209b2cc5c203296d57c5a065b764b4318be7855e48baf16de851e250cf90"
+      },
+      {
+        "path": "src/_cookbook/repl_derive.rs",
+        "sha256": "99afa5a3cd44fabcce093dc821922eb52721113cf8925c38de6759bda96cb545"
+      },
+      {
+        "path": "src/_cookbook/typed_derive.rs",
+        "sha256": "d46de8d4b0558809d575eed89ccef179d15330eccac3d66f0ae631be59117aa0"
+      },
+      {
+        "path": "src/_derive/_tutorial.rs",
+        "sha256": "5de405359bda8438fa207ea1e7eac40e522bbfcee791986309e47ac31a12497c"
+      },
+      {
+        "path": "src/_derive/mod.rs",
+        "sha256": "fc4608975587e4d0a097121c8070a784b433185e4a1350a22f98d68e1fca8770"
+      },
+      {
+        "path": "src/_faq.rs",
+        "sha256": "0e0f0be157519fb7a91934d3750c000565055d549f0da1220de9445285bda126"
+      },
+      {
+        "path": "src/_features.rs",
+        "sha256": "e7ba4ed83b9ff2aef65e6773d603a4aaa0eb0ff96bc86dde4360e20385bf2809"
+      },
+      {
+        "path": "src/_tutorial.rs",
+        "sha256": "4aa5bcf0d4de204ce938dede23b5a0bae5f913ba6c7732764103577a77686b79"
+      },
+      {
+        "path": "src/bin/stdio-fixture.rs",
+        "sha256": "1470aa00f7c2611a09e37f63ed5e7ddba9fe6d9e8406b549234c8a5d6a19a6f1"
+      },
+      {
+        "path": "src/lib.rs",
+        "sha256": "1466176871c1249a2da1fb7c89416fdf8d3062c7970fbc05947551edae850a1b"
+      },
+      {
+        "path": "tests/builder/action.rs",
+        "sha256": "8a8f0423f1c135eea7595eae1c1d81c5efe2b4da5aac8f70b3c916ff0ab0d359"
+      },
+      {
+        "path": "tests/builder/app_settings.rs",
+        "sha256": "7001b1503370e1a8b009c915695bc0cf518b01ce3d0329583f7273162ba705d1"
+      },
+      {
+        "path": "tests/builder/arg_aliases.rs",
+        "sha256": "8f30848b5753314faabcccdc6f04ccabcb1345a4a26fa5bf0bdf8c00860715f8"
+      },
+      {
+        "path": "tests/builder/arg_aliases_short.rs",
+        "sha256": "167081fa648979b5d4b6054e3e6c2c930a5646dba205bdb63a7b86d31d9f2ba1"
+      },
+      {
+        "path": "tests/builder/arg_matches.rs",
+        "sha256": "27d7c5a0de82183aeb9440eeffecdb661f4eaf03356814aab943a36ec61dbfe9"
+      },
+      {
+        "path": "tests/builder/borrowed.rs",
+        "sha256": "9e00d52c1db0f6f19a8c2da7ca416875db8f618a69665660dee59b23293f8e83"
+      },
+      {
+        "path": "tests/builder/cargo.rs",
+        "sha256": "e8e0802b095317ed8d9df1555478b61e790b4d42d285e888fe8b78ea79fea27c"
+      },
+      {
+        "path": "tests/builder/command.rs",
+        "sha256": "5407411f9ff2d0a64d81a0823c03b821deb4757ce2a3c07d9421e2bd752dbecb"
+      },
+      {
+        "path": "tests/builder/conflicts.rs",
+        "sha256": "6452cf059eb6a44ef1977844aff6beed4ac893ff4b8ef605dc789ab790d0afb9"
+      },
+      {
+        "path": "tests/builder/default_missing_vals.rs",
+        "sha256": "d73406b8387d2e824a0f9d99086c4c2aa91dcaf1dc284c6a84e8ffb53fddc07c"
+      },
+      {
+        "path": "tests/builder/default_vals.rs",
+        "sha256": "8ea4f7f594a1a71f063de3282ac9a9884e81b1c00a435d9f0a1dcd7a81bb849e"
+      },
+      {
+        "path": "tests/builder/delimiters.rs",
+        "sha256": "1f28509a01ffb9f0d420ee521762132bca059e259146be719349ee1bde88ac08"
+      },
+      {
+        "path": "tests/builder/derive_order.rs",
+        "sha256": "0a42af4b1f406844ef575e9e971f79a5bc3b3b9e170f025dac617ae7891795a4"
+      },
+      {
+        "path": "tests/builder/display_order.rs",
+        "sha256": "0881a898cb76f1a4ee76dd357b4d9771c2d888c2fa6a27dbbce2a58d1aa51318"
+      },
+      {
+        "path": "tests/builder/double_require.rs",
+        "sha256": "5a43dbd09d4b53161c51bf5622aa1bfabda523948ad5ab44b5b5623a9cfdf989"
+      },
+      {
+        "path": "tests/builder/empty_values.rs",
+        "sha256": "aac23e884b4cab407d5ed6c20368a2f9d9082d80f3960bf5ef32708a8424d901"
+      },
+      {
+        "path": "tests/builder/env.rs",
+        "sha256": "69fc50116f9028a667c809a0b981a03a8182e9024f206314853dc318deeef645"
+      },
+      {
+        "path": "tests/builder/error.rs",
+        "sha256": "2481eba112fddc31d58079e9101fd8f12e33834a6ee91473cf86cf23b26792f9"
+      },
+      {
+        "path": "tests/builder/flag_subcommands.rs",
+        "sha256": "be28e4521f417404fffcbd5bba1a823e8113355f57231e86b134799e203f460b"
+      },
+      {
+        "path": "tests/builder/flags.rs",
+        "sha256": "92cc0350cdbcff5682e52bb864d93aad48b8aaeefe3d3d73635832d860e7a269"
+      },
+      {
+        "path": "tests/builder/global_args.rs",
+        "sha256": "a3497f3612180a473be468eda1a2e9fe0ccb3c876a274f524a8b6b945fcf7f31"
+      },
+      {
+        "path": "tests/builder/groups.rs",
+        "sha256": "48c614bb1a87d780bd563dc9f1dd4189306b5f033e4879e4e714b2c5f0e03e85"
+      },
+      {
+        "path": "tests/builder/help.rs",
+        "sha256": "18a0fa86f49de3b0fe87260e99ac337fc83a3be30fa539c9251361aba45a1fd8"
+      },
+      {
+        "path": "tests/builder/help_env.rs",
+        "sha256": "d4df4da4b2db802574f36f0e075dd4f60583b7dde7a9b49d9fe4f94613fff918"
+      },
+      {
+        "path": "tests/builder/hidden_args.rs",
+        "sha256": "66af5390fc43414dcf3fc9351db8641ce009ce42c757759ab732e21fda6edd42"
+      },
+      {
+        "path": "tests/builder/ignore_errors.rs",
+        "sha256": "eb447436db723ba8490d95f96d2855ed06edb5d489e381f8f542a6275cc0c029"
+      },
+      {
+        "path": "tests/builder/indices.rs",
+        "sha256": "a94bd441991f7fdce69646433cd9e9e3b3226e0c4dc58ee911c141d4b427ccc2"
+      },
+      {
+        "path": "tests/builder/macros.rs",
+        "sha256": "1720e87993b3573d58fe5fb712a999a5e4d16e4a71b7a071de62712fbcbd99c9"
+      },
+      {
+        "path": "tests/builder/main.rs",
+        "sha256": "f7b8884aa3f16b2d6dd6be0479bdd93f8e6d6ee91b8cd62b890c152576858b58"
+      },
+      {
+        "path": "tests/builder/multiple_occurrences.rs",
+        "sha256": "0f6ea30291f0b52a31bcc29ba32e86223cde223bce3dd26846f2d9187beca991"
+      },
+      {
+        "path": "tests/builder/multiple_values.rs",
+        "sha256": "7d6611b7b2ad6af34bed104d4b4cb4cc4c576d41fb75709b372868f9924c5a3b"
+      },
+      {
+        "path": "tests/builder/occurrences.rs",
+        "sha256": "6ceb60c4687ad6498ca5a6ce679354aa00ce08cd0630567d02c7b01346b694f5"
+      },
+      {
+        "path": "tests/builder/opts.rs",
+        "sha256": "c56ad66c864961116cbf7aa8a35c3da5f202fb68c9850db1ae8001221848ecba"
+      },
+      {
+        "path": "tests/builder/positionals.rs",
+        "sha256": "b49b4398483b0168b6b23886e3042a0cc394712c21b38d34774cfbc59918c7e6"
+      },
+      {
+        "path": "tests/builder/posix_compatible.rs",
+        "sha256": "654ac09874933980caf7093ff1638518051bf4d12cbaca22e04bf63f11456455"
+      },
+      {
+        "path": "tests/builder/possible_values.rs",
+        "sha256": "6a0c4f441d291fa82be40f5daa9dae4419ed8e92b04a128d46acf24075dc7de1"
+      },
+      {
+        "path": "tests/builder/propagate_globals.rs",
+        "sha256": "c03d359b86f7fb2ae39979188fc6e0d49837651b392d9bad0636fc5425e0fd26"
+      },
+      {
+        "path": "tests/builder/require.rs",
+        "sha256": "d6748c5f5b0e5378264ce794dd8c0868b3b0e52abbef55941a577545e7e14f16"
+      },
+      {
+        "path": "tests/builder/subcommands.rs",
+        "sha256": "8504f08d61dbbbba9ec9f083861ec94295c364efded64e754e5e00ab71c2c9b1"
+      },
+      {
+        "path": "tests/builder/template_help.rs",
+        "sha256": "7aa6d21093c8aca3c30139e5a1abfa043cfad406738e357378b8b6ca34ecf54b"
+      },
+      {
+        "path": "tests/builder/tests.rs",
+        "sha256": "4855771d1f390e1788ff1a901f33b353c0315caf027ada2a00e1c553fad8c2f3"
+      },
+      {
+        "path": "tests/builder/unicode.rs",
+        "sha256": "95b43e7e32637ad7cabea97fa00cafaa356006a77ed5f996d883287e42e4b88b"
+      },
+      {
+        "path": "tests/builder/unique_args.rs",
+        "sha256": "afc9092aea04628ed4887ea1380936ecd5c483a4a7058b2e48dd4200542f95ee"
+      },
+      {
+        "path": "tests/builder/utf16.rs",
+        "sha256": "bbcc6c30d61373e621ee01cd7dd95a1486cdb1f4a3643b9af9b16d8b2edd7fe4"
+      },
+      {
+        "path": "tests/builder/utf8.rs",
+        "sha256": "7ddd19605de61ac6603e748a6368d6634fbda7905c2dde4540b53b0fde9d1111"
+      },
+      {
+        "path": "tests/builder/utils.rs",
+        "sha256": "504a8bd610b068694f17d420a9f20e23d63c579697f2d08d9558b03e15fd8837"
+      },
+      {
+        "path": "tests/builder/version.rs",
+        "sha256": "ef311d2caac17ebd5a340dfd2341874cf52563a0040cc63c5b1de205c490de95"
+      },
+      {
+        "path": "tests/derive/app_name.rs",
+        "sha256": "8937264b606303d6c2036792c4970059697f026735c00e7a17a4217f79612392"
+      },
+      {
+        "path": "tests/derive/arguments.rs",
+        "sha256": "fcb2ec2042e6a3b87be93f288c2b189b77427681288c7334fb87e81dbb90722e"
+      },
+      {
+        "path": "tests/derive/author_version_about.rs",
+        "sha256": "c584e3f6a95c3901868e813538d952af5b2aa51116af4e0b3c53b1c390958867"
+      },
+      {
+        "path": "tests/derive/basic.rs",
+        "sha256": "6c9af176b82ef7d35769b9bd5782292609d57e71f79346563607c68e853fc3fe"
+      },
+      {
+        "path": "tests/derive/boxed.rs",
+        "sha256": "49481e9fbee058547bf309e31f2a5633c6c8f261bc648cedf7560e4f08eab022"
+      },
+      {
+        "path": "tests/derive/custom_string_parsers.rs",
+        "sha256": "3364e66b14f4b1bb48cd54f27113adb6d0e85fb53028cbe4000d17daab13f8aa"
+      },
+      {
+        "path": "tests/derive/default_value.rs",
+        "sha256": "de10ef0db5641ee1f9aad03d52fcee2155c422803e6868d14d0efb32099686e3"
+      },
+      {
+        "path": "tests/derive/defer.rs",
+        "sha256": "6d6a8bcb8dfe695140bfd56b464a1839da1b6b98811dfe1345a4e3028de3cda1"
+      },
+      {
+        "path": "tests/derive/deny_warnings.rs",
+        "sha256": "a981b6f6867ac5c302b3f9e3655440dba644460e490226bd13498d17f4d9c65d"
+      },
+      {
+        "path": "tests/derive/doc_comments_help.rs",
+        "sha256": "479f152fa15c2f5224b62af33acc22466b79ac33a7acb1c1cfe4dc08ef0c20a6"
+      },
+      {
+        "path": "tests/derive/explicit_name_no_renaming.rs",
+        "sha256": "488b9c819bb174533920c66ef8f78dfe9cc91ffa9db64f9e8f580c575aed9567"
+      },
+      {
+        "path": "tests/derive/flags.rs",
+        "sha256": "c4bdfcb70df8cb1e06ecc2fa709974169166e924cd1da39de5323b3984d90edf"
+      },
+      {
+        "path": "tests/derive/flatten.rs",
+        "sha256": "1746485ed28f4c76079bdf3b81d55ae973d360887d2bb2e52ba9510a2b766251"
+      },
+      {
+        "path": "tests/derive/generic.rs",
+        "sha256": "eb7de6597d8e4e4044d6eaf8c8b9ee4ee4bdea23249acc30d1113f1d87bd0418"
+      },
+      {
+        "path": "tests/derive/groups.rs",
+        "sha256": "3ff352572a367df0566c004008033de08f4a2e8d7aaae7d9c0b944bc5a97ba92"
+      },
+      {
+        "path": "tests/derive/help.rs",
+        "sha256": "dc3c6c92e309e31ed2f294da20be59505a4881bf7a4478fb17735e41027d95e4"
+      },
+      {
+        "path": "tests/derive/issues.rs",
+        "sha256": "bf47e8e958f95623b7c334b4b1f3d5671948972f16c9e7d6dcdfe5e639619ba2"
+      },
+      {
+        "path": "tests/derive/macros.rs",
+        "sha256": "2d09d13edddb3fb9be698a4a5008393190c887269dbb94df4a7f2b02b536f987"
+      },
+      {
+        "path": "tests/derive/main.rs",
+        "sha256": "ec6c1b906b370595522926ed74cdddceeccb4338a512c9c7414620cdf45a8f55"
+      },
+      {
+        "path": "tests/derive/markdown.rs",
+        "sha256": "d08ded10e740434c9c46c408ff116ff97cb02d6199f5bccb07fe5073015a61c3"
+      },
+      {
+        "path": "tests/derive/naming.rs",
+        "sha256": "0f4108207db6d25005e8036c3bb2c5a13179c657dd62e647e375b64702954417"
+      },
+      {
+        "path": "tests/derive/nested_subcommands.rs",
+        "sha256": "ccfb50714e2d04d145cff3e9f071e8c455e9c8cf3762f8cb5a9c8a5f99b5d89b"
+      },
+      {
+        "path": "tests/derive/non_literal_attributes.rs",
+        "sha256": "50719ca7ea39b83b6c50f8194bc11107b0432b89e760880c6859045c7ad2de4a"
+      },
+      {
+        "path": "tests/derive/occurrences.rs",
+        "sha256": "72cc87c20dbdce136794ba3b0503ca0cadf1218e63048b70c0361ffa5e40dcb3"
+      },
+      {
+        "path": "tests/derive/options.rs",
+        "sha256": "848a93f1f1f9b18efcf56bf0f43ef6a08c864ec8b584ee2fb27d3b5b66b06244"
+      },
+      {
+        "path": "tests/derive/privacy.rs",
+        "sha256": "270411ff92d2b341135585238d61c2f09df34522c450d47ad912793f037e8434"
+      },
+      {
+        "path": "tests/derive/raw_bool_literal.rs",
+        "sha256": "9d6a8ffe25a851b2ef112d996fb323b1bb15c578841041a33fbc4cf2b91b1f64"
+      },
+      {
+        "path": "tests/derive/raw_idents.rs",
+        "sha256": "fdc48569ee1d3399aa983fd7c0a893798a1ffdb9e7f9ff006d6a8e14bde590d0"
+      },
+      {
+        "path": "tests/derive/rename_all_env.rs",
+        "sha256": "e7f95e492e60bd47bef97eecbd87c7781fc404b9412d86c8d4e6408884c8459d"
+      },
+      {
+        "path": "tests/derive/skip.rs",
+        "sha256": "d5dcf76d33db10a979974aae32506bb7b31092cbddb5ea6382ad15ce3571798c"
+      },
+      {
+        "path": "tests/derive/subcommands.rs",
+        "sha256": "2b7ed07abaa53230e24de9b9d8658f3adb2ff3c66c2b8cf43ec1ae2128ad52b7"
+      },
+      {
+        "path": "tests/derive/type_alias_regressions.rs",
+        "sha256": "509c0b4ac82af719b84e8c8ba768231362aa78b3593eebaf7bbcbb49511df127"
+      },
+      {
+        "path": "tests/derive/utf8.rs",
+        "sha256": "f145567abd83640c4d0f84820043f0bccf69f809785dd18d1d37e8e7b391c78a"
+      },
+      {
+        "path": "tests/derive/utils.rs",
+        "sha256": "9035ea3a8e9c988d31ebbbf6cd7050e2a426ef4960ec1361f8f04d0c0e8acbde"
+      },
+      {
+        "path": "tests/derive/value_enum.rs",
+        "sha256": "a2bbf57d812503d423e86de498d681a69d309e74d026aa4b7d885d1a62eacdc2"
+      },
+      {
+        "path": "tests/derive_ui.rs",
+        "sha256": "f1fbc4caa2893666564cff73b4ae2e3b09fdf385905514033c620795e5c1f1cb"
+      },
+      {
+        "path": "tests/derive_ui/bool_value_enum.rs",
+        "sha256": "b4c91607d484cdc9564f3f4f6ae41775143a7e74ca585e2c1e30850f6500ede9"
+      },
+      {
+        "path": "tests/derive_ui/clap_empty_attr.rs",
+        "sha256": "42ec249e1d2b61059ae1e16f8dbfb2609b185fc7aae45a424c94752a084d52c8"
+      },
+      {
+        "path": "tests/derive_ui/default_value_t_invalid.rs",
+        "sha256": "32d68c2ebb8704d4fe1f528a039b9c79a848b70fcb9c6d8c6096c2628ffd446e"
+      },
+      {
+        "path": "tests/derive_ui/default_values_t_invalid.rs",
+        "sha256": "c079c8d0ad557889073357ab24f023aa232e3313c37c992f8342d8e4b6192ec3"
+      },
+      {
+        "path": "tests/derive_ui/defer_field.rs",
+        "sha256": "99344a41700af8cc8073f753c85a231fd8ec76cc17ebd91a81149df58dd464b5"
+      },
+      {
+        "path": "tests/derive_ui/defer_flatten.rs",
+        "sha256": "f8cad188ea6e1a9d6227b8c160b12371922a057af34b4327ad59f92fd3f7599b"
+      },
+      {
+        "path": "tests/derive_ui/defer_missing_value.rs",
+        "sha256": "6f63c427e3567ec6e00d9435dc19ccf181ff487ef47942f7e477c2119b044da3"
+      },
+      {
+        "path": "tests/derive_ui/defer_struct.rs",
+        "sha256": "a78920f9ee5a39d8dcbc863af32eb164279734ff4dcc0cc0798e6d084025fc2f"
+      },
+      {
+        "path": "tests/derive_ui/defer_value.rs",
+        "sha256": "b558742590426ecd7ab7ef9f6e81b0f81dbd3428803524afed0d23aa9ad18f1c"
+      },
+      {
+        "path": "tests/derive_ui/defer_variant.rs",
+        "sha256": "1480889b547489622e7f5e14cae6192c6132d3f51e5b3e0d0f1cc218d584bc6e"
+      },
+      {
+        "path": "tests/derive_ui/enum_flatten.rs",
+        "sha256": "013725a5251fd9d213985aedc9ddc5cb710ce824af09fa624f6a2465a9b8347f"
+      },
+      {
+        "path": "tests/derive_ui/enum_variant_not_args.rs",
+        "sha256": "9f8aac0861600d12c8615be057ff02bed87f851f5d52325aada3523f0f1b7d65"
+      },
+      {
+        "path": "tests/derive_ui/external_subcommand_misuse.rs",
+        "sha256": "49cf6dfa60375da5a5fce8fafab82c8c3f421832c02086ecb0f749a8944bd27e"
+      },
+      {
+        "path": "tests/derive_ui/external_subcommand_wrong_type.rs",
+        "sha256": "75244e2d4057b7c01f589ba90b9a6a124c4cfadefb2138e2cffb1c6e4b745d20"
+      },
+      {
+        "path": "tests/derive_ui/flatten_and_methods.rs",
+        "sha256": "15209cd6d1eafce7e88ffb055659b0555af8d858c5025343e4e0f4d243171af3"
+      },
+      {
+        "path": "tests/derive_ui/flatten_enum_in_struct.rs",
+        "sha256": "a49adc6fb05ac58b019d23b188cd8141fb4ad8f2eca9b176a890857ee2e1f8a8"
+      },
+      {
+        "path": "tests/derive_ui/flatten_struct_in_enum.rs",
+        "sha256": "6f4a5bebdcb7cb2f11627dd7a197ec01bd21e9be0b3240b1e4f12eb02cdab66d"
+      },
+      {
+        "path": "tests/derive_ui/group_name_attribute.rs",
+        "sha256": "b7cb7ca23745d918fc277d0e09b067c9e93fbab889f298ee5e0438a07c3ab59a"
+      },
+      {
+        "path": "tests/derive_ui/multiple_external_subcommand.rs",
+        "sha256": "3a55ba17fda4856a86834c6921d9590c2b64812707366998644114f1ed11b1ae"
+      },
+      {
+        "path": "tests/derive_ui/non_existent_attr.rs",
+        "sha256": "a7e2fd19e92eb93203fb142ad7a20eb8ed8791603718b9642fa8e924f38cd500"
+      },
+      {
+        "path": "tests/derive_ui/rename_all_non_literal_expr.rs",
+        "sha256": "23e403a8cacfdf6c54680db3d865f1330ed85e2d937e03c26903bb5aa8818381"
+      },
+      {
+        "path": "tests/derive_ui/rename_all_wrong_casing.rs",
+        "sha256": "50cba80f5603be43b14d35ac3171512448935872a5320ed64ece256c6acdef62"
+      },
+      {
+        "path": "tests/derive_ui/skip_flatten.rs",
+        "sha256": "fb92c71e6df688e798f89b5bd65e36bc8263efd2a72aadb468276c35de4ab3e9"
+      },
+      {
+        "path": "tests/derive_ui/skip_subcommand.rs",
+        "sha256": "ccb826d6f8db9c6acf6e6da57544acbf04ebe70a42b1ba1ec962e481c9947a1b"
+      },
+      {
+        "path": "tests/derive_ui/skip_with_other_options.rs",
+        "sha256": "a3320251fbc4d8f2fb997500bb5c27901ba775b22342de53441f02c54b43cc5c"
+      },
+      {
+        "path": "tests/derive_ui/skip_without_default.rs",
+        "sha256": "ce6670e7faab6c02062d64cd0c1970ab8af212bdea238105b4661e3f72b1647a"
+      },
+      {
+        "path": "tests/derive_ui/struct_subcommand.rs",
+        "sha256": "cb2a981a099053b15949edfef6dbc61d82768c538212b49e434e1ac9ab7fb9f0"
+      },
+      {
+        "path": "tests/derive_ui/subcommand_and_flatten.rs",
+        "sha256": "3dcf0477e43cab7790b19031c4040c60118d978c70a29026166e8a282ae38c5e"
+      },
+      {
+        "path": "tests/derive_ui/subcommand_and_methods.rs",
+        "sha256": "19fccfb1d3b2935d0bcb6847a6d13ae4a300dae5b4e5455a51e26c3e52bf5c7c"
+      },
+      {
+        "path": "tests/derive_ui/subcommand_on_struct.rs",
+        "sha256": "61c73517ee96e284c3d97d385ed0dd27bb549e7e7febe3ec0298cf772c6547ac"
+      },
+      {
+        "path": "tests/derive_ui/subcommand_opt_opt.rs",
+        "sha256": "6d74e540dc158a29021271a4a7c5ce1fa2a9b91bec1c60a706b227e3d1b83c1b"
+      },
+      {
+        "path": "tests/derive_ui/subcommand_opt_vec.rs",
+        "sha256": "81322aac3390a77dfec3efa2f0f65770955dea590fb1e949efe2a9575f80116e"
+      },
+      {
+        "path": "tests/derive_ui/tuple_struct.rs",
+        "sha256": "286d528ac02251fce382324b1740b4a10e5d216aadc93c6c3048724978038358"
+      },
+      {
+        "path": "tests/derive_ui/value_enum_non_unit.rs",
+        "sha256": "83005ee2ef66b0b64d13ee573312a9c307d58de830375236cbdcb275a354319b"
+      },
+      {
+        "path": "tests/derive_ui/value_enum_on_struct.rs",
+        "sha256": "bebd9b74f8945afa2427ef21e22a34bb639a1a18c6f54628ea9965462b1415de"
+      },
+      {
+        "path": "tests/derive_ui/value_parser_unsupported.rs",
+        "sha256": "0d7ca5a80e08e2d657a522307fe78b5e950c81f7d0f6433e35de3dbf4f0a547e"
+      },
+      {
+        "path": "tests/examples.rs",
+        "sha256": "8f19ba47fbf2b0d1e29442717270f498af942bfe553eff432d0557f0a5e6fb43"
+      },
+      {
+        "path": "tests/macros.rs",
+        "sha256": "6f5f968bf6b71e8e6e9b31d8b263f063b72e5b967115d01bf5f87580a9307c27"
+      },
+      {
+        "path": "tests/ui.rs",
+        "sha256": "235a80f05da1e636d5a97024995f6f161c6d7a7a7482a29e617f53858e4b8f80"
+      }
+    ]
+  }
+}

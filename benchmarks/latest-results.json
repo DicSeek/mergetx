@@ -1,0 +1,847 @@
+{
+  "case_count": 80,
+  "false_conflict_resolution_rate": 1.0,
+  "gate_1_accepted": false,
+  "git_false_conflict_count": 60,
+  "mismatches": 0,
+  "real_corpus_cases": 40,
+  "real_corpus_source_bytes_bundled": false,
+  "real_repository_oracle": {
+    "checks": [
+      {
+        "command": [
+          "check",
+          "--workspace",
+          "--all-targets",
+          "--locked"
+        ],
+        "elapsed_ms": 12444,
+        "passed": true,
+        "stderr_tail": "fg-if v1.0.5\n    Checking typenum v1.20.1\n    Checking once_cell v1.21.4\n   Compiling find-msvc-tools v0.1.16\n   Compiling shlex v2.0.1\n    Checking utf8parse v0.2.2\n    Checking once_cell_polyfill v1.70.2\n   Compiling windows_x86_64_msvc v0.52.6\n   Compiling autocfg v1.5.1\n   Compiling vcpkg v0.2.15\n   Compiling getrandom v0.4.3\n   Compiling pkg-config v0.3.34\n    Checking regex-syntax v0.8.12\n    Checking pin-project-lite v0.2.18\n    Checking anstyle v1.0.15\n    Checking hashbrown v0.17.2\n    Checking foldhash v0.1.5\n    Checking is_terminal_polyfill v1.70.2\n    Checking log v0.4.35\n    Checking equivalent v1.0.3\n    Checking colorchoice v1.0.6\n   Compiling zmij v1.0.23\n    Checking smallvec v1.16.6\n    Checking clap_lex v1.1.2\n    Checking windows-sys v0.61.2\n    Checking toml_write v0.1.2\n    Checking anstyle-parse v1.0.1\n   Compiling serde_json v1.0.154\n    Checking lazy_static v1.5.1\n   Compiling heck v0.5.0\n    Checking bytes v1.12.2\n    Checking winnow v0.7.15\n    Checking strsim v0.11.1\n    Checking tracing-core v0.1.36\n    Checking hashbrown v0.15.5\n   Compiling thiserror v2.0.21\n    Checking thread_local v1.1.10\n    Checking bitflags v2.13.2\n    Checking sharded-slab v0.1.7\n    Checking itoa v1.0.19\n    Checking futures-sink v0.3.34\n    Checking fallible-streaming-iterator v0.1.9\n    Checking fallible-iterator v0.3.0\n   Compiling generic-array v0.14.7\n    Checking cpufeatures v0.2.17\n    Checking futures-core v0.3.34\n    Checking hex v0.4.3\n    Checking fastrand v2.5.0\n    Checking aho-corasick v1.1.5\n   Compiling cc v1.12.0\n   Compiling num-traits v0.2.19\n    Checking bstr v1.14.0\n    Checking tracing-log v0.2.0\n    Checking indexmap v2.14.2\n    Checking hashlink v0.10.0\n    Checking windows-targets v0.52.6\n    Checking uuid v1.29.3\n    Checking windows-sys v0.59.0\n   Compiling syn v3.0.10\n   Compiling syn v2.0.119\n    Checking block-buffer v0.10.4\n    Checking crypto-common v0.1.7\n    Checking regex-automata v0.4.19\n    Checking digest v0.10.7\n    Checking sha2 v0.10.9\n   Compiling libsqlite3-sys v0.35.0\n    Checking anstyle-query v1.1.6\n    Checking anstyle-wincon v3.0.12\n    Checking mio v1.2.5\n    Checking nu-ansi-term v0.50.3\n    Checking tempfile v3.27.0\n    Checking anstream v1.0.1\n    Checking clap_builder v4.6.10\n    Checking matchers v0.2.0\n    Checking globset v0.4.22\n   Compiling serde_derive v1.0.229\n   Compiling tokio-macros v2.7.2\n   Compiling thiserror-impl v2.0.21\n   Compiling clap_derive v4.6.9\n    Checking tokio v1.54.1\n    Checking rusqlite v0.37.0\n   Compiling tracing-attributes v0.1.31\n    Checking clap v4.6.10\n    Checking tracing v0.1.44\n    Checking tracing-subscriber v0.3.23\n    Checking serde_spanned v0.6.9\n    Checking toml_datetime v0.6.11\n    Checking chrono v0.4.45\n    Checking toml_edit v0.22.27\n    Checking tokio-util v0.7.20\n    Checking toml v0.8.23\n    Checking orch-runtime v0.1.0 (<mergetx-root>\\target\\orch-runtime-oracle)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.36s\n"
+      },
+      {
+        "command": [
+          "test",
+          "--workspace",
+          "--locked"
+        ],
+        "elapsed_ms": 48925,
+        "passed": true,
+        "stderr_tail": "or v2.0.21\n   Compiling hex v0.4.3\n   Compiling fastrand v2.5.0\n   Compiling aho-corasick v1.1.5\n   Compiling bstr v1.14.0\n   Compiling tracing v0.1.44\n   Compiling tracing-log v0.2.0\n   Compiling indexmap v2.14.2\n   Compiling hashlink v0.10.0\n   Compiling generic-array v0.14.7\n   Compiling rusqlite v0.37.0\n   Compiling block-buffer v0.10.4\n   Compiling crypto-common v0.1.7\n   Compiling regex-automata v0.4.19\n   Compiling digest v0.10.7\n   Compiling sha2 v0.10.9\n   Compiling anstyle-wincon v3.0.12\n   Compiling anstyle-query v1.1.6\n   Compiling mio v1.2.5\n   Compiling nu-ansi-term v0.50.3\n   Compiling tempfile v3.27.0\n   Compiling serde v1.0.229\n   Compiling serde_json v1.0.154\n   Compiling anstream v1.0.1\n   Compiling clap_builder v4.6.10\n   Compiling tokio v1.54.1\n   Compiling serde_spanned v0.6.9\n   Compiling toml_datetime v0.6.11\n   Compiling chrono v0.4.45\n   Compiling toml_edit v0.22.27\n   Compiling matchers v0.2.0\n   Compiling globset v0.4.22\n   Compiling tracing-subscriber v0.3.23\n   Compiling clap v4.6.10\n   Compiling toml v0.8.23\n   Compiling tokio-util v0.7.20\n   Compiling orch-runtime v0.1.0 (<mergetx-root>\\target\\orch-runtime-oracle)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.49s\n     Running unittests src\\lib.rs (\\\\?\\<benchmark-temp-root>\\cargo-target\\debug\\build\\orch-runtime\\6eeedb960af760f6\\out\\orch_runtime-6eeedb960af760f6.exe)\n     Running unittests src\\main.rs (\\\\?\\<benchmark-temp-root>\\cargo-target\\debug\\build\\orch-runtime\\54a329b6dc1349c8\\out\\orch-54a329b6dc1349c8.exe)\n     Running tests\\executors_e2e_m1.rs (\\\\?\\<benchmark-temp-root>\\cargo-target\\debug\\build\\orch-runtime\\ebda37b57151eb30\\out\\executors_e2e_m1-ebda37b57151eb30.exe)\n     Running tests\\m2_ch7_e2e_ledger.rs (\\\\?\\<benchmark-temp-root>\\cargo-target\\debug\\build\\orch-runtime\\e4b65abc8c9076af\\out\\m2_ch7_e2e_ledger-e4b65abc8c9076af.exe)\n     Running tests\\m2_dag_inheritance.rs (\\\\?\\<benchmark-temp-root>\\cargo-target\\debug\\build\\orch-runtime\\341ea85f21277154\\out\\m2_dag_inheritance-341ea85f21277154.exe)\n     Running tests\\m2_parallel_mutex.rs (\\\\?\\<benchmark-temp-root>\\cargo-target\\debug\\build\\orch-runtime\\29ba78b7962b59bf\\out\\m2_parallel_mutex-29ba78b7962b59bf.exe)\n     Running tests\\m2_review_breaker.rs (\\\\?\\<benchmark-temp-root>\\cargo-target\\debug\\build\\orch-runtime\\ec8f3f40b82b9a70\\out\\m2_review_breaker-ec8f3f40b82b9a70.exe)\n     Running tests\\mcp_cli_m1.rs (\\\\?\\<benchmark-temp-root>\\cargo-target\\debug\\build\\orch-runtime\\5b417de4c5622452\\out\\mcp_cli_m1-5b417de4c5622452.exe)\n     Running tests\\platform_git_acceptance.rs (\\\\?\\<benchmark-temp-root>\\cargo-target\\debug\\build\\orch-runtime\\f6ee7efd4fe8861b\\out\\platform_git_acceptance-f6ee7efd4fe8861b.exe)\n   Doc-tests orch_runtime\n"
+      }
+    ],
+    "status": "executed"
+  },
+  "rows": [
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 63,
+      "git_text_merge_passed": true,
+      "id": "function-0",
+      "tier0_median_ms": 0.2209,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 62,
+      "git_text_merge_passed": false,
+      "id": "methods-0",
+      "tier0_median_ms": 0.2757,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 62,
+      "git_text_merge_passed": false,
+      "id": "additions-0",
+      "tier0_median_ms": 0.12229999999999999,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 82,
+      "git_text_merge_passed": false,
+      "id": "imports-0",
+      "tier0_median_ms": 0.13620000000000002,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 60,
+      "git_text_merge_passed": false,
+      "id": "module-0",
+      "tier0_median_ms": 0.25880000000000003,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "conflict",
+      "corpus": "synthetic",
+      "expected": "conflict",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "write-write-0",
+      "tier0_median_ms": 0.0602,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "conflict",
+      "corpus": "synthetic",
+      "expected": "conflict",
+      "git_elapsed_ms": 72,
+      "git_text_merge_passed": false,
+      "id": "fields-0",
+      "tier0_median_ms": 0.06899999999999999,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "opaque_fallback",
+      "corpus": "synthetic",
+      "expected": "opaque_fallback",
+      "git_elapsed_ms": 62,
+      "git_text_merge_passed": true,
+      "id": "opaque-0",
+      "tier0_median_ms": 0.0697,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 62,
+      "git_text_merge_passed": true,
+      "id": "function-1",
+      "tier0_median_ms": 0.2257,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 70,
+      "git_text_merge_passed": false,
+      "id": "methods-1",
+      "tier0_median_ms": 0.26899999999999996,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "additions-1",
+      "tier0_median_ms": 0.1185,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 62,
+      "git_text_merge_passed": false,
+      "id": "imports-1",
+      "tier0_median_ms": 0.13540000000000002,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 71,
+      "git_text_merge_passed": false,
+      "id": "module-1",
+      "tier0_median_ms": 0.24850000000000003,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "conflict",
+      "corpus": "synthetic",
+      "expected": "conflict",
+      "git_elapsed_ms": 62,
+      "git_text_merge_passed": false,
+      "id": "write-write-1",
+      "tier0_median_ms": 0.0628,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "conflict",
+      "corpus": "synthetic",
+      "expected": "conflict",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "fields-1",
+      "tier0_median_ms": 0.0711,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "opaque_fallback",
+      "corpus": "synthetic",
+      "expected": "opaque_fallback",
+      "git_elapsed_ms": 72,
+      "git_text_merge_passed": true,
+      "id": "opaque-1",
+      "tier0_median_ms": 0.0673,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": true,
+      "id": "function-2",
+      "tier0_median_ms": 0.2235,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "methods-2",
+      "tier0_median_ms": 0.2707,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 70,
+      "git_text_merge_passed": false,
+      "id": "additions-2",
+      "tier0_median_ms": 0.1207,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 62,
+      "git_text_merge_passed": false,
+      "id": "imports-2",
+      "tier0_median_ms": 0.1929,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 64,
+      "git_text_merge_passed": false,
+      "id": "module-2",
+      "tier0_median_ms": 0.2587,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "conflict",
+      "corpus": "synthetic",
+      "expected": "conflict",
+      "git_elapsed_ms": 72,
+      "git_text_merge_passed": false,
+      "id": "write-write-2",
+      "tier0_median_ms": 0.06820000000000001,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "conflict",
+      "corpus": "synthetic",
+      "expected": "conflict",
+      "git_elapsed_ms": 60,
+      "git_text_merge_passed": false,
+      "id": "fields-2",
+      "tier0_median_ms": 0.0768,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "opaque_fallback",
+      "corpus": "synthetic",
+      "expected": "opaque_fallback",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": true,
+      "id": "opaque-2",
+      "tier0_median_ms": 0.07160000000000001,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 60,
+      "git_text_merge_passed": true,
+      "id": "function-3",
+      "tier0_median_ms": 0.22130000000000002,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "methods-3",
+      "tier0_median_ms": 0.26739999999999997,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "additions-3",
+      "tier0_median_ms": 0.12210000000000001,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "imports-3",
+      "tier0_median_ms": 0.1474,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 63,
+      "git_text_merge_passed": false,
+      "id": "module-3",
+      "tier0_median_ms": 0.2376,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "conflict",
+      "corpus": "synthetic",
+      "expected": "conflict",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "write-write-3",
+      "tier0_median_ms": 0.0601,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "conflict",
+      "corpus": "synthetic",
+      "expected": "conflict",
+      "git_elapsed_ms": 60,
+      "git_text_merge_passed": false,
+      "id": "fields-3",
+      "tier0_median_ms": 0.0691,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "opaque_fallback",
+      "corpus": "synthetic",
+      "expected": "opaque_fallback",
+      "git_elapsed_ms": 64,
+      "git_text_merge_passed": true,
+      "id": "opaque-3",
+      "tier0_median_ms": 0.0686,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 82,
+      "git_text_merge_passed": true,
+      "id": "function-4",
+      "tier0_median_ms": 0.2551,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 68,
+      "git_text_merge_passed": false,
+      "id": "methods-4",
+      "tier0_median_ms": 0.2948,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 60,
+      "git_text_merge_passed": false,
+      "id": "additions-4",
+      "tier0_median_ms": 0.12129999999999999,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "imports-4",
+      "tier0_median_ms": 0.1351,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "module-4",
+      "tier0_median_ms": 0.2351,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "conflict",
+      "corpus": "synthetic",
+      "expected": "conflict",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "write-write-4",
+      "tier0_median_ms": 0.0614,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "conflict",
+      "corpus": "synthetic",
+      "expected": "conflict",
+      "git_elapsed_ms": 70,
+      "git_text_merge_passed": false,
+      "id": "fields-4",
+      "tier0_median_ms": 0.0702,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "opaque_fallback",
+      "corpus": "synthetic",
+      "expected": "opaque_fallback",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": true,
+      "id": "opaque-4",
+      "tier0_median_ms": 0.0669,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 62,
+      "git_text_merge_passed": false,
+      "id": "src-config-0",
+      "tier0_median_ms": 32.3961,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "src-config-1",
+      "tier0_median_ms": 31.938000000000002,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 62,
+      "git_text_merge_passed": false,
+      "id": "src-config-2",
+      "tier0_median_ms": 31.5383,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 73,
+      "git_text_merge_passed": false,
+      "id": "src-config-3",
+      "tier0_median_ms": 31.988799999999998,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 74,
+      "git_text_merge_passed": false,
+      "id": "src-config-4",
+      "tier0_median_ms": 32.847300000000004,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 75,
+      "git_text_merge_passed": false,
+      "id": "src-domain-paths-0",
+      "tier0_median_ms": 4.3331,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 72,
+      "git_text_merge_passed": false,
+      "id": "src-domain-paths-1",
+      "tier0_median_ms": 4.1149000000000004,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 62,
+      "git_text_merge_passed": false,
+      "id": "src-domain-paths-2",
+      "tier0_median_ms": 4.153,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 66,
+      "git_text_merge_passed": false,
+      "id": "src-domain-paths-3",
+      "tier0_median_ms": 3.9179999999999997,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 79,
+      "git_text_merge_passed": false,
+      "id": "src-domain-paths-4",
+      "tier0_median_ms": 3.922,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 65,
+      "git_text_merge_passed": false,
+      "id": "src-executors-codex-parser-0",
+      "tier0_median_ms": 20.757,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 73,
+      "git_text_merge_passed": false,
+      "id": "src-executors-codex-parser-1",
+      "tier0_median_ms": 20.935599999999997,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 72,
+      "git_text_merge_passed": false,
+      "id": "src-executors-codex-parser-2",
+      "tier0_median_ms": 20.8232,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 65,
+      "git_text_merge_passed": false,
+      "id": "src-executors-codex-parser-3",
+      "tier0_median_ms": 19.8571,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 62,
+      "git_text_merge_passed": false,
+      "id": "src-executors-codex-parser-4",
+      "tier0_median_ms": 19.6945,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 62,
+      "git_text_merge_passed": false,
+      "id": "src-executors-gemlatch-receipt-0",
+      "tier0_median_ms": 7.5258,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "src-executors-gemlatch-receipt-1",
+      "tier0_median_ms": 7.6174,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 63,
+      "git_text_merge_passed": false,
+      "id": "src-executors-gemlatch-receipt-2",
+      "tier0_median_ms": 7.636,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "src-executors-gemlatch-receipt-3",
+      "tier0_median_ms": 7.3790000000000004,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 64,
+      "git_text_merge_passed": false,
+      "id": "src-executors-gemlatch-receipt-4",
+      "tier0_median_ms": 7.4860999999999995,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 62,
+      "git_text_merge_passed": false,
+      "id": "src-git-mod-0",
+      "tier0_median_ms": 85.62790000000001,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 63,
+      "git_text_merge_passed": false,
+      "id": "src-git-mod-1",
+      "tier0_median_ms": 85.9924,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "src-git-mod-2",
+      "tier0_median_ms": 92.2105,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 62,
+      "git_text_merge_passed": false,
+      "id": "src-git-mod-3",
+      "tier0_median_ms": 85.5413,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 101,
+      "git_text_merge_passed": false,
+      "id": "src-git-mod-4",
+      "tier0_median_ms": 84.68539999999999,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 83,
+      "git_text_merge_passed": false,
+      "id": "src-mcp-mod-0",
+      "tier0_median_ms": 89.0824,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 76,
+      "git_text_merge_passed": false,
+      "id": "src-mcp-mod-1",
+      "tier0_median_ms": 95.2097,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 64,
+      "git_text_merge_passed": false,
+      "id": "src-mcp-mod-2",
+      "tier0_median_ms": 88.1716,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 68,
+      "git_text_merge_passed": false,
+      "id": "src-mcp-mod-3",
+      "tier0_median_ms": 89.05290000000001,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 64,
+      "git_text_merge_passed": false,
+      "id": "src-mcp-mod-4",
+      "tier0_median_ms": 84.229,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 75,
+      "git_text_merge_passed": false,
+      "id": "src-platform-mod-0",
+      "tier0_median_ms": 49.5405,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 61,
+      "git_text_merge_passed": false,
+      "id": "src-platform-mod-1",
+      "tier0_median_ms": 47.6832,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 63,
+      "git_text_merge_passed": false,
+      "id": "src-platform-mod-2",
+      "tier0_median_ms": 46.1966,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 63,
+      "git_text_merge_passed": false,
+      "id": "src-platform-mod-3",
+      "tier0_median_ms": 47.8255,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 73,
+      "git_text_merge_passed": false,
+      "id": "src-platform-mod-4",
+      "tier0_median_ms": 47.2307,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 63,
+      "git_text_merge_passed": false,
+      "id": "src-scheduler-path_mutex-0",
+      "tier0_median_ms": 13.5982,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 72,
+      "git_text_merge_passed": false,
+      "id": "src-scheduler-path_mutex-1",
+      "tier0_median_ms": 13.2034,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 63,
+      "git_text_merge_passed": false,
+      "id": "src-scheduler-path_mutex-2",
+      "tier0_median_ms": 13.7235,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 64,
+      "git_text_merge_passed": false,
+      "id": "src-scheduler-path_mutex-3",
+      "tier0_median_ms": 14.071399999999999,
+      "unchanged_symbol_fidelity": true
+    },
+    {
+      "actual": "merged",
+      "corpus": "real_semi_synthetic",
+      "expected": "merged",
+      "git_elapsed_ms": 65,
+      "git_text_merge_passed": false,
+      "id": "src-scheduler-path_mutex-4",
+      "tier0_median_ms": 13.0942,
+      "unchanged_symbol_fidelity": true
+    }
+  ],
+  "schema_version": 1,
+  "structured_resolved_count": 60,
+  "tier0_per_file_median_ms": 3.9179999999999997,
+  "unmeasured": [
+    "100–500 file incremental latency",
+    "online agent serial baseline A",
+    "agent token cost",
+    "slice compression median against raw diagnostics",
+    "Gate 1 real task distribution fallback rate"
+  ]
+}

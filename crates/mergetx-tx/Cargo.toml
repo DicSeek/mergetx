@@ -1,0 +1,20 @@
+[package]
+name = "mergetx-tx"
+description = "SQLite WAL ledger, isolated integration and Git CAS transactions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+mergetx-core.workspace = true
+mergetx-lang-rust.workspace = true
+mergetx-merge.workspace = true
+mergetx-verify.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+fs2.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,111 @@
+{
+  "provenance": "Synthetic interface-skew fault injections, compiler oracle, 5 classes x 3 variants",
+  "schema_version": 1,
+  "cases": [
+    {
+      "api_upstream": "pub fn build_0(x: u8, y: u8) -> u8 { x + y }",
+      "candidate_callsite": "pub mod api;\npub fn caller() -> u8 { api::build_0(1) }\n",
+      "id": "parameter-0",
+      "expected_code": "E0061",
+      "api_base": "pub fn build_0(x: u8) -> u8 { x }"
+    },
+    {
+      "api_upstream": "pub fn build_0() -> String { String::new() }",
+      "candidate_callsite": "pub mod api;\npub fn caller() -> u8 { api::build_0() }\n",
+      "id": "return_type-0",
+      "expected_code": "E0308",
+      "api_base": "pub fn build_0() -> u8 { 1 }"
+    },
+    {
+      "api_upstream": "pub struct S { pub a: u8, pub b0: u8 }",
+      "candidate_callsite": "pub mod api;\npub fn caller() -> api::S { api::S { a: 1 } }\n",
+      "id": "struct_field-0",
+      "expected_code": "E0063",
+      "api_base": "pub struct S { pub a: u8 }"
+    },
+    {
+      "api_upstream": "pub enum E { A, B0 }",
+      "candidate_callsite": "pub mod api;\npub fn caller(e: api::E) -> u8 { match e { api::E::A => 1 } }\n",
+      "id": "enum_variant-0",
+      "expected_code": "E0004",
+      "api_base": "pub enum E { A }"
+    },
+    {
+      "api_upstream": "fn build_0() -> u8 { 1 }",
+      "candidate_callsite": "pub mod api;\npub fn caller() -> u8 { api::build_0() }\n",
+      "id": "visibility-0",
+      "expected_code": "E0603",
+      "api_base": "pub fn build_0() -> u8 { 1 }"
+    },
+    {
+      "api_upstream": "pub fn build_1(x: u8, y: u8) -> u8 { x + y }",
+      "candidate_callsite": "pub mod api;\npub fn caller() -> u8 { api::build_1(1) }\n",
+      "id": "parameter-1",
+      "expected_code": "E0061",
+      "api_base": "pub fn build_1(x: u8) -> u8 { x }"
+    },
+    {
+      "api_upstream": "pub fn build_1() -> String { String::new() }",
+      "candidate_callsite": "pub mod api;\npub fn caller() -> u8 { api::build_1() }\n",
+      "id": "return_type-1",
+      "expected_code": "E0308",
+      "api_base": "pub fn build_1() -> u8 { 1 }"
+    },
+    {
+      "api_upstream": "pub struct S { pub a: u8, pub b1: u8 }",
+      "candidate_callsite": "pub mod api;\npub fn caller() -> api::S { api::S { a: 1 } }\n",
+      "id": "struct_field-1",
+      "expected_code": "E0063",
+      "api_base": "pub struct S { pub a: u8 }"
+    },
+    {
+      "api_upstream": "pub enum E { A, B1 }",
+      "candidate_callsite": "pub mod api;\npub fn caller(e: api::E) -> u8 { match e { api::E::A => 1 } }\n",
+      "id": "enum_variant-1",
+      "expected_code": "E0004",
+      "api_base": "pub enum E { A }"
+    },
+    {
+      "api_upstream": "fn build_1() -> u8 { 1 }",
+      "candidate_callsite": "pub mod api;\npub fn caller() -> u8 { api::build_1() }\n",
+      "id": "visibility-1",
+      "expected_code": "E0603",
+      "api_base": "pub fn build_1() -> u8 { 1 }"
+    },
+    {
+      "api_upstream": "pub fn build_2(x: u8, y: u8) -> u8 { x + y }",
+      "candidate_callsite": "pub mod api;\npub fn caller() -> u8 { api::build_2(1) }\n",
+      "id": "parameter-2",
+      "expected_code": "E0061",
+      "api_base": "pub fn build_2(x: u8) -> u8 { x }"
+    },
+    {
+      "api_upstream": "pub fn build_2() -> String { String::new() }",
+      "candidate_callsite": "pub mod api;\npub fn caller() -> u8 { api::build_2() }\n",
+      "id": "return_type-2",
+      "expected_code": "E0308",
+      "api_base": "pub fn build_2() -> u8 { 1 }"
+    },
+    {
+      "api_upstream": "pub struct S { pub a: u8, pub b2: u8 }",
+      "candidate_callsite": "pub mod api;\npub fn caller() -> api::S { api::S { a: 1 } }\n",
+      "id": "struct_field-2",
+      "expected_code": "E0063",
+      "api_base": "pub struct S { pub a: u8 }"
+    },
+    {
+      "api_upstream": "pub enum E { A, B2 }",
+      "candidate_callsite": "pub mod api;\npub fn caller(e: api::E) -> u8 { match e { api::E::A => 1 } }\n",
+      "id": "enum_variant-2",
+      "expected_code": "E0004",
+      "api_base": "pub enum E { A }"
+    },
+    {
+      "api_upstream": "fn build_2() -> u8 { 1 }",
+      "candidate_callsite": "pub mod api;\npub fn caller() -> u8 { api::build_2() }\n",
+      "id": "visibility-2",
+      "expected_code": "E0603",
+      "api_base": "pub fn build_2() -> u8 { 1 }"
+    }
+  ]
+}

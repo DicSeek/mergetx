@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "threshold_source": "mergetx-engineering-spec.md v1.0 sections 9 and 10; unchanged thresholds",
+  "gate_1": {
+    "false_conflict_resolution_rate_min": 0.85,
+    "silent_comment_or_attribute_loss_max": 0,
+    "merge_syntax_corruption_max": 0,
+    "api_skew_injections_min": 15,
+    "api_skew_block_rate_min": 1.0,
+    "slice_default_max_bytes": 4096,
+    "slice_median_reduction_min": 0.60,
+    "tier0_incremental_repository_files_min": 100,
+    "tier0_incremental_repository_files_max": 500,
+    "tier0_incremental_median_ms_max_exclusive": 300,
+    "unexpected_fallback_rate_max_exclusive": 0.15,
+    "merger_pivot_fallback_rate": 0.40
+  },
+  "gate_2": {
+    "real_task_groups_min": 10,
+    "wall_clock_median_reduction_vs_serial_min": 0.25,
+    "rework_token_median_reduction_vs_git_min": 0.35,
+    "silent_broken_integration_commits_max": 0
+  },
+  "current_data_limitations": [
+    "Real source workload is semi-synthetic same-anchor independent additions, not representative agent edits.",
+    "Current Tier 0 runner measures per-file merge, not cached incremental repository analysis.",
+    "Online serial and naive-parallel agent baselines are not measured."
+  ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "mergetx-core"
+description = "Protocol and safety contracts for symbol-level merge transactions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

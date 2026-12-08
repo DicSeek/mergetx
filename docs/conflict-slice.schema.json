@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mergetx:conflict-slice:v1",
+  "title": "mergetx ConflictSlice v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "tx_id", "slice_token", "target_ref", "base_oid", "integration_oid", "conflict_class", "conflicts", "compiler_diagnostics", "recompute_contract"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "tx_id": { "type": "string", "minLength": 1 },
+    "slice_token": { "type": "string", "minLength": 1 },
+    "target_ref": { "type": "string", "pattern": "^refs/heads/" },
+    "base_oid": { "$ref": "#/$defs/oid" },
+    "integration_oid": { "$ref": "#/$defs/oid" },
+    "conflict_class": { "enum": ["same_symbol_write_write", "cross_symbol_api_skew", "compile_error", "cas_retry_limit"] },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["symbol_key", "reason", "signature_before", "signature_after", "base_snippet", "ours_snippet", "theirs_snippet", "affected_callsites"],
+        "properties": {
+          "symbol_key": { "type": "string" },
+          "reason": { "type": "string" },
+          "signature_before": { "type": ["string", "null"] },
+          "signature_after": { "type": ["string", "null"] },
+          "base_snippet": { "type": ["string", "null"] },
+          "ours_snippet": { "type": ["string", "null"] },
+          "theirs_snippet": { "type": ["string", "null"] },
+          "affected_callsites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["file", "line", "enclosing_symbol", "snippet"],
+              "properties": {
+                "file": { "type": "string" },
+                "line": { "type": "integer", "minimum": 1 },
+                "enclosing_symbol": { "type": ["string", "null"] },
+                "snippet": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "compiler_diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "file", "line", "message"],
+        "properties": {
+          "code": { "type": ["string", "null"] },
+          "file": { "type": ["string", "null"] },
+          "line": { "type": ["integer", "null"], "minimum": 1 },
+          "message": { "type": "string" }
+        }
+      }
+    },
+    "recompute_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed_files", "allowed_symbols", "must_rebase_on_integration_oid", "max_budget_bytes", "truncated"],
+      "properties": {
+        "allowed_files": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "allowed_symbols": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "must_rebase_on_integration_oid": { "$ref": "#/$defs/oid" },
+        "max_budget_bytes": { "type": "integer", "minimum": 1024, "default": 4096 },
+        "truncated": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": { "oid": { "type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$" } },
+  "$comment": "The transport additionally enforces serialized UTF-8 byte length <= recompute_contract.max_budget_bytes. JSON Schema alone cannot express the serialized byte budget or binding to the ledger integration OID."
+}

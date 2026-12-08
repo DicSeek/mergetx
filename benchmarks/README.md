@@ -1,0 +1,13 @@
+# Gate 1 benchmark protocol
+
+`stage1a.json` freezes 40 synthetic three-way outcomes across independent functions, methods, new symbols/imports, write-write conflicts, field/variant conflicts and opaque cases. `api-skew.json` freezes 15 public API changes paired with stale call sites. The integration tests verify the compiler error and assert the integration ref remains at the upstream commit.
+
+`real-stage1a.json` records only the upstream repository revision, paths and SHA-256 digests. `real_orch_runtime_40_pairs_preserve_every_original_symbol` reads source from `MERGETX_ORCH_RUNTIME_PATH`, checks those digests, and generates five independent-symbol insertion pairs per source file. No third-party source bytes are stored in this repository.
+
+The benchmark example repeats each symbol merge three times and records median Tier 0 latency, native `git merge-file` outcome, byte fidelity and mismatch count. An optional, explicitly marked clone receives one generated merge per source file and runs workspace `cargo check` and `cargo test`. Its original file bytes are restored by a drop guard even when the run fails.
+
+`latest-results.json` is the structural smoke experiment: it does not stand alone as Gate 1 evidence. `gate1.py freeze` pins up to 100 first-parent Rust file edits per repository across four local repositories, records actual overlapping-file clap merge-parent pairs, and hashes all 337 Rust files in the clap medium-repository snapshot. The manifest contains source commit IDs and blob hashes, never source bytes.
+
+Run `python scripts/gate1.py run` after freeze. It measures 60 changed-file increments, classifies complete historical edits separately from isolated historical function/method replays, generates 40 real-source same-symbol conflict slices through the transaction state machine plus 15 compiler-oracle API-skew slices, and compares cold/warm affected-package checks with full-workspace checks. Raw snapshots and compiler output stay in ignored `target/gate1-runs/`; `gate1-results.json` contains summarized, hash-pinned evidence and machine-evaluated thresholds.
+
+Historical function/method replays preserve enclosing real source text but are not recorded Agent edits or naturally concurrent outcomes. Observed merge-parent overlap rows remain separately identified. Fixed slice repair code checks only the allowed-file/symbol contract; it must not be interpreted as real Agent success or a token-cost measurement. No online Agent baseline is synthesized. Gate 2 implementation and Gate 3 expansion remain governed by `gate1-results.json` and `mergetx-engineering-spec.md`.

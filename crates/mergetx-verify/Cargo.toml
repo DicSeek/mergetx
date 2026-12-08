@@ -1,0 +1,17 @@
+[package]
+name = "mergetx-verify"
+description = "Bounded process runner, conservative Cargo verification and API skew evidence"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+mergetx-core.workspace = true
+mergetx-lang-rust.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+command-group.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "repository": "https://github.com/DicSeek/orch-runtime",
+    "license": "GPL-3.0-only",
+    "local_head": "eccc6d8d7d26445b36f490fe678d752503e274d2",
+    "source": "Content is loaded from a caller-supplied read-only checkout and SHA256-verified. No upstream source bytes are bundled.",
+    "mutation": "Five semi-synthetic same-anchor addition variants per source file."
+  },
+  "variants_per_file": 5,
+  "files": [
+    {
+      "path": "src/config.rs",
+      "sha256": "c83ab377c33ab7368740dce98f3e7841561c2ee034c6181709fcc66c31a04c3d"
+    },
+    {
+      "path": "src/domain/paths.rs",
+      "sha256": "6374a4ff5b847968bdebb4c062cc2c34f3ed6d0d12a1a190a17b46cd395d7d4b"
+    },
+    {
+      "path": "src/executors/codex/parser.rs",
+      "sha256": "b02a745d898f0c69b08d8a32ce0082ef855ad64d4df8035fe1b6b3c349001182"
+    },
+    {
+      "path": "src/executors/gemlatch/receipt.rs",
+      "sha256": "086c94454aa936e33feda7e7805f40a26e632bab5a8a67d375de7ad1ed0fd246"
+    },
+    {
+      "path": "src/git/mod.rs",
+      "sha256": "caa32c2b1bf1392484c610a91b811dbdf474fa99560027ce9bfdac5616831423"
+    },
+    {
+      "path": "src/mcp/mod.rs",
+      "sha256": "1a801b38f46ed8c9d9dee625bf2eb3aa7f03d78f1770394a80ec60b68a4314ea"
+    },
+    {
+      "path": "src/platform/mod.rs",
+      "sha256": "c3d098bcab7d7a8071eb3e983f7d429987a10200f750a2075e9ac0b7920575ba"
+    },
+    {
+      "path": "src/scheduler/path_mutex.rs",
+      "sha256": "eeb4bc37f4f034aff1343750c3eb44d2da97e1da4f8d913c015686a2692a18d4"
+    }
+  ]
+}

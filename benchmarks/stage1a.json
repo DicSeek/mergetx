@@ -1,0 +1,326 @@
+{
+  "cases": [
+    {
+      "id": "function-0",
+      "expected": "merged",
+      "base": "//! frozen fixture 0\n\n/// A 0\n#[inline]\nfn a() -> u32 { 0 }\n\n/// B 0\nfn b() -> u32 { 0 }\n",
+      "ours": "//! frozen fixture 0\n\n/// A 0\n#[inline]\nfn a() -> u32 { 1 }\n\n/// B 0\nfn b() -> u32 { 0 }\n",
+      "path": "src/lib.rs",
+      "theirs": "//! frozen fixture 0\n\n/// A 0\n#[inline]\nfn a() -> u32 { 0 }\n\n/// B 0\nfn b() -> u32 { 2 }\n"
+    },
+    {
+      "id": "methods-0",
+      "expected": "merged",
+      "base": "struct S;\nimpl S {\n    fn a() -> u32 { 0 }\n    fn b() -> u32 { 0 }\n}\n",
+      "ours": "struct S;\nimpl S {\n    fn a() -> u32 { 1 }\n    fn b() -> u32 { 0 }\n}\n",
+      "path": "src/lib.rs",
+      "theirs": "struct S;\nimpl S {\n    fn a() -> u32 { 0 }\n    fn b() -> u32 { 2 }\n}\n"
+    },
+    {
+      "id": "additions-0",
+      "expected": "merged",
+      "base": "fn root() {}\n",
+      "ours": "fn root() {}\n/// Ours\nfn ours_0() {}\n",
+      "path": "src/lib.rs",
+      "theirs": "fn root() {}\n/// Theirs\nfn theirs_0() {}\n"
+    },
+    {
+      "id": "imports-0",
+      "expected": "merged",
+      "base": "fn root() {}\n",
+      "ours": "use std::collections::BTreeMap as Map0;\nfn root() {}\n",
+      "path": "src/lib.rs",
+      "theirs": "use std::collections::BTreeSet as Set0;\nfn root() {}\n"
+    },
+    {
+      "id": "module-0",
+      "expected": "merged",
+      "base": "mod item_0 {\nfn a() -> u32 { 0 }\nfn b() -> u32 { 0 }\n}\n",
+      "ours": "mod item_0 {\nfn a() -> u32 { 1 }\nfn b() -> u32 { 0 }\n}\n",
+      "path": "src/lib.rs",
+      "theirs": "mod item_0 {\nfn a() -> u32 { 0 }\nfn b() -> u32 { 2 }\n}\n"
+    },
+    {
+      "id": "write-write-0",
+      "expected": "conflict",
+      "base": "fn a() -> u32 { 0 }",
+      "ours": "fn a() -> u32 { 1 }",
+      "path": "src/lib.rs",
+      "theirs": "fn a() -> u32 { 2 }"
+    },
+    {
+      "id": "fields-0",
+      "expected": "conflict",
+      "base": "pub struct S { a: u32 }",
+      "ours": "pub struct S { a: u32, b0: u32 }",
+      "path": "src/lib.rs",
+      "theirs": "pub struct S { a: u32, c0: u32 }"
+    },
+    {
+      "id": "opaque-0",
+      "expected": "opaque_fallback",
+      "base": "#[cfg(test)] fn item_0() {}\n",
+      "ours": "#[cfg(test)] fn item_0() {}\n",
+      "path": "src/lib.rs",
+      "theirs": "#[cfg(test)] fn item_0() {}\n"
+    },
+    {
+      "id": "function-1",
+      "expected": "merged",
+      "base": "//! frozen fixture 1\n\n/// A 1\n#[inline]\nfn a() -> u32 { 0 }\n\n/// B 1\nfn b() -> u32 { 0 }\n",
+      "ours": "//! frozen fixture 1\n\n/// A 1\n#[inline]\nfn a() -> u32 { 2 }\n\n/// B 1\nfn b() -> u32 { 0 }\n",
+      "path": "src/lib.rs",
+      "theirs": "//! frozen fixture 1\n\n/// A 1\n#[inline]\nfn a() -> u32 { 0 }\n\n/// B 1\nfn b() -> u32 { 3 }\n"
+    },
+    {
+      "id": "methods-1",
+      "expected": "merged",
+      "base": "struct S;\nimpl S {\n    fn a() -> u32 { 0 }\n    fn b() -> u32 { 0 }\n}\n",
+      "ours": "struct S;\nimpl S {\n    fn a() -> u32 { 2 }\n    fn b() -> u32 { 0 }\n}\n",
+      "path": "src/lib.rs",
+      "theirs": "struct S;\nimpl S {\n    fn a() -> u32 { 0 }\n    fn b() -> u32 { 3 }\n}\n"
+    },
+    {
+      "id": "additions-1",
+      "expected": "merged",
+      "base": "fn root() {}\n",
+      "ours": "fn root() {}\n/// Ours\nfn ours_1() {}\n",
+      "path": "src/lib.rs",
+      "theirs": "fn root() {}\n/// Theirs\nfn theirs_1() {}\n"
+    },
+    {
+      "id": "imports-1",
+      "expected": "merged",
+      "base": "fn root() {}\n",
+      "ours": "use std::collections::BTreeMap as Map1;\nfn root() {}\n",
+      "path": "src/lib.rs",
+      "theirs": "use std::collections::BTreeSet as Set1;\nfn root() {}\n"
+    },
+    {
+      "id": "module-1",
+      "expected": "merged",
+      "base": "mod item_1 {\nfn a() -> u32 { 0 }\nfn b() -> u32 { 0 }\n}\n",
+      "ours": "mod item_1 {\nfn a() -> u32 { 2 }\nfn b() -> u32 { 0 }\n}\n",
+      "path": "src/lib.rs",
+      "theirs": "mod item_1 {\nfn a() -> u32 { 0 }\nfn b() -> u32 { 3 }\n}\n"
+    },
+    {
+      "id": "write-write-1",
+      "expected": "conflict",
+      "base": "fn a() -> u32 { 0 }",
+      "ours": "fn a() -> u32 { 2 }",
+      "path": "src/lib.rs",
+      "theirs": "fn a() -> u32 { 3 }"
+    },
+    {
+      "id": "fields-1",
+      "expected": "conflict",
+      "base": "pub struct S { a: u32 }",
+      "ours": "pub struct S { a: u32, b1: u32 }",
+      "path": "src/lib.rs",
+      "theirs": "pub struct S { a: u32, c1: u32 }"
+    },
+    {
+      "id": "opaque-1",
+      "expected": "opaque_fallback",
+      "base": "#[cfg(test)] fn item_1() {}\n",
+      "ours": "#[cfg(test)] fn item_1() {}\n",
+      "path": "src/lib.rs",
+      "theirs": "#[cfg(test)] fn item_1() {}\n"
+    },
+    {
+      "id": "function-2",
+      "expected": "merged",
+      "base": "//! frozen fixture 2\n\n/// A 2\n#[inline]\nfn a() -> u32 { 0 }\n\n/// B 2\nfn b() -> u32 { 0 }\n",
+      "ours": "//! frozen fixture 2\n\n/// A 2\n#[inline]\nfn a() -> u32 { 3 }\n\n/// B 2\nfn b() -> u32 { 0 }\n",
+      "path": "src/lib.rs",
+      "theirs": "//! frozen fixture 2\n\n/// A 2\n#[inline]\nfn a() -> u32 { 0 }\n\n/// B 2\nfn b() -> u32 { 4 }\n"
+    },
+    {
+      "id": "methods-2",
+      "expected": "merged",
+      "base": "struct S;\nimpl S {\n    fn a() -> u32 { 0 }\n    fn b() -> u32 { 0 }\n}\n",
+      "ours": "struct S;\nimpl S {\n    fn a() -> u32 { 3 }\n    fn b() -> u32 { 0 }\n}\n",
+      "path": "src/lib.rs",
+      "theirs": "struct S;\nimpl S {\n    fn a() -> u32 { 0 }\n    fn b() -> u32 { 4 }\n}\n"
+    },
+    {
+      "id": "additions-2",
+      "expected": "merged",
+      "base": "fn root() {}\n",
+      "ours": "fn root() {}\n/// Ours\nfn ours_2() {}\n",
+      "path": "src/lib.rs",
+      "theirs": "fn root() {}\n/// Theirs\nfn theirs_2() {}\n"
+    },
+    {
+      "id": "imports-2",
+      "expected": "merged",
+      "base": "fn root() {}\n",
+      "ours": "use std::collections::BTreeMap as Map2;\nfn root() {}\n",
+      "path": "src/lib.rs",
+      "theirs": "use std::collections::BTreeSet as Set2;\nfn root() {}\n"
+    },
+    {
+      "id": "module-2",
+      "expected": "merged",
+      "base": "mod item_2 {\nfn a() -> u32 { 0 }\nfn b() -> u32 { 0 }\n}\n",
+      "ours": "mod item_2 {\nfn a() -> u32 { 3 }\nfn b() -> u32 { 0 }\n}\n",
+      "path": "src/lib.rs",
+      "theirs": "mod item_2 {\nfn a() -> u32 { 0 }\nfn b() -> u32 { 4 }\n}\n"
+    },
+    {
+      "id": "write-write-2",
+      "expected": "conflict",
+      "base": "fn a() -> u32 { 0 }",
+      "ours": "fn a() -> u32 { 3 }",
+      "path": "src/lib.rs",
+      "theirs": "fn a() -> u32 { 4 }"
+    },
+    {
+      "id": "fields-2",
+      "expected": "conflict",
+      "base": "pub struct S { a: u32 }",
+      "ours": "pub struct S { a: u32, b2: u32 }",
+      "path": "src/lib.rs",
+      "theirs": "pub struct S { a: u32, c2: u32 }"
+    },
+    {
+      "id": "opaque-2",
+      "expected": "opaque_fallback",
+      "base": "#[cfg(test)] fn item_2() {}\n",
+      "ours": "#[cfg(test)] fn item_2() {}\n",
+      "path": "src/lib.rs",
+      "theirs": "#[cfg(test)] fn item_2() {}\n"
+    },
+    {
+      "id": "function-3",
+      "expected": "merged",
+      "base": "//! frozen fixture 3\n\n/// A 3\n#[inline]\nfn a() -> u32 { 0 }\n\n/// B 3\nfn b() -> u32 { 0 }\n",
+      "ours": "//! frozen fixture 3\n\n/// A 3\n#[inline]\nfn a() -> u32 { 4 }\n\n/// B 3\nfn b() -> u32 { 0 }\n",
+      "path": "src/lib.rs",
+      "theirs": "//! frozen fixture 3\n\n/// A 3\n#[inline]\nfn a() -> u32 { 0 }\n\n/// B 3\nfn b() -> u32 { 5 }\n"
+    },
+    {
+      "id": "methods-3",
+      "expected": "merged",
+      "base": "struct S;\nimpl S {\n    fn a() -> u32 { 0 }\n    fn b() -> u32 { 0 }\n}\n",
+      "ours": "struct S;\nimpl S {\n    fn a() -> u32 { 4 }\n    fn b() -> u32 { 0 }\n}\n",
+      "path": "src/lib.rs",
+      "theirs": "struct S;\nimpl S {\n    fn a() -> u32 { 0 }\n    fn b() -> u32 { 5 }\n}\n"
+    },
+    {
+      "id": "additions-3",
+      "expected": "merged",
+      "base": "fn root() {}\n",
+      "ours": "fn root() {}\n/// Ours\nfn ours_3() {}\n",
+      "path": "src/lib.rs",
+      "theirs": "fn root() {}\n/// Theirs\nfn theirs_3() {}\n"
+    },
+    {
+      "id": "imports-3",
+      "expected": "merged",
+      "base": "fn root() {}\n",
+      "ours": "use std::collections::BTreeMap as Map3;\nfn root() {}\n",
+      "path": "src/lib.rs",
+      "theirs": "use std::collections::BTreeSet as Set3;\nfn root() {}\n"
+    },
+    {
+      "id": "module-3",
+      "expected": "merged",
+      "base": "mod item_3 {\nfn a() -> u32 { 0 }\nfn b() -> u32 { 0 }\n}\n",
+      "ours": "mod item_3 {\nfn a() -> u32 { 4 }\nfn b() -> u32 { 0 }\n}\n",
+      "path": "src/lib.rs",
+      "theirs": "mod item_3 {\nfn a() -> u32 { 0 }\nfn b() -> u32 { 5 }\n}\n"
+    },
+    {
+      "id": "write-write-3",
+      "expected": "conflict",
+      "base": "fn a() -> u32 { 0 }",
+      "ours": "fn a() -> u32 { 4 }",
+      "path": "src/lib.rs",
+      "theirs": "fn a() -> u32 { 5 }"
+    },
+    {
+      "id": "fields-3",
+      "expected": "conflict",
+      "base": "pub struct S { a: u32 }",
+      "ours": "pub struct S { a: u32, b3: u32 }",
+      "path": "src/lib.rs",
+      "theirs": "pub struct S { a: u32, c3: u32 }"
+    },
+    {
+      "id": "opaque-3",
+      "expected": "opaque_fallback",
+      "base": "#[cfg(test)] fn item_3() {}\n",
+      "ours": "#[cfg(test)] fn item_3() {}\n",
+      "path": "src/lib.rs",
+      "theirs": "#[cfg(test)] fn item_3() {}\n"
+    },
+    {
+      "id": "function-4",
+      "expected": "merged",
+      "base": "//! frozen fixture 4\n\n/// A 4\n#[inline]\nfn a() -> u32 { 0 }\n\n/// B 4\nfn b() -> u32 { 0 }\n",
+      "ours": "//! frozen fixture 4\n\n/// A 4\n#[inline]\nfn a() -> u32 { 5 }\n\n/// B 4\nfn b() -> u32 { 0 }\n",
+      "path": "src/lib.rs",
+      "theirs": "//! frozen fixture 4\n\n/// A 4\n#[inline]\nfn a() -> u32 { 0 }\n\n/// B 4\nfn b() -> u32 { 6 }\n"
+    },
+    {
+      "id": "methods-4",
+      "expected": "merged",
+      "base": "struct S;\nimpl S {\n    fn a() -> u32 { 0 }\n    fn b() -> u32 { 0 }\n}\n",
+      "ours": "struct S;\nimpl S {\n    fn a() -> u32 { 5 }\n    fn b() -> u32 { 0 }\n}\n",
+      "path": "src/lib.rs",
+      "theirs": "struct S;\nimpl S {\n    fn a() -> u32 { 0 }\n    fn b() -> u32 { 6 }\n}\n"
+    },
+    {
+      "id": "additions-4",
+      "expected": "merged",
+      "base": "fn root() {}\n",
+      "ours": "fn root() {}\n/// Ours\nfn ours_4() {}\n",
+      "path": "src/lib.rs",
+      "theirs": "fn root() {}\n/// Theirs\nfn theirs_4() {}\n"
+    },
+    {
+      "id": "imports-4",
+      "expected": "merged",
+      "base": "fn root() {}\n",
+      "ours": "use std::collections::BTreeMap as Map4;\nfn root() {}\n",
+      "path": "src/lib.rs",
+      "theirs": "use std::collections::BTreeSet as Set4;\nfn root() {}\n"
+    },
+    {
+      "id": "module-4",
+      "expected": "merged",
+      "base": "mod item_4 {\nfn a() -> u32 { 0 }\nfn b() -> u32 { 0 }\n}\n",
+      "ours": "mod item_4 {\nfn a() -> u32 { 5 }\nfn b() -> u32 { 0 }\n}\n",
+      "path": "src/lib.rs",
+      "theirs": "mod item_4 {\nfn a() -> u32 { 0 }\nfn b() -> u32 { 6 }\n}\n"
+    },
+    {
+      "id": "write-write-4",
+      "expected": "conflict",
+      "base": "fn a() -> u32 { 0 }",
+      "ours": "fn a() -> u32 { 5 }",
+      "path": "src/lib.rs",
+      "theirs": "fn a() -> u32 { 6 }"
+    },
+    {
+      "id": "fields-4",
+      "expected": "conflict",
+      "base": "pub struct S { a: u32 }",
+      "ours": "pub struct S { a: u32, b4: u32 }",
+      "path": "src/lib.rs",
+      "theirs": "pub struct S { a: u32, c4: u32 }"
+    },
+    {
+      "id": "opaque-4",
+      "expected": "opaque_fallback",
+      "base": "#[cfg(test)] fn item_4() {}\n",
+      "ours": "#[cfg(test)] fn item_4() {}\n",
+      "path": "src/lib.rs",
+      "theirs": "#[cfg(test)] fn item_4() {}\n"
+    }
+  ],
+  "provenance": "Synthetic frozen corpus; not evidence of real repository performance",
+  "schema_version": 1
+}

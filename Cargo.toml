@@ -1,0 +1,34 @@
+[workspace]
+members = ["crates/*", "bins/mergetx"]
+exclude = ["target/orch-runtime-oracle", "target/orch-runtime-integration"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+rust-version = "1.88"
+
+[workspace.dependencies]
+mergetx-core = { path = "crates/mergetx-core" }
+mergetx-lang-rust = { path = "crates/mergetx-lang-rust" }
+mergetx-merge = { path = "crates/mergetx-merge" }
+mergetx-verify = { path = "crates/mergetx-verify" }
+mergetx-tx = { path = "crates/mergetx-tx" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tree-sitter = "0.25"
+tree-sitter-rust = "0.24"
+clap = { version = "4.5", features = ["derive"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+command-group = "5"
+fs2 = "0.4"
+rmcp = { version = "=0.12.0", default-features = false, features = ["base64", "macros", "server", "transport-io"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = "warn"

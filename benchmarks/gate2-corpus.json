@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "source_repository": "DicSeek/orch-runtime",
+  "source_revision": "eccc6d8d7d26445b36f490fe678d752503e274d2",
+  "base_oid": "ad27132261b3374cce189af96d607e6f7ab69595",
+  "model": "openmind/gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "agent_cli": "codex exec --ephemeral --json --sandbox workspace-write",
+  "task_groups": [
+    {
+      "group": 1,
+      "left": {
+        "function": "gate2_01_left",
+        "test_path": "tests/gate2_group_01_left.rs",
+        "value": 1021,
+        "expected": 1029,
+        "prompt": "Implement task 01-left: in `src/config.rs`, append the public helper `gate2_01_left(input: u32) -> u32` with exactly this behavior: `input.saturating_add(8)`. Add an integration test at `tests/gate2_group_01_left.rs` named `gate2_group_01_left_matches_contract` that asserts `gate2_01_left(1021) == 1029`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_01_left.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      },
+      "right": {
+        "function": "gate2_01_right",
+        "test_path": "tests/gate2_group_01_right.rs",
+        "value": 1022,
+        "expected": 3066,
+        "prompt": "Implement task 01-right: in `src/config.rs`, append the public helper `gate2_01_right(input: u32) -> u32` with exactly this behavior: `input.wrapping_mul(3)`. Add an integration test at `tests/gate2_group_01_right.rs` named `gate2_group_01_right_matches_contract` that asserts `gate2_01_right(1022) == 3066`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_01_right.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      }
+    },
+    {
+      "group": 2,
+      "left": {
+        "function": "gate2_02_left",
+        "test_path": "tests/gate2_group_02_left.rs",
+        "value": 1041,
+        "expected": 1050,
+        "prompt": "Implement task 02-left: in `src/config.rs`, append the public helper `gate2_02_left(input: u32) -> u32` with exactly this behavior: `input.saturating_add(9)`. Add an integration test at `tests/gate2_group_02_left.rs` named `gate2_group_02_left_matches_contract` that asserts `gate2_02_left(1041) == 1050`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_02_left.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      },
+      "right": {
+        "function": "gate2_02_right",
+        "test_path": "tests/gate2_group_02_right.rs",
+        "value": 1042,
+        "expected": 4168,
+        "prompt": "Implement task 02-right: in `src/config.rs`, append the public helper `gate2_02_right(input: u32) -> u32` with exactly this behavior: `input.wrapping_mul(4)`. Add an integration test at `tests/gate2_group_02_right.rs` named `gate2_group_02_right_matches_contract` that asserts `gate2_02_right(1042) == 4168`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_02_right.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      }
+    },
+    {
+      "group": 3,
+      "left": {
+        "function": "gate2_03_left",
+        "test_path": "tests/gate2_group_03_left.rs",
+        "value": 1061,
+        "expected": 1071,
+        "prompt": "Implement task 03-left: in `src/config.rs`, append the public helper `gate2_03_left(input: u32) -> u32` with exactly this behavior: `input.saturating_add(10)`. Add an integration test at `tests/gate2_group_03_left.rs` named `gate2_group_03_left_matches_contract` that asserts `gate2_03_left(1061) == 1071`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_03_left.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      },
+      "right": {
+        "function": "gate2_03_right",
+        "test_path": "tests/gate2_group_03_right.rs",
+        "value": 1062,
+        "expected": 5310,
+        "prompt": "Implement task 03-right: in `src/config.rs`, append the public helper `gate2_03_right(input: u32) -> u32` with exactly this behavior: `input.wrapping_mul(5)`. Add an integration test at `tests/gate2_group_03_right.rs` named `gate2_group_03_right_matches_contract` that asserts `gate2_03_right(1062) == 5310`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_03_right.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      }
+    },
+    {
+      "group": 4,
+      "left": {
+        "function": "gate2_04_left",
+        "test_path": "tests/gate2_group_04_left.rs",
+        "value": 1081,
+        "expected": 1092,
+        "prompt": "Implement task 04-left: in `src/config.rs`, append the public helper `gate2_04_left(input: u32) -> u32` with exactly this behavior: `input.saturating_add(11)`. Add an integration test at `tests/gate2_group_04_left.rs` named `gate2_group_04_left_matches_contract` that asserts `gate2_04_left(1081) == 1092`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_04_left.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      },
+      "right": {
+        "function": "gate2_04_right",
+        "test_path": "tests/gate2_group_04_right.rs",
+        "value": 1082,
+        "expected": 6492,
+        "prompt": "Implement task 04-right: in `src/config.rs`, append the public helper `gate2_04_right(input: u32) -> u32` with exactly this behavior: `input.wrapping_mul(6)`. Add an integration test at `tests/gate2_group_04_right.rs` named `gate2_group_04_right_matches_contract` that asserts `gate2_04_right(1082) == 6492`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_04_right.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      }
+    },
+    {
+      "group": 5,
+      "left": {
+        "function": "gate2_05_left",
+        "test_path": "tests/gate2_group_05_left.rs",
+        "value": 1101,
+        "expected": 1113,
+        "prompt": "Implement task 05-left: in `src/config.rs`, append the public helper `gate2_05_left(input: u32) -> u32` with exactly this behavior: `input.saturating_add(12)`. Add an integration test at `tests/gate2_group_05_left.rs` named `gate2_group_05_left_matches_contract` that asserts `gate2_05_left(1101) == 1113`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_05_left.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      },
+      "right": {
+        "function": "gate2_05_right",
+        "test_path": "tests/gate2_group_05_right.rs",
+        "value": 1102,
+        "expected": 7714,
+        "prompt": "Implement task 05-right: in `src/config.rs`, append the public helper `gate2_05_right(input: u32) -> u32` with exactly this behavior: `input.wrapping_mul(7)`. Add an integration test at `tests/gate2_group_05_right.rs` named `gate2_group_05_right_matches_contract` that asserts `gate2_05_right(1102) == 7714`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_05_right.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      }
+    },
+    {
+      "group": 6,
+      "left": {
+        "function": "gate2_06_left",
+        "test_path": "tests/gate2_group_06_left.rs",
+        "value": 1121,
+        "expected": 1134,
+        "prompt": "Implement task 06-left: in `src/config.rs`, append the public helper `gate2_06_left(input: u32) -> u32` with exactly this behavior: `input.saturating_add(13)`. Add an integration test at `tests/gate2_group_06_left.rs` named `gate2_group_06_left_matches_contract` that asserts `gate2_06_left(1121) == 1134`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_06_left.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      },
+      "right": {
+        "function": "gate2_06_right",
+        "test_path": "tests/gate2_group_06_right.rs",
+        "value": 1122,
+        "expected": 8976,
+        "prompt": "Implement task 06-right: in `src/config.rs`, append the public helper `gate2_06_right(input: u32) -> u32` with exactly this behavior: `input.wrapping_mul(8)`. Add an integration test at `tests/gate2_group_06_right.rs` named `gate2_group_06_right_matches_contract` that asserts `gate2_06_right(1122) == 8976`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_06_right.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      }
+    },
+    {
+      "group": 7,
+      "left": {
+        "function": "gate2_07_left",
+        "test_path": "tests/gate2_group_07_left.rs",
+        "value": 1141,
+        "expected": 1155,
+        "prompt": "Implement task 07-left: in `src/config.rs`, append the public helper `gate2_07_left(input: u32) -> u32` with exactly this behavior: `input.saturating_add(14)`. Add an integration test at `tests/gate2_group_07_left.rs` named `gate2_group_07_left_matches_contract` that asserts `gate2_07_left(1141) == 1155`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_07_left.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      },
+      "right": {
+        "function": "gate2_07_right",
+        "test_path": "tests/gate2_group_07_right.rs",
+        "value": 1142,
+        "expected": 10278,
+        "prompt": "Implement task 07-right: in `src/config.rs`, append the public helper `gate2_07_right(input: u32) -> u32` with exactly this behavior: `input.wrapping_mul(9)`. Add an integration test at `tests/gate2_group_07_right.rs` named `gate2_group_07_right_matches_contract` that asserts `gate2_07_right(1142) == 10278`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_07_right.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      }
+    },
+    {
+      "group": 8,
+      "left": {
+        "function": "gate2_08_left",
+        "test_path": "tests/gate2_group_08_left.rs",
+        "value": 1161,
+        "expected": 1176,
+        "prompt": "Implement task 08-left: in `src/config.rs`, append the public helper `gate2_08_left(input: u32) -> u32` with exactly this behavior: `input.saturating_add(15)`. Add an integration test at `tests/gate2_group_08_left.rs` named `gate2_group_08_left_matches_contract` that asserts `gate2_08_left(1161) == 1176`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_08_left.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      },
+      "right": {
+        "function": "gate2_08_right",
+        "test_path": "tests/gate2_group_08_right.rs",
+        "value": 1162,
+        "expected": 11620,
+        "prompt": "Implement task 08-right: in `src/config.rs`, append the public helper `gate2_08_right(input: u32) -> u32` with exactly this behavior: `input.wrapping_mul(10)`. Add an integration test at `tests/gate2_group_08_right.rs` named `gate2_group_08_right_matches_contract` that asserts `gate2_08_right(1162) == 11620`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_08_right.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      }
+    },
+    {
+      "group": 9,
+      "left": {
+        "function": "gate2_09_left",
+        "test_path": "tests/gate2_group_09_left.rs",
+        "value": 1181,
+        "expected": 1197,
+        "prompt": "Implement task 09-left: in `src/config.rs`, append the public helper `gate2_09_left(input: u32) -> u32` with exactly this behavior: `input.saturating_add(16)`. Add an integration test at `tests/gate2_group_09_left.rs` named `gate2_group_09_left_matches_contract` that asserts `gate2_09_left(1181) == 1197`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_09_left.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      },
+      "right": {
+        "function": "gate2_09_right",
+        "test_path": "tests/gate2_group_09_right.rs",
+        "value": 1182,
+        "expected": 13002,
+        "prompt": "Implement task 09-right: in `src/config.rs`, append the public helper `gate2_09_right(input: u32) -> u32` with exactly this behavior: `input.wrapping_mul(11)`. Add an integration test at `tests/gate2_group_09_right.rs` named `gate2_group_09_right_matches_contract` that asserts `gate2_09_right(1182) == 13002`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_09_right.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      }
+    },
+    {
+      "group": 10,
+      "left": {
+        "function": "gate2_10_left",
+        "test_path": "tests/gate2_group_10_left.rs",
+        "value": 1201,
+        "expected": 1218,
+        "prompt": "Implement task 10-left: in `src/config.rs`, append the public helper `gate2_10_left(input: u32) -> u32` with exactly this behavior: `input.saturating_add(17)`. Add an integration test at `tests/gate2_group_10_left.rs` named `gate2_group_10_left_matches_contract` that asserts `gate2_10_left(1201) == 1218`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_10_left.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      },
+      "right": {
+        "function": "gate2_10_right",
+        "test_path": "tests/gate2_group_10_right.rs",
+        "value": 1202,
+        "expected": 14424,
+        "prompt": "Implement task 10-right: in `src/config.rs`, append the public helper `gate2_10_right(input: u32) -> u32` with exactly this behavior: `input.wrapping_mul(12)`. Add an integration test at `tests/gate2_group_10_right.rs` named `gate2_group_10_right_matches_contract` that asserts `gate2_10_right(1202) == 14424`. Preserve all existing code. Only edit `src/config.rs` and `tests/gate2_group_10_right.rs`. Do not change manifests, lockfiles, or Git metadata, and do not commit. Run `cargo test --workspace --locked` before finishing."
+      }
+    }
+  ],
+  "cache_protocol": "One separate CARGO_TARGET_DIR per comparison arm, prewarmed with cargo test --workspace --locked before timing. Parallel agents each use a worktree-local target directory prewarmed against the same base revision.",
+  "harness_adjustment": "A deterministic, empty [workspace] table is committed on top of the pinned OrchRuntime source so Cargo subprocesses running in an isolated checkout under the mergetx workspace cannot discover the outer workspace. This changes no Rust source or dependency graph.",
+  "limitations": "Controlled repo-grounded helper-API additions; not a production task-frequency sample. Codex usage reports tokens, not provider-priced USD."
+}

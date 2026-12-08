@@ -1,0 +1,24 @@
+[package]
+name = "mergetx"
+description = "Symbol-level optimistic Rust merge kernel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+mergetx-core.workspace = true
+mergetx-lang-rust.workspace = true
+mergetx-merge.workspace = true
+mergetx-tx.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rmcp.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
