@@ -44,6 +44,10 @@ def safe_under(child: Path, parent: Path) -> Path:
     return resolved_child
 
 
+def relative_to_root(path: Path) -> Path:
+    return path.resolve().relative_to(ROOT.resolve())
+
+
 def task_data(group: int, side: str):
     stem = f"gate2_group_{group:02}_{side}"
     value = 1000 + group * 20 + (1 if side == "left" else 2)
@@ -124,7 +128,7 @@ def run_agent(repo: Path, prompt: str, label: str, run_dir: Path, model: str, ca
         "label": label, "thread_id": thread, "elapsed_ms": elapsed,
         "usage": usage, "prompt_sha256": digest(prompt), "exit_code": proc.returncode,
         "last_message_sha256": digest(last_path.read_text(encoding="utf-8", errors="replace")) if last_path.exists() else None,
-        "raw_events": str(event_path.relative_to(ROOT)), "stderr_log": str(stderr_path.relative_to(ROOT)),
+        "raw_events": str(relative_to_root(event_path)), "stderr_log": str(relative_to_root(stderr_path)),
         "last_message": message,
     }
 
@@ -181,7 +185,7 @@ def run_agents_parallel(workers, run_dir: Path, model: str):
             "elapsed_ms": (time.perf_counter() - started) * 1000.0, "usage": usage,
             "prompt_sha256": digest(prompt), "exit_code": proc.returncode,
             "last_message_sha256": digest(last_path.read_text(encoding="utf-8", errors="replace")) if last_path.exists() else None,
-            "raw_events": str(out_path.relative_to(ROOT)), "stderr_log": str(err_path.relative_to(ROOT)),
+            "raw_events": str(relative_to_root(out_path)), "stderr_log": str(relative_to_root(err_path)),
             "last_message": message})
     return results
 
@@ -600,7 +604,7 @@ def preflight():
         raise RuntimeError(f"Mergetx preflight final tests failed: {tested.stderr.decode(errors='replace')[-3000:]}")
     result = {"status":"passed", "source_revision":source_revision, "native_git_conflicted":True,
         "mergetx_two_candidates_committed":True, "both_helpers_present":True,
-        "final_tests_passed":True,"raw_evidence":str(artifact_dir.relative_to(ROOT))}
+        "final_tests_passed":True,"raw_evidence":str(relative_to_root(artifact_dir))}
     (artifact_dir / "preflight.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(result,indent=2))
 
@@ -754,15 +758,16 @@ def main():
     protocol_unchanged = not mixed_harness and all(
         item["same_across_arms"] and item["matches_original_corpus"] for item in prompt_audit
     )
+    relative_run_dir = relative_to_root(run_dir)
     report={"schema_version":1,"status":"incomplete" if incomplete else "complete",
         "incomplete_reason":args.incomplete_reason if incomplete else None,
         "progress":{"completed_groups":len(rows),"required_groups":args.groups},
         "resume_command":(
-            f"python scripts/gate2_online.py --resume-run {run_dir.relative_to(ROOT).as_posix()}"
+            f"python scripts/gate2_online.py --resume-run {relative_run_dir.as_posix()}"
             if incomplete else None
         ),
         "protocol":"Gate2 10-group comparison; first-merge-green must improve over Git per engineering spec",
-        "provenance":{"corpus_sha256":hashlib.sha256(run_path.read_bytes()).hexdigest(),"source_revision":repo_revision,"source_bytes_bundled":False,"raw_evidence":str(run_dir.relative_to(ROOT))},
+        "provenance":{"corpus_sha256":hashlib.sha256(run_path.read_bytes()).hexdigest(),"source_revision":repo_revision,"source_bytes_bundled":False,"raw_evidence":str(relative_run_dir)},
         "model":args.model,"reasoning_effort":"xhigh",
         "cache":"Persistent per-arm Cargo caches; parallel Agent worktrees have separate build directories. See methodology deviations.",
         "tool_set":"Codex CLI default tools, fixed for all arms",

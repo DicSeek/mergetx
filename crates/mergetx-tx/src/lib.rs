@@ -9,6 +9,7 @@ use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use std::{
     collections::BTreeSet,
+    fs::{File, OpenOptions},
     path::Path,
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
@@ -71,6 +72,37 @@ pub struct Engine {
     analysis_cache: AnalysisCache,
     pub config: Config,
 }
+
+#[derive(Debug)]
+struct OpLock(File);
+
+impl OpLock {
+    fn acquire(path: &Path) -> Result<Self> {
+        // Keep the lock file in place so all contenders lock the same file.
+        let file = OpenOptions::new()
+            .create(true)
+            .truncate(false)
+            .read(true)
+            .write(true)
+            .open(path)?;
+        match fs2::FileExt::try_lock_exclusive(&file) {
+            Ok(()) => Ok(Self(file)),
+            Err(error) if error.raw_os_error() == fs2::lock_contended_error().raw_os_error() => {
+                Err("transaction operation is running in another process".into())
+            }
+            Err(error) => Err(error.into()),
+        }
+    }
+}
+
+impl Drop for OpLock {
+    fn drop(&mut self) {
+        // A concurrent fork can retain the open file description until exec.
+        // Explicitly unlock so the lock is released when the operation ends.
+        let _ = fs2::FileExt::unlock(&self.0);
+    }
+}
+
 fn now() -> u64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -85,21 +117,13 @@ fn check_id(id: &str) -> Result<()> {
 }
 
 impl Engine {
-    fn operation_lock(&self, id: &str) -> Result<std::fs::File> {
+    fn operation_lock(&self, id: &str) -> Result<OpLock> {
         check_id(id)?;
         let name = hash_bytes(id)
             .iter()
             .map(|b| format!("{b:02x}"))
             .collect::<String>();
-        let file = std::fs::OpenOptions::new()
-            .create(true)
-            .truncate(false)
-            .read(true)
-            .write(true)
-            .open(self.git.temp_root()?.join(format!("op_{name}.lock")))?;
-        fs2::FileExt::try_lock_exclusive(&file)
-            .map_err(|_| "transaction operation is running in another process")?;
-        Ok(file)
+        OpLock::acquire(&self.git.temp_root()?.join(format!("op_{name}.lock")))
     }
     pub fn open(root: &Path) -> Result<Self> {
         let config_path = root.join(".mergetx.json");
@@ -1082,5 +1106,36 @@ fn signature_for(path: &str, source: &str, key: &SymbolKey) -> Option<String> {
         )
     } else {
         Some(declaration.to_owned())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn operation_lock_releases_with_a_live_duplicate() {
+        let unique = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let path = std::env::temp_dir().join(format!(
+            "mergetx-test-op-{}-{unique}.lock",
+            std::process::id()
+        ));
+        let lock = OpLock::acquire(&path).unwrap();
+        // A forked Unix child shares the open file description in the same way.
+        let duplicate = lock.0.try_clone().unwrap();
+        assert_eq!(
+            OpLock::acquire(&path).unwrap_err().to_string(),
+            "transaction operation is running in another process"
+        );
+        drop(lock);
+
+        assert!(path.is_file());
+        let reacquired = OpLock::acquire(&path).map(drop);
+        drop(duplicate);
+        std::fs::remove_file(path).unwrap();
+        reacquired.expect("operation lock should be released while the duplicate is still open");
     }
 }

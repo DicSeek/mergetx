@@ -80,6 +80,17 @@ class Gate2ReportingTests(unittest.TestCase):
         self.assertFalse(report["acceptance"]["gate_3_implementation_allowed"])
         self.assertIsNotNone(report["resume_command"])
 
+    def test_report_paths_resolve_repository_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            _, source, run, rows = self.fixture(directory, count=3)
+            report = self.report((source / "..", source, run.resolve(), rows))
+        relative_run = Path("target/online-gate2/test-report")
+        self.assertEqual(report["provenance"]["raw_evidence"], str(relative_run))
+        self.assertEqual(
+            report["resume_command"],
+            f"python scripts/gate2_online.py --resume-run {relative_run.as_posix()}",
+        )
+
     def test_same_prompt_across_arms_can_still_violate_original_corpus(self):
         with tempfile.TemporaryDirectory() as directory:
             fixture = self.fixture(directory)
